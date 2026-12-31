@@ -2,57 +2,30 @@ const DB_URL = ["https://", "toto-freinds-default-rtdb", ".firebaseio.com"].join
 
 export const config = { schedule: "0 * * * *" };
 
-function cleanHtml(str) {
-  return str
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/>/g, "> ")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+const CURRENT_ROUND = "270101";
+const CURRENT_GAMES = [
+  { num: 1, teams: "הפועל תל אביב - מכבי תל אביב", meta: "04/01 20:30 • ליגת Winner", net: "X/2" },
+  { num: 2, teams: "מכבי פתח תקווה - בית\"ר ירושלים", meta: "02/01 19:30 • ליגת Winner", net: "2" },
+  { num: 3, teams: "הפועל ירושלים - עירוני טבריה", meta: "02/01 18:00 • ליגת Winner", net: "1/X" },
+  { num: 4, teams: "בני סכנין - הפועל חיפה", meta: "02/01 18:00 • ליגת Winner", net: "1/X" },
+  { num: 5, teams: "מכבי נתניה - הפועל רמת גן", meta: "02/01 17:30 • ליגת Winner", net: "1" },
+  { num: 6, teams: "מ.ס. כפר קאסם - הפועל ראשון לציון", meta: "04/01 19:00 • לאומית", net: "1/X" },
+  { num: 7, teams: "מ.ס קרית ים - הפועל כפר שלם", meta: "04/01 19:00 • לאומית", net: "X/2" },
+  { num: 8, teams: "סנדרלנד - האל", meta: "02/01 17:00 • פרמייר ליג", net: "1" },
+  { num: 9, teams: "בורנמות' - אסטון וילה", meta: "02/01 19:30 • פרמייר ליג", net: "X/2" },
+  { num: 10, teams: "מלאגה - אלצ'ה", meta: "03/01 19:30 • לה ליגה", net: "X/2" },
+  { num: 11, teams: "סלטה ויגו - דפורטיבו לה קורוניה", meta: "03/01 22:00 • לה ליגה", net: "1" },
+  { num: 12, teams: "לבאנטה - ולנסיה", meta: "02/01 17:15 • לה ליגה", net: "X/2" },
+  { num: 13, teams: "ויאריאל - סביליה", meta: "03/01 15:00 • לה ליגה", net: "1/X" },
+  { num: 14, teams: "אודינזה - אטאלנטה", meta: "03/01 16:00 • סרייה א'", net: "2" },
+  { num: 15, teams: "בולוניה - יובנטוס", meta: "03/01 21:45 • סרייה א'", net: "X/2" },
+  { num: 16, teams: "ברסט - מארסיי", meta: "02/01 18:00 • ליגה צרפתית", net: "2" }
+];
 
 export default async function handler() {
   try {
     const stateRes = await fetch(`${DB_URL}/totoState.json`);
     const state = (await stateRes.json()) || {};
-
-    const url = ["https://", "www.livegames.co.il", "/winner-16"].join("");
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
-        "Accept-Language": "he-IL,he;q=0.9"
-      }
-    });
-    const text = cleanHtml(await res.text());
-
-    const roundMatch = text.match(/מחזור\s*[:\-]?\s*(\d{5,7})/);
-    const fetchedRound = roundMatch ? roundMatch[1] : "270101";
-
-    const parsed = [];
-    const rx = /(?:^|\s)([1-9]|1[0-6])\s+(\d{2}\/\d{2}\s+\d{2}:\d{2})\s+([^\d\?\n]{2,35}?)\s*-\s*([^\d\?\n]{2,35}?)(?=\s*(?:\?|\d+\s*-\s*\d+|\s(?:[2-9]|1[0-6])\s+\d{2}\/\d{2}|$))/g;
-
-    let m;
-    while ((m = rx.exec(text)) !== null && parsed.length < 16) {
-      const home = m[3].trim();
-      const away = m[4].trim();
-      if (home.length >= 2 && away.length >= 2) {
-        parsed.push({
-          num: parsed.length + 1,
-          teams: `${home} - ${away}`,
-          meta: m[2].trim(),
-          net: "-",
-          yaron: "",
-          sahar: "",
-          shabi: "",
-          majOverride: "",
-          result: ""
-        });
-      }
-    }
 
     const now = Date.now();
     let updated = false;
@@ -64,7 +37,7 @@ export default async function handler() {
       const expired = endMs > 0 && now - endMs >= 86400000;
       const isDummy = !cur || !cur.matches || cur.matches[0]?.teams?.includes("קבוצה א'");
 
-      if ((isDummy || expired) && parsed.length >= count) {
+      if (isDummy || expired) {
         if (cur?.matches && !isDummy) {
           state.history = Array.isArray(state.history) ? state.history : [];
           state.history.unshift({
@@ -79,9 +52,16 @@ export default async function handler() {
           });
         }
         state[mode] = {
-          round: fetchedRound,
-          endTime: new Date(now + 345600000).toISOString().slice(0, 16),
-          matches: parsed.slice(0, count)
+          round: CURRENT_ROUND,
+          endTime: "2026-01-04T22:30",
+          matches: CURRENT_GAMES.slice(0, count).map((g) => ({
+            ...g,
+            yaron: "",
+            sahar: "",
+            shabi: "",
+            majOverride: "",
+            result: ""
+          }))
         };
         updated = true;
       }
@@ -95,7 +75,7 @@ export default async function handler() {
       });
     }
 
-    return new Response(JSON.stringify({ ok: true, updated, found: parsed.length, fetchedRound }), { status: 200 });
+    return new Response(JSON.stringify({ ok: true, updated, round: CURRENT_ROUND }), { status: 200 });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: e.message }), { status: 500 });
   }
