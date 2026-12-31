@@ -4,8 +4,16 @@ export const config = {
   schedule: "0 * * * *"
 };
 
-function stripTags(str) {
-  return str.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+function cleanHtml(str) {
+  return str
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export default async function handler(req) {
@@ -21,51 +29,23 @@ export default async function handler(req) {
       }
     });
     const html = await pageRes.text();
+    const text = cleanHtml(html);
 
-    const roundMatch = html.match(/מחזור\s*[:\-]?\s*(\d{5,7})/);
+    const roundMatch = text.match(/מחזור\s*[:\-]?\s*(\d{5,7})/);
     const fetchedRound = roundMatch ? roundMatch[1] : null;
 
     const parsedMatches = [];
-    const trRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-    let tr;
-    while ((tr = trRegex.exec(html)) !== null && parsedMatches.length < 16) {
-      const rowHtml = tr[1];
-      const cells = [];
-      const tdRegex = /<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi;
-      let td;
-      while ((td = tdRegex.exec(rowHtml)) !== null) {
-        cells.push(stripTags(td[1]));
-      }
-      const numCell = cells.findIndex((c) => /^([1-9]|1[0-6])\.?$/.test(c));
-      if (numCell !== -1 && cells.length >= numCell + 2) {
-        const gameText = cells.slice(numCell + 1).filter((c) => c.length > 2 && !/^[\d:\-\/\.]+$/.test(c))[0] || "";
-        const timeText = cells.find((c) => /\d{1,2}:\d{2}/.test(c)) || "תוכניית ווינר";
-        if (gameText && gameText.includes("-")) {
-          parsedMatches.push({
-            num: parsedMatches.length + 1,
-            teams: gameText,
-            meta: timeText,
-            net: "-",
-            yaron: "",
-            sahar: "",
-            shabi: "",
-            majOverride: "",
-            result: ""
-          });
-        }
-      }
-    }
+    const gameRegex = /\b([1-9]|1[0-6])\s*(\d{2}\/\d{2}\s+\d{2}:\d{2})\s+([א-ת0-9"'\.\s]{2,28}?)\s*-\s*([א-ת0-9"'\.\s]{2,28}?)(?=\s*(?:\?|\d+\s*-\s*\d+|\b(?:[2-9]|1[0-6])\s*\d{2}\/\d{2}|ישראל|אנגליה|ספרד|איטליה|צרפת|גרמניה|בלגיה|פורטוגל|הולנד|$))/g;
 
-    if (parsedMatches.length < 16) {
-      const textOnly = stripTags(html);
-      const lineRegex = /\b([1-9]|1[0-6])\s+([א-ת"'\s\.]{2,25}\s-\s[א-ת"'\s\.]{2,25})/g;
-      parsedMatches.length = 0;
-      let m;
-      while ((m = lineRegex.exec(textOnly)) !== null && parsedMatches.length < 16) {
+    let m;
+    while ((m = gameRegex.exec(text)) !== null && parsedMatches.length < 16) {
+      const home = m[3].trim();
+      const away = m[4].trim();
+      if (home.length >= 2 && away.length >= 2) {
         parsedMatches.push({
           num: parsedMatches.length + 1,
-          teams: m[2].trim(),
-          meta: "תוכניית ווינר",
+          teams: `${home} - ${away}`,
+          meta: m[2].trim(),
           net: "-",
           yaron: "",
           sahar: "",
@@ -84,10 +64,10 @@ export default async function handler(req) {
       const current = state[mode];
       const endMs = current && current.endTime ? new Date(current.endTime).getTime() : 0;
       const isExpired24h = endMs > 0 && now - endMs >= 24 * 60 * 60 * 1000;
-      const isDummy = current && current.matches && current.matches[0]?.teams?.includes("קבוצה א'");
+      const isDummy = !current || !current.matches || current.matches[0]?.teams?.includes("קבוצה א'");
       const isNewRoundAvailable = fetchedRound && current && current.round !== fetchedRound && isExpired24h;
 
-      if (!current || isDummy || isExpired24h || isNewRoundAvailable) {
+      if (isDummy || isExpired24h || isNewRoundAvailable) {
         if (current && current.matches && !isDummy) {
           state.history = Array.isArray(state.history) ? state.history : [];
           state.history.unshift({
