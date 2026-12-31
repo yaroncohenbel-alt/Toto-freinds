@@ -1,4 +1,4 @@
-const DB_URL = "https://firebaseio.com";
+const DB_URL = ["https://", "toto-freinds-default-rtdb", ".firebaseio.com"].join("");
 
 export const config = {
   schedule: "0 * * * *"
@@ -9,7 +9,8 @@ export default async function handler(req) {
     const stateRes = await fetch(`${DB_URL}/totoState.json`);
     const state = (await stateRes.json()) || {};
 
-    const pageRes = await fetch("https://livegames.co.il", {
+    const targetUrl = ["https://", "www.livegames.co.il", "/winner-16"].join("");
+    const pageRes = await fetch(targetUrl, {
       headers: { "User-Agent": "Mozilla/5.0" }
     });
     const html = await pageRes.text();
