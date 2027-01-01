@@ -448,6 +448,12 @@ let lastSyncHash = "";
 let liveMatches = {};
 let lastEspnPollAt = 0;
 let espnPollRunning = false;
+let apiFootballPollRunning = false;
+let lastApiFootballPollAt = 0;
+const API_FOOTBALL_KEY = "0f3fabfce8b2d9e0a686d253bad92720";
+const API_FOOTBALL_LEAGUES = new Set([201, 610]); // Liga Leumit + Liga Alef
+const API_FOOTBALL_DAILY_LIMIT = 100;
+const API_FOOTBALL_MIN_INTERVAL = 180000;
 const ESPN_LEAGUES = [
   "isr.1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
   "uefa.champions", "uefa.europa", "uefa.europa.conf"
@@ -476,7 +482,18 @@ const TEAM_ENGLISH = {
   "ארסנל":"Arsenal", "צ'לסי":"Chelsea", "טוטנהאם":"Tottenham Hotspur",
   "באיירן מינכן":"Bayern Munich", "דורטמונד":"Borussia Dortmund",
   "אינטר":"Inter", "מילאן":"AC Milan", "נאפולי":"Napoli",
-  "פריז סן ז'רמן":"Paris Saint-Germain"
+  "פריז סן ז'רמן":"Paris Saint-Germain",
+  "הפועל פתח תקווה":"Hapoel Petah Tikva", "הפועל עפולה":"Hapoel Afula",
+  "הפועל כפר סבא":"Hapoel Kfar Saba", "הפועל רמת השרון":"Hapoel Ramat HaSharon",
+  "בני יהודה":"Bnei Yehuda", "מכבי יפו":"Maccabi Jaffa", "הפועל נוף הגליל":"Hapoel Nof HaGalil",
+  "עירוני קרית שמונה":"Ironi Kiryat Shmona", "מכבי הרצליה":"Maccabi Herzliya",
+  "הפועל עכו":"Hapoel Acre", "הפועל אום אל פאחם":"Hapoel Umm al-Fahm",
+  "הפועל כפר שלם":"Hapoel Kfar Shalem", "מכבי הרצליה":"Maccabi Herzliya",
+  "מכבי אחי נצרת":"Maccabi Ahi Nazareth", "הפועל מרמורק":"Hapoel Marmorek",
+  "מכבי קביליו יפו":"Maccabi Kabilio Jaffa", "עירוני מודיעין":"Ironi Modi'in",
+  "מכבי יבנה":"Maccabi Yavne", "הפועל אזור":"Hapoel Azor",
+  "שמשון כפר קאסם":"Shimshon Kafr Qasim", "מ.ס. דימונה":"MS Dimona",
+  "מכבי קרית גת":"Maccabi Kiryat Gat", "הפועל הרצליה":"Hapoel Herzliya"
 };
 
 function normalizeTeamName(value) {
@@ -616,6 +633,114 @@ async function refreshEspnLiveScores() {
   } finally {
     espnPollRunning = false;
   }
+}
+
+
+// API-Football: רק לאומית וליגה א'. קריאה אחת משולבת לכל המשחקים החיים,
+// ורק אם יש בטופס משחק שהגיע מועדו. מונה יומי נשמר במכשיר כדי להגן על המכסה.
+function isIsraeliLowerLeague(match) {
+  const meta = String(match?.meta || "");
+  return /לאומית|ליגה\s*א(?:\s|$|׳|')/i.test(meta);
+}
+function parseMatchKickoff(meta) {
+  const value = String(meta || "");
+  const m = value.match(/(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?[^0-9]{0,12}(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  let year = m[3] ? Number(m[3]) : new Date().getFullYear();
+  if (year < 100) year += 2000;
+  const date = new Date(year, Number(m[2])-1, Number(m[1]), Number(m[4]), Number(m[5]));
+  if (!m[3]) {
+    const now = new Date();
+    if (date.getTime() < now.getTime() - 180*86400000) date.setFullYear(date.getFullYear()+1);
+  }
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+async function reserveApiFootballCall() {
+  // מונה משותף לכל שלושת המשתמשים ב-Firebase, בנפרד מ-totoState.json.
+  // ETag + If-Match מבטיחים ששני מכשירים לא יזמינו אותה קריאה במקביל.
+  const day = new Date().toISOString().slice(0,10);
+  const usageUrl = `${DB_URL}/apiFootballUsage/${day}.json`;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const read = await fetch(usageUrl, { cache: "no-store", headers: { "X-Firebase-ETag": "true" } });
+    if (!read.ok) throw new Error(`Firebase quota read HTTP ${read.status}`);
+    const etag = read.headers.get("ETag");
+    if (!etag) throw new Error("Firebase quota ETag unavailable");
+    const usage = await read.json() || {};
+    const count = Number(usage.count || 0);
+    const lastAt = Number(usage.lastAt || 0);
+    if (count >= API_FOOTBALL_DAILY_LIMIT || Date.now() - lastAt < API_FOOTBALL_MIN_INTERVAL) return false;
+    const write = await fetch(usageUrl, {
+      method: "PUT", cache: "no-store",
+      headers: { "Content-Type": "application/json", "If-Match": etag },
+      body: JSON.stringify({ count: count + 1, lastAt: Date.now() })
+    });
+    if (write.status === 412) continue;
+    if (!write.ok) throw new Error(`Firebase quota write HTTP ${write.status}`);
+    return true;
+  }
+  return false;
+}
+function apiFootballFixtureScore(f) {
+  const h = f?.teams?.home?.name || "", a = f?.teams?.away?.name || "";
+  const status = f?.fixture?.status || {};
+  const short = String(status.short || "");
+  const goalsHome = f?.goals?.home, goalsAway = f?.goals?.away;
+  const halfHome = f?.score?.halftime?.home, halfAway = f?.score?.halftime?.away;
+  const completed90 = short === "FT";
+  const halfComplete = ["HT","2H","ET","P","FT","AET","PEN"].includes(short) && halfHome !== null && halfAway !== null && halfHome !== undefined && halfAway !== undefined;
+  const elapsed = status.elapsed != null ? `${status.elapsed}'` : (short === "HT" ? "מחצית" : short === "FT" ? "סיום" : "משחק חי");
+  return { home: h, away: a, homeScore: goalsHome, awayScore: goalsAway,
+    halfResult: halfComplete ? scoreOutcome(halfHome, halfAway) : "", halfComplete,
+    completed: completed90, live: !["FT","AET","PEN","CANC","ABD","AWD","WO"].includes(short),
+    display: completed90 ? `סיום | ${goalsHome}-${goalsAway}` : `${elapsed} | ${goalsHome ?? 0}-${goalsAway ?? 0}` };
+}
+async function refreshApiFootballScores() {
+  if (apiFootballPollRunning || Date.now() - lastApiFootballPollAt < API_FOOTBALL_MIN_INTERVAL) return;
+  const now = Date.now();
+  const candidates = [];
+  ["w16","w14"].forEach(mode => (state[mode]?.matches || []).forEach((match,index) => {
+    const key = `${mode}-${index}`;
+    if (!isIsraeliLowerLeague(match)) return;
+    if (mode === "w16" && match.result) return;
+    if (mode === "w14" && match.result && liveMatches[key]?.finished) return;
+    const kickoff = parseMatchKickoff(match.meta);
+    if (kickoff && kickoff.getTime() <= now && kickoff.getTime() >= now - 24*60*60*1000) candidates.push({mode,index,match,kickoff});
+  }));
+  if (!candidates.length) return;
+  apiFootballPollRunning = true;
+  lastApiFootballPollAt = now;
+  try {
+    const reserved = await reserveApiFootballCall();
+    if (!reserved) return;
+    const latestKickoff = candidates.reduce((a,b) => a.kickoff > b.kickoff ? a : b).kickoff;
+    const date = `${latestKickoff.getFullYear()}-${String(latestKickoff.getMonth()+1).padStart(2,"0")}-${String(latestKickoff.getDate()).padStart(2,"0")}`;
+    const response = await fetch(`https://v3.football.api-sports.io/fixtures?date=${date}&timezone=Asia/Jerusalem`, {
+      method: "GET", cache: "no-store", headers: { "x-apisports-key": API_FOOTBALL_KEY }
+    });
+    if (!response.ok) throw new Error(`API-Football HTTP ${response.status}`);
+    const data = await response.json();
+    const fixtures = (data.response || []).filter(f => API_FOOTBALL_LEAGUES.has(Number(f.league?.id))).map(apiFootballFixtureScore);
+    let changed = false;
+    const oldLive = JSON.stringify(liveMatches);
+    candidates.forEach(({mode,index,match}) => {
+      const found = findEspnMatch(splitMatchTeams(match.teams), fixtures);
+      if (!found) return;
+      const item = found.item;
+      liveMatches[`${mode}-${index}`] = { text: item.display, finished: item.completed, live: item.live };
+      if (mode === "w16" && item.completed && Number.isFinite(Number(item.homeScore)) && Number.isFinite(Number(item.awayScore))) {
+        const result = scoreOutcome(found.reversed ? item.awayScore : item.homeScore, found.reversed ? item.homeScore : item.awayScore);
+        if (result && match.result !== result) { match.result = result; changed = true; }
+      }
+      if (mode === "w14" && item.halfComplete && item.halfResult) {
+        const result = getHalfScoreResult(item, found.reversed);
+        if (result && match.result !== result) { match.result = result; changed = true; }
+      }
+    });
+    if (JSON.stringify(liveMatches) !== oldLive) render();
+    if (changed) { render(); await saveRemoteState(); }
+  } catch (err) {
+    console.warn("API-Football update failed:", err);
+  } finally { apiFootballPollRunning = false; }
 }
 
 function createModeState(count, round) {
@@ -1213,8 +1338,10 @@ async function archiveNow() {
 render();
 loadRemoteState();
 refreshEspnLiveScores();
+refreshApiFootballScores();
 setInterval(loadRemoteState, 4000);
 setInterval(refreshEspnLiveScores, 60000);
+setInterval(refreshApiFootballScores, 180000);
 </script>
 </body>
 </html>
