@@ -420,7 +420,6 @@
 </div>
 
 <script>
-// ניקוי Service Worker ומטמון ישן למניעת תקיעות
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
 }
@@ -428,7 +427,7 @@ if ('caches' in window) {
   caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
 }
 
-const FIREBASE_URL = 'https://toto-freinds-default-rtdb.firebaseio.com/totoState.json';
+const DB_ROOT = 'https://toto-freinds-default-rtdb.firebaseio.com';
 const ADMIN_PIN = '1809';
 
 const ESPN_LEAGUES = [
@@ -454,7 +453,8 @@ const MATRIX_27 = [
   [2,2,0,1,0],[2,2,1,2,2],[2,2,2,0,1]
 ];
 
-let rawDb = {};
+let activeDbPath = 'totoState';
+let rawNodeData = {};
 let appState = {
   round: '270101',
   locked: false,
@@ -486,11 +486,45 @@ function defaultRows(n) {
   }));
 }
 
-// קריאה חכמה מ-Firebase שתומכת בכל שמות השדות מהגרסאות הקודמות שלך
+function hasRealMatchData(arr) {
+  if (!Array.isArray(arr) || !arr.length) return false;
+  return arr.some(item => {
+    if (!item || typeof item !== 'object') return false;
+    const txt = String(item.match || item.teams || item.name || item.title || item.home || '');
+    return txt.trim().length > 0 && !/^משחק\s*\d+$/.test(txt.trim());
+  });
+}
+
+function extractListsFromNode(node) {
+  if (!node || typeof node !== 'object') return null;
+  let arr16 = null;
+  let arr14 = null;
+
+  const keys16 = ['games16', 'matches16', 'toto16', 'winner16', 'w16', 'list16', 'games', 'matches', 'rows'];
+  const keys14 = ['games14', 'matches14', 'toto14', 'half14', 'w14', 'list14'];
+
+  for (const k of keys16) {
+    if (Array.isArray(node[k]) && node[k].length) { arr16 = node[k]; break; }
+  }
+  for (const k of keys14) {
+    if (Array.isArray(node[k]) && node[k].length) { arr14 = node[k]; break; }
+  }
+
+  if (!arr16 || !arr14) {
+    for (const [k, v] of Object.entries(node)) {
+      if (Array.isArray(v)) {
+        if (!arr16 && v.length === 16) arr16 = v;
+        if (!arr14 && v.length === 14) arr14 = v;
+      }
+    }
+  }
+  return { arr16, arr14 };
+}
+
 function normalizeRow(item, idx) {
   if (!item || typeof item !== 'object') return defaultRows(1)[0];
   const matchName = item.match || item.teams || item.name || item.title || (item.home && item.away ? `${item.home} - ${item.away}` : `משחק ${idx + 1}`);
-  const metaText = item.meta || item.info || item.league || item.time || '';
+  const metaText = item.meta || item.info || item.league || item.time || item.date || '';
   const yaronPick = item.yaron || item.u1 || item.p1 || '';
   const saharPick = item.sahar || item.u2 || item.p2 || '';
   const shabiPick = item.shabi || item.u3 || item.p3 || '';
@@ -531,21 +565,48 @@ function normalizeRow(item, idx) {
 
 async function fetchDb() {
   try {
-    const res = await fetch(FIREBASE_URL);
-    const data = await res.json();
-    if (data && typeof data === 'object') {
-      rawDb = data;
-      appState.round = data.round || data.roundNumber || data.mahzor || '270101';
-      appState.locked = !!(data.locked || data.isLocked);
-      appState.updatedAt = data.updatedAt || data.lastUpdated || Date.now();
+    const res = await fetch(`${DB_ROOT}/.json`);
+    const rootData = await res.json();
+    if (rootData && typeof rootData === 'object') {
+      let chosenKey = 'totoState';
+      let chosenNode = rootData.totoState || null;
 
-      const arr16 = data.games16 || data.matches16 || data.toto16 || data.winner16 || data.w16 || data.games || [];
-      const arr14 = data.games14 || data.matches14 || data.toto14 || data.half14 || data.w14 || [];
+      // סריקת כל הצמתים במסד הנתונים כדי לאתר היכן שמורים המשחקים האמיתיים
+      for (const [k, v] of Object.entries(rootData)) {
+        if (v && typeof v === 'object') {
+          const found = extractListsFromNode(v);
+          if (found && (hasRealMatchData(found.arr16) || hasRealMatchData(found.arr14))) {
+            chosenKey = k;
+            chosenNode = v;
+            break;
+          }
+        }
+      }
 
-      appState.list16 = Array.isArray(arr16) && arr16.length ? arr16.map((x, i) => normalizeRow(x, i)) : defaultRows(16);
-      appState.list14 = Array.isArray(arr14) && arr14.length ? arr14.map((x, i) => normalizeRow(x, i)) : defaultRows(14);
-      appState.history = Array.isArray(data.history) ? data.history : [];
-      autoArchiveCheck();
+      if (!chosenNode) {
+        const rootFound = extractListsFromNode(rootData);
+        if (rootFound && (rootFound.arr16 || rootFound.arr14)) {
+          chosenKey = '';
+          chosenNode = rootData;
+        }
+      }
+
+      if (chosenNode) {
+        activeDbPath = chosenKey;
+        rawNodeData = chosenNode;
+        appState.round = chosenNode.round || chosenNode.roundNumber || chosenNode.mahzor || '270101';
+        appState.locked = !!(chosenNode.locked || chosenNode.isLocked);
+        appState.updatedAt = chosenNode.updatedAt || chosenNode.lastUpdated || Date.now();
+
+        const lists = extractListsFromNode(chosenNode) || {};
+        appState.list16 = Array.isArray(lists.arr16) && lists.arr16.length ? lists.arr16.map((x, i) => normalizeRow(x, i)) : defaultRows(16);
+        appState.list14 = Array.isArray(lists.arr14) && lists.arr14.length ? lists.arr14.map((x, i) => normalizeRow(x, i)) : defaultRows(14);
+        appState.history = Array.isArray(chosenNode.history) ? chosenNode.history : (Array.isArray(rootData.history) ? rootData.history : []);
+        autoArchiveCheck();
+      } else {
+        appState.list16 = defaultRows(16);
+        appState.list14 = defaultRows(14);
+      }
     } else {
       appState.list16 = defaultRows(16);
       appState.list14 = defaultRows(14);
@@ -559,9 +620,9 @@ async function fetchDb() {
 
 async function pushDb() {
   appState.updatedAt = Date.now();
-  // שומר גם בשמות המקוריים וגם בשמות המעודכנים כדי לשמור על 100% תאימות לאחור
+  const targetUrl = activeDbPath ? `${DB_ROOT}/${activeDbPath}.json` : `${DB_ROOT}/.json`;
   const payload = {
-    ...rawDb,
+    ...rawNodeData,
     round: appState.round,
     locked: appState.locked,
     updatedAt: appState.updatedAt,
@@ -572,7 +633,7 @@ async function pushDb() {
     history: appState.history
   };
   try {
-    await fetch(FIREBASE_URL, {
+    await fetch(targetUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -814,7 +875,6 @@ function setTab(t) {
   renderApp();
 }
 
-// סנכרון חי ישירות מ-ESPN כל 60 שניות
 const TEAM_DICT = {
   'מכבי תל אביב': 'maccabi tel aviv',
   'מכבי תא': 'maccabi tel aviv',
