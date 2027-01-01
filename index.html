@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>טוטו חברים</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f172a'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f172a'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
+  <title>טוטו חברים - ירון, סהר ושבי</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1120'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1120'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --surface: #1e293b;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -27,11 +27,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 70px;
+      padding-bottom: 65px;
       overflow-x: hidden;
     }
     header {
-      background: #1e293b;
+      background: #131c31;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -39,58 +39,77 @@
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
-    .title-wrap { display: flex; align-items: center; gap: 8px; }
-    .app-title { font-size: 16px; font-weight: 800; }
-    .round-badge {
-      background: #334155;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 12px;
+    .hdr-right h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .hdr-sub {
+      font-size: 11px;
       color: #38bdf8;
       font-weight: 700;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .live-pill {
+    .live-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
-      background: rgba(34, 197, 94, 0.15);
+      background: rgba(34, 197, 94, 0.16);
       color: #4ade80;
-      padding: 3px 7px;
-      border-radius: 10px;
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-size: 10px;
     }
-    .dot {
+    .live-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #22c55e;
-      animation: pulse 1.5s infinite;
+      animation: blink 1.4s infinite;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .lock-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      background: rgba(234, 88, 12, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(234, 88, 12, 0.4);
     }
-    .admin-btn {
+    .lock-pill.open {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .btn-admin {
       background: #334155;
-      border: none;
       color: #fff;
+      border: none;
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #1e293b;
+      background: #131c31;
       border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 47px;
-      z-index: 39;
+      top: 53px;
+      z-index: 49;
     }
     .tab {
       padding: 10px 4px;
@@ -104,24 +123,16 @@
     .tab.active {
       color: #38bdf8;
       border-bottom-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.06);
+      background: rgba(56, 189, 248, 0.08);
     }
-    .lock-banner {
-      background: rgba(234, 88, 12, 0.18);
-      color: #fdba74;
-      text-align: center;
-      font-size: 12px;
-      padding: 5px;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(234, 88, 12, 0.3);
-    }
+
     table {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
     }
     th {
-      background: #162032;
+      background: #162035;
       color: var(--muted);
       font-size: 11px;
       padding: 7px 2px;
@@ -134,32 +145,33 @@
       text-align: center;
       vertical-align: middle;
     }
-    .col-match { width: 35%; text-align: right; padding-right: 6px; }
-    .col-pick { width: 10.5%; }
-    .col-maj { width: 11%; }
-    .col-ai { width: 10.5%; }
-    .col-real { width: 11.5%; }
+    .c-match { width: 35%; text-align: right; padding-right: 6px; }
+    .c-user { width: 10.5%; }
+    .c-maj { width: 11%; }
+    .c-ai { width: 10.5%; }
+    .c-real { width: 11.5%; }
 
-    .match-num { color: #38bdf8; font-weight: 800; font-size: 11px; margin-left: 3px; }
-    .match-teams { font-size: 12px; font-weight: 700; line-height: 1.25; word-break: break-word; }
-    .match-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
-    .live-badge {
+    .m-title { font-size: 12px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+    .m-num { color: #38bdf8; font-weight: 800; margin-left: 3px; }
+    .m-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .m-live {
       display: inline-block;
       margin-top: 3px;
       font-size: 10px;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 4px;
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(239, 68, 68, 0.22);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.45);
     }
-    .live-badge.ft {
-      background: rgba(148, 163, 184, 0.15);
+    .m-live.done {
+      background: rgba(148, 163, 184, 0.16);
       color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.3);
+      border-color: rgba(148, 163, 184, 0.35);
     }
-    .cell-btn {
+
+    .pick-box {
       width: 100%;
       height: 34px;
       border-radius: 6px;
@@ -174,15 +186,15 @@
       cursor: pointer;
       user-select: none;
     }
-    .val-1 { background: var(--c1) !important; border-color: #60a5fa !important; }
-    .val-X { background: var(--cx) !important; border-color: #fb923c !important; }
-    .val-2 { background: var(--c2) !important; border-color: #4ade80 !important; }
-    .val-3 { background: var(--c3) !important; border-color: #c084fc !important; }
+    .v-1 { background: var(--c1) !important; border-color: #60a5fa !important; }
+    .v-X { background: var(--cx) !important; border-color: #fb923c !important; }
+    .v-2 { background: var(--c2) !important; border-color: #4ade80 !important; }
+    .v-3 { background: var(--c3) !important; border-color: #c084fc !important; }
 
-    .hit-ok { box-shadow: inset 0 0 0 2px #4ade80, 0 0 8px rgba(74, 222, 128, 0.5); }
-    .hit-miss { opacity: 0.45; }
+    .is-hit { box-shadow: inset 0 0 0 2px #4ade80, 0 0 8px rgba(74, 222, 128, 0.5); }
+    .is-miss { opacity: 0.42; }
 
-    .ai-btn {
+    .ai-box {
       width: 100%;
       height: 34px;
       border-radius: 6px;
@@ -198,7 +210,7 @@
       justify-content: center;
       line-height: 1.1;
     }
-    .ai-sub { font-size: 9px; color: #38bdf8; }
+    .ai-pct { font-size: 9px; color: #38bdf8; }
 
     #popover {
       position: fixed;
@@ -207,11 +219,11 @@
       border: 1px solid #64748b;
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
-      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.75);
+      z-index: 120;
       gap: 5px;
     }
-    .pop-btn {
+    .pop-opt {
       width: 38px;
       height: 36px;
       border: none;
@@ -221,19 +233,19 @@
       color: #fff;
       cursor: pointer;
     }
-    .pop-clear { background: #475569; font-size: 11px; width: 42px; }
+    .pop-clr { background: #475569; font-size: 11px; width: 42px; }
 
-    .modal-backdrop {
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.78);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 200;
       padding: 14px;
     }
-    .modal-box {
+    .dialog {
       background: #1e293b;
       border: 1px solid #475569;
       border-radius: 14px;
@@ -243,9 +255,16 @@
       overflow-y: auto;
       padding: 16px;
     }
-    .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 10px; display: flex; justify-content: space-between; }
-    .close-x { background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; }
-    textarea, input[type="text"], input[type="password"] {
+    .dialog-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .x-btn { background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+    input, textarea {
       width: 100%;
       background: #0f172a;
       border: 1px solid #475569;
@@ -256,30 +275,30 @@
       margin-bottom: 10px;
       font-family: inherit;
     }
-    .btn-primary {
-      background: #2563eb;
-      color: #fff;
+    .act-btn {
+      width: 100%;
+      padding: 10px;
       border: none;
-      padding: 10px 14px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 13px;
-      width: 100%;
+      color: #fff;
+      background: #2563eb;
       cursor: pointer;
       margin-bottom: 8px;
     }
-    .btn-warn { background: #d97706; }
-    .btn-danger { background: #dc2626; }
-    .btn-sec { background: #334155; }
+    .act-warn { background: #d97706; }
+    .act-red { background: #dc2626; }
+    .act-gray { background: #334155; }
 
-    .sub-switcher {
+    .cols-top {
       display: flex;
       gap: 8px;
       padding: 10px;
-      background: #162032;
+      background: #131c31;
       border-bottom: 1px solid var(--border);
     }
-    .sub-btn {
+    .cols-tab {
       flex: 1;
       padding: 8px;
       border-radius: 8px;
@@ -290,41 +309,41 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .sub-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .cols-grid {
+    .cols-tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    .grid-27 {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
       gap: 8px;
       padding: 10px;
     }
-    .col-card {
+    .t-card {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 8px;
       padding: 6px;
       font-size: 11px;
     }
-    .col-card.leader {
+    .t-card.top-hit {
       border: 2px solid #eab308;
-      background: rgba(234, 179, 8, 0.08);
+      background: rgba(234, 179, 8, 0.09);
     }
-    .col-card-hdr {
+    .t-head {
       display: flex;
       justify-content: space-between;
       font-weight: 800;
+      padding-bottom: 4px;
       margin-bottom: 4px;
-      padding-bottom: 3px;
       border-bottom: 1px solid #334155;
     }
-    .col-row {
+    .t-line {
       display: flex;
       justify-content: space-between;
-      padding: 1px 2px;
+      padding: 1px 3px;
       border-radius: 3px;
     }
-    .col-row.ok { background: rgba(34, 197, 94, 0.22); color: #86efac; font-weight: 700; }
-    .col-row.bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-    .hist-card {
+    .t-line.ok { background: rgba(34, 197, 94, 0.22); color: #86efac; font-weight: 700; }
+    .t-line.no { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .h-item {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 10px;
@@ -336,85 +355,82 @@
 <body>
 
 <header>
-  <div class="title-wrap">
-    <span class="app-title">טוטו חברים</span>
-    <span class="round-badge" id="roundLabel">מחזור --</span>
-    <span class="live-pill" id="liveStatus"><span class="dot"></span> LIVE</span>
+  <div class="hdr-right">
+    <h1>טוטו חברים - ירון, סהר ושבי</h1>
+    <div class="hdr-sub">
+      <span id="roundText">ווינר 16 (סיום) - מחזור --</span>
+      <span class="live-tag"><span class="live-dot"></span> LIVE</span>
+    </div>
   </div>
-  <button class="admin-btn" onclick="openAdmin()">⚙️ ניהול</button>
+  <div class="hdr-actions">
+    <span id="lockPill" class="lock-pill open">🔓 פתוח</span>
+    <button class="btn-admin" onclick="openAdmin()">ניהול ⚙️</button>
+  </div>
 </header>
 
 <div class="tabs">
-  <div class="tab active" id="tab-w16" onclick="switchTab('w16')">ווינר 16</div>
-  <div class="tab" id="tab-w14" onclick="switchTab('w14')">מחצית (14)</div>
-  <div class="tab" id="tab-cols" onclick="switchTab('cols')">טורים 1:9</div>
-  <div class="tab" id="tab-hist" onclick="switchTab('hist')">היסטוריה</div>
+  <div class="tab active" id="t-16" onclick="setTab('16')">ווינר 16</div>
+  <div class="tab" id="t-14" onclick="setTab('14')">מחצית (14)</div>
+  <div class="tab" id="t-cols" onclick="setTab('cols')">טורים 1:9</div>
+  <div class="tab" id="t-hist" onclick="setTab('hist')">היסטוריה</div>
 </div>
 
-<div id="lockBanner" class="lock-banner" style="display:none;">🔒 הניחושים נעולים לעריכה (עמודת אמת פתוחה)</div>
-
-<main id="mainContent"></main>
-
+<div id="viewArea"></div>
 <div id="popover"></div>
 
-<div class="modal-backdrop" id="aiModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-box">
-    <div class="modal-title">
-      <span id="aiModalTitle">ניתוח AI</span>
-      <button class="close-x" onclick="document.getElementById('aiModal').style.display='none'">&times;</button>
+<div class="backdrop" id="aiDlg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="dialog">
+    <div class="dialog-hdr">
+      <span id="aiDlgTitle">ניתוח AI</span>
+      <button class="x-btn" onclick="document.getElementById('aiDlg').style.display='none'">&times;</button>
     </div>
-    <div id="aiModalBody" style="font-size:14px; line-height:1.5;"></div>
+    <div id="aiDlgBody" style="font-size:14px; line-height:1.5;"></div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="adminModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-box">
-    <div class="modal-title">
+<div class="backdrop" id="adminDlg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="dialog">
+    <div class="dialog-hdr">
       <span>ניהול מערכת</span>
-      <button class="close-x" onclick="document.getElementById('adminModal').style.display='none'">&times;</button>
+      <button class="x-btn" onclick="document.getElementById('adminDlg').style.display='none'">&times;</button>
     </div>
-    <div id="adminAuth">
-      <input type="password" id="adminPin" placeholder="הזן קוד ניהול (1809)" inputmode="numeric" />
-      <button class="btn-primary" onclick="checkPin()">כניסה</button>
+    <div id="pinBox">
+      <input type="password" id="pinInp" placeholder="קוד ניהול (1809)" inputmode="numeric" />
+      <button class="act-btn" onclick="verifyPin()">כניסה לניהול</button>
     </div>
-    <div id="adminPanel" style="display:none;">
-      <button class="btn-primary btn-warn" id="toggleLockBtn" onclick="toggleLock()">🔒 נעל ניחושים</button>
-      <button class="btn-primary btn-sec" onclick="forceLiveSync()">🔄 רענן תוצאות חיות מ-ESPN עכשיו</button>
-      <button class="btn-primary btn-sec" onclick="archiveNow()">📦 שמור מחזור נוכחי להיסטוריה</button>
+    <div id="ctrlBox" style="display:none;">
+      <button class="act-btn act-warn" id="lockBtn" onclick="toggleLock()">🔒 נעל ניחושים</button>
+      <button class="act-btn act-gray" onclick="manualLiveRefresh()">🔄 סנכרן תוצאות חיות מ-ESPN עכשיו</button>
+      <button class="act-btn act-gray" onclick="saveToHistory()">📦 שמור מחזור נוכחי להיסטוריה</button>
       <hr style="border-color:#334155; margin:12px 0;" />
       <label style="font-size:12px; font-weight:700;">מספר מחזור:</label>
-      <input type="text" id="inpRound" placeholder="לדוגמה: 270101" />
-      <label style="font-size:12px; font-weight:700;">רשימת משחקים (פורמט: קבוצה א - קבוצה ב | מועד וליגה | 1:50 X:25 2:25 | נימוק):</label>
-      <textarea id="inpMatches" rows="7" placeholder="הדבק כאן שורות משחקים..."></textarea>
-      <div style="display:flex; gap:6px; margin-bottom:6px;">
-        <button class="btn-primary" onclick="applyData('w16', true)">עדכן AI בלבד (16)</button>
-        <button class="btn-primary" onclick="applyData('w14', true)">עדכן AI בלבד (14)</button>
+      <input type="text" id="roundInp" placeholder="לדוגמה: 270101" />
+      <label style="font-size:12px; font-weight:700;">הדבק משחקים (פורמט: קבוצה א - קבוצה ב | מועד וליגה | 1:50 X:25 2:25 | נימוק):</label>
+      <textarea id="bulkInp" rows="7" placeholder="הדבק כאן שורות משחקים..."></textarea>
+      <div style="display:flex; gap:6px;">
+        <button class="act-btn" onclick="importRows('16', true)">עדכן AI בלבד (16)</button>
+        <button class="act-btn" onclick="importRows('14', true)">עדכן AI בלבד (14)</button>
       </div>
       <div style="display:flex; gap:6px;">
-        <button class="btn-primary btn-danger" onclick="applyData('w16', false)">איפוס מחזור חדש (16)</button>
-        <button class="btn-primary btn-danger" onclick="applyData('w14', false)">איפוס מחזור חדש (14)</button>
+        <button class="act-btn act-red" onclick="importRows('16', false)">טען מחזור חדש (16)</button>
+        <button class="act-btn act-red" onclick="importRows('14', false)">טען מחזור חדש (14)</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-// מחיקת Service Worker ישן ומטמון למניעת תקיעות
+// ניקוי Service Worker ומטמון ישן למניעת תקיעות
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    for (let reg of regs) reg.unregister();
-  });
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
 }
 if ('caches' in window) {
-  caches.keys().then(names => {
-    for (let name of names) caches.delete(name);
-  });
+  caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
 }
 
-const DB_URL = 'https://toto-freinds-default-rtdb.firebaseio.com/totoState.json';
-const ADMIN_CODE = '1809';
+const FIREBASE_URL = 'https://toto-freinds-default-rtdb.firebaseio.com/totoState.json';
+const ADMIN_PIN = '1809';
 
-// רשימת ליגות ESPN (שמירה במטמון הדפדפן ל-60 שניות למניעת עומס וחסימות)
 const ESPN_LEAGUES = [
   'isr.1',
   'eng.1', 'eng.2', 'eng.fa', 'eng.league_cup',
@@ -426,7 +442,7 @@ const ESPN_LEAGUES = [
   'ned.1', 'por.1', 'bel.1', 'tur.1', 'sco.1', 'gre.1'
 ];
 
-const REDUCE_1_9 = [
+const MATRIX_27 = [
   [0,0,0,0,0],[0,0,1,1,2],[0,0,2,2,1],
   [0,1,0,1,1],[0,1,1,2,0],[0,1,2,0,2],
   [0,2,0,2,2],[0,2,1,0,1],[0,2,2,1,0],
@@ -438,167 +454,237 @@ const REDUCE_1_9 = [
   [2,2,0,1,0],[2,2,1,2,2],[2,2,2,0,1]
 ];
 
-let state = {
+let rawDb = {};
+let appState = {
   round: '270101',
   locked: false,
-  lastUpdated: Date.now(),
-  w16: [],
-  w14: [],
+  updatedAt: Date.now(),
+  list16: [],
+  list14: [],
   history: []
 };
 
-let activeTab = 'w16';
-let colsMode = 'w16';
-let liveMatchesCache = [];
-let lastEspnFetchTime = 0;
-let adminUnlocked = false;
+let currentTab = '16';
+let colsSubTab = '16';
+let pinOk = false;
+let espnEvents = [];
+let lastFetchTs = 0;
 
-function makeEmptyList(count) {
-  return Array.from({ length: count }, (_, i) => ({
+function defaultRows(n) {
+  return Array.from({ length: n }, (_, i) => ({
     id: i + 1,
-    teams: `משחק ${i + 1}`,
+    match: `משחק ${i + 1}`,
     meta: '',
     yaron: '',
     sahar: '',
     shabi: '',
-    majOverride: '',
-    real: '',
-    liveText: '',
-    liveFinished: false,
-    ai: { p1: 34, px: 33, p2: 33, reason: 'טרם הוזן ניתוח' }
+    majority: '',
+    truth: '',
+    liveInfo: '',
+    isDone: false,
+    ai: { p1: 34, px: 33, p2: 33, reason: '' }
   }));
 }
 
-async function loadState() {
-  try {
-    const res = await fetch(DB_URL);
-    const data = await res.json();
-    if (data && typeof data === 'object') {
-      state.round = data.round || '270101';
-      state.locked = !!data.locked;
-      state.lastUpdated = data.lastUpdated || Date.now();
-      state.w16 = Array.isArray(data.w16) && data.w16.length ? data.w16 : makeEmptyList(16);
-      state.w14 = Array.isArray(data.w14) && data.w14.length ? data.w14 : makeEmptyList(14);
-      state.history = Array.isArray(data.history) ? data.history : [];
-      checkAutoArchive();
-    } else {
-      state.w16 = makeEmptyList(16);
-      state.w14 = makeEmptyList(14);
-      await saveState();
-    }
-  } catch (e) {
-    if (!state.w16.length) state.w16 = makeEmptyList(16);
-    if (!state.w14.length) state.w14 = makeEmptyList(14);
+// קריאה חכמה מ-Firebase שתומכת בכל שמות השדות מהגרסאות הקודמות שלך
+function normalizeRow(item, idx) {
+  if (!item || typeof item !== 'object') return defaultRows(1)[0];
+  const matchName = item.match || item.teams || item.name || item.title || (item.home && item.away ? `${item.home} - ${item.away}` : `משחק ${idx + 1}`);
+  const metaText = item.meta || item.info || item.league || item.time || '';
+  const yaronPick = item.yaron || item.u1 || item.p1 || '';
+  const saharPick = item.sahar || item.u2 || item.p2 || '';
+  const shabiPick = item.shabi || item.u3 || item.p3 || '';
+  const majPick = item.majority || item.majOverride || item.maj || item.net || '';
+  const truthPick = item.truth || item.real || item.actual || item.result || '';
+
+  let aiObj = { p1: 34, px: 33, p2: 33, reason: '' };
+  if (item.ai && typeof item.ai === 'object') {
+    aiObj = {
+      p1: Number(item.ai.p1 ?? item.ai['1'] ?? 34),
+      px: Number(item.ai.px ?? item.ai.X ?? item.ai.x ?? 33),
+      p2: Number(item.ai.p2 ?? item.ai['2'] ?? 33),
+      reason: item.ai.reason || item.ai.text || item.ai.note || ''
+    };
+  } else if (item.ai1 !== undefined) {
+    aiObj = {
+      p1: Number(item.ai1 || 34),
+      px: Number(item.aix || 33),
+      p2: Number(item.ai2 || 33),
+      reason: item.aiReason || ''
+    };
   }
-  render();
+
+  return {
+    id: item.id || idx + 1,
+    match: matchName,
+    meta: metaText,
+    yaron: yaronPick,
+    sahar: saharPick,
+    shabi: shabiPick,
+    majority: majPick,
+    truth: truthPick,
+    liveInfo: item.liveInfo || item.liveText || '',
+    isDone: !!(item.isDone || item.liveFinished),
+    ai: aiObj
+  };
 }
 
-async function saveState() {
-  state.lastUpdated = Date.now();
+async function fetchDb() {
   try {
-    await fetch(DB_URL, {
+    const res = await fetch(FIREBASE_URL);
+    const data = await res.json();
+    if (data && typeof data === 'object') {
+      rawDb = data;
+      appState.round = data.round || data.roundNumber || data.mahzor || '270101';
+      appState.locked = !!(data.locked || data.isLocked);
+      appState.updatedAt = data.updatedAt || data.lastUpdated || Date.now();
+
+      const arr16 = data.games16 || data.matches16 || data.toto16 || data.winner16 || data.w16 || data.games || [];
+      const arr14 = data.games14 || data.matches14 || data.toto14 || data.half14 || data.w14 || [];
+
+      appState.list16 = Array.isArray(arr16) && arr16.length ? arr16.map((x, i) => normalizeRow(x, i)) : defaultRows(16);
+      appState.list14 = Array.isArray(arr14) && arr14.length ? arr14.map((x, i) => normalizeRow(x, i)) : defaultRows(14);
+      appState.history = Array.isArray(data.history) ? data.history : [];
+      autoArchiveCheck();
+    } else {
+      appState.list16 = defaultRows(16);
+      appState.list14 = defaultRows(14);
+    }
+  } catch (e) {
+    if (!appState.list16.length) appState.list16 = defaultRows(16);
+    if (!appState.list14.length) appState.list14 = defaultRows(14);
+  }
+  renderApp();
+}
+
+async function pushDb() {
+  appState.updatedAt = Date.now();
+  // שומר גם בשמות המקוריים וגם בשמות המעודכנים כדי לשמור על 100% תאימות לאחור
+  const payload = {
+    ...rawDb,
+    round: appState.round,
+    locked: appState.locked,
+    updatedAt: appState.updatedAt,
+    games16: appState.list16,
+    games14: appState.list14,
+    w16: appState.list16,
+    w14: appState.list14,
+    history: appState.history
+  };
+  try {
+    await fetch(FIREBASE_URL, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state)
+      body: JSON.stringify(payload)
     });
   } catch (e) {}
 }
 
-function calcMajority(row) {
-  if (row.majOverride) return row.majOverride;
-  const votes = [row.yaron, row.sahar, row.shabi].filter(v => v === '1' || v === 'X' || v === '2');
-  const counts = { '1': 0, 'X': 0, '2': 0 };
-  votes.forEach(v => counts[v]++);
-  if (counts['1'] >= 2) return '1';
-  if (counts['X'] >= 2) return 'X';
-  if (counts['2'] >= 2) return '2';
+function getMajority(row) {
+  if (row.majority) return row.majority;
+  const picks = [row.yaron, row.sahar, row.shabi].filter(v => v === '1' || v === 'X' || v === '2');
+  const cnt = { '1': 0, 'X': 0, '2': 0 };
+  picks.forEach(p => cnt[p]++);
+  if (cnt['1'] >= 2) return '1';
+  if (cnt['X'] >= 2) return 'X';
+  if (cnt['2'] >= 2) return '2';
   return '';
 }
 
-function isHit(pick, real) {
-  if (!pick || !real) return null;
+function checkHit(pick, truth) {
+  if (!pick || !truth) return null;
   if (pick === '3') return true;
-  return pick === real;
+  return pick === truth;
 }
 
-function getBestAiSign(ai) {
+function bestAi(ai) {
   if (!ai) return '-';
-  const max = Math.max(ai.p1 || 0, ai.px || 0, ai.p2 || 0);
-  if (max === ai.p1) return '1';
-  if (max === ai.px) return 'X';
+  const m = Math.max(ai.p1 || 0, ai.px || 0, ai.p2 || 0);
+  if (m === ai.p1) return '1';
+  if (m === ai.px) return 'X';
   return '2';
 }
 
-function render() {
-  document.getElementById('roundLabel').textContent = `מחזור ${state.round}`;
-  document.getElementById('lockBanner').style.display = state.locked ? 'block' : 'none';
-  if (adminUnlocked) {
-    document.getElementById('toggleLockBtn').textContent = state.locked ? '🔓 בטל נעילת ניחושים' : '🔒 נעל ניחושים';
+function renderApp() {
+  const modeLabel = currentTab === '14' ? 'מחצית (14)' : 'ווינר 16 (סיום)';
+  document.getElementById('roundText').textContent = `${modeLabel} - מחזור ${appState.round}`;
+
+  const pill = document.getElementById('lockPill');
+  if (appState.locked) {
+    pill.textContent = '🔒 נעול';
+    pill.classList.remove('open');
+  } else {
+    pill.textContent = '🔓 פתוח';
+    pill.classList.add('open');
   }
 
-  ['w16', 'w14', 'cols', 'hist'].forEach(t => {
-    document.getElementById(`tab-${t}`).classList.toggle('active', activeTab === t);
+  if (pinOk) {
+    document.getElementById('lockBtn').textContent = appState.locked ? '🔓 פתח נעילת ניחושים' : '🔒 נעל ניחושים';
+  }
+
+  ['16', '14', 'cols', 'hist'].forEach(t => {
+    document.getElementById(`t-${t}`).classList.toggle('active', currentTab === t);
   });
 
-  const main = document.getElementById('mainContent');
-  if (activeTab === 'w16' || activeTab === 'w14') {
-    main.innerHTML = renderTable(activeTab);
-  } else if (activeTab === 'cols') {
-    main.innerHTML = renderColumns();
+  const area = document.getElementById('viewArea');
+  if (currentTab === '16' || currentTab === '14') {
+    area.innerHTML = buildTableHtml(currentTab);
+  } else if (currentTab === 'cols') {
+    area.innerHTML = buildColsHtml();
   } else {
-    main.innerHTML = renderHistory();
+    area.innerHTML = buildHistHtml();
   }
 }
 
-function renderTable(mode) {
-  const rows = state[mode];
+function buildTableHtml(mode) {
+  const rows = mode === '16' ? appState.list16 : appState.list14;
   let html = `<table>
     <thead>
       <tr>
-        <th class="col-match">משחק</th>
-        <th class="col-pick">ירון</th>
-        <th class="col-pick">סהר</th>
-        <th class="col-pick">שבי</th>
-        <th class="col-maj">הרוב</th>
-        <th class="col-ai">AI 🤖</th>
-        <th class="col-real">אמת</th>
+        <th class="c-match">משחק</th>
+        <th class="c-user">ירון</th>
+        <th class="c-user">סהר</th>
+        <th class="c-user">שבי</th>
+        <th class="c-maj">הרוב</th>
+        <th class="c-ai">AI 🤖</th>
+        <th class="c-real">אמת</th>
       </tr>
     </thead>
     <tbody>`;
 
   rows.forEach((r, idx) => {
-    const maj = calcMajority(r);
-    const aiSign = getBestAiSign(r.ai);
-    const aiPct = r.ai ? Math.max(r.ai.p1, r.ai.px, r.ai.p2) + '%' : '';
+    const maj = getMajority(r);
+    const aiSign = bestAi(r.ai);
+    const aiPct = r.ai ? Math.max(r.ai.p1 || 0, r.ai.px || 0, r.ai.p2 || 0) + '%' : '';
 
-    const renderCell = (field, val, allowTriple) => {
-      const hit = isHit(val, r.real);
-      const hitClass = hit === true ? 'hit-ok' : (hit === false ? 'hit-miss' : '');
-      const valClass = val ? `val-${val}` : '';
-      return `<div class="cell-btn ${valClass} ${hitClass}" onclick="openPicker(event, '${mode}', ${idx}, '${field}', ${allowTriple})">${val || ''}</div>`;
+    const box = (field, val, triple) => {
+      const hit = checkHit(val, r.truth);
+      const hCls = hit === true ? 'is-hit' : (hit === false ? 'is-miss' : '');
+      const vCls = val ? `v-${val}` : '';
+      return `<div class="pick-box ${vCls} ${hCls}" onclick="openPickMenu(event, '${mode}', ${idx}, '${field}', ${triple})">${val || ''}</div>`;
     };
 
-    const liveHtml = r.liveText
-      ? `<div class="live-badge ${r.liveFinished ? 'ft' : ''}">${r.liveText}</div>`
+    const liveBadge = r.liveInfo
+      ? `<div class="m-live ${r.isDone ? 'done' : ''}">${r.liveInfo}</div>`
       : '';
 
     html += `<tr>
-      <td class="col-match">
-        <div class="match-teams"><span class="match-num">${r.id}.</span>${r.teams}</div>
-        ${r.meta ? `<div class="match-meta">${r.meta}</div>` : ''}
-        ${liveHtml}
+      <td class="c-match">
+        <div class="m-title"><span class="m-num">${r.id}.</span>${r.match}</div>
+        ${r.meta ? `<div class="m-meta">${r.meta}</div>` : ''}
+        ${liveBadge}
       </td>
-      <td>${renderCell('yaron', r.yaron, false)}</td>
-      <td>${renderCell('sahar', r.sahar, false)}</td>
-      <td>${renderCell('shabi', r.shabi, false)}</td>
-      <td>${renderCell('majOverride', maj, true)}</td>
+      <td>${box('yaron', r.yaron, false)}</td>
+      <td>${box('sahar', r.sahar, false)}</td>
+      <td>${box('shabi', r.shabi, false)}</td>
+      <td>${box('majority', maj, true)}</td>
       <td>
-        <div class="ai-btn" onclick="openAiModal('${mode}', ${idx})">
+        <div class="ai-box" onclick="showAi('${mode}', ${idx})">
           <span>${aiSign}</span>
-          <span class="ai-sub">${aiPct}</span>
+          <span class="ai-pct">${aiPct}</span>
         </div>
       </td>
-      <td>${renderCell('real', r.real, false)}</td>
+      <td>${box('truth', r.truth, false)}</td>
     </tr>`;
   });
 
@@ -606,27 +692,26 @@ function renderTable(mode) {
   return html;
 }
 
-function openPicker(ev, mode, idx, field, allowTriple) {
+function openPickMenu(ev, mode, idx, field, triple) {
   ev.stopPropagation();
-  if (state.locked && field !== 'real') {
-    alert('הניחושים נעולים כעת. ניתן לשחרר דרך כפתור הניהול.');
+  if (appState.locked && field !== 'truth') {
+    alert('הניחושים נעולים לעריכה. עמודת אמת פתוחה.');
     return;
   }
   const pop = document.getElementById('popover');
-  const opts = allowTriple ? ['1', 'X', '2', '3'] : ['1', 'X', '2'];
-  let btns = opts.map(o => `<button class="pop-btn val-${o}" onclick="setPick('${mode}', ${idx}, '${field}', '${o}')">${o}</button>`).join('');
-  btns += `<button class="pop-btn pop-clear" onclick="setPick('${mode}', ${idx}, '${field}', '')">נקה</button>`;
-  pop.innerHTML = btns;
+  const opts = triple ? ['1', 'X', '2', '3'] : ['1', 'X', '2'];
+  let html = opts.map(o => `<button class="pop-opt v-${o}" onclick="choosePick('${mode}', ${idx}, '${field}', '${o}')">${o}</button>`).join('');
+  html += `<button class="pop-opt pop-clr" onclick="choosePick('${mode}', ${idx}, '${field}', '')">נקה</button>`;
+  pop.innerHTML = html;
   pop.style.display = 'flex';
 
   const rect = ev.currentTarget.getBoundingClientRect();
-  const popW = allowTriple ? 225 : 185;
-  let left = rect.left + (rect.width / 2) - (popW / 2);
+  const w = triple ? 225 : 185;
+  let left = rect.left + rect.width / 2 - w / 2;
   if (left < 8) left = 8;
-  if (left + popW > window.innerWidth - 8) left = window.innerWidth - popW - 8;
+  if (left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
   let top = rect.top - 48;
-  if (top < 55) top = rect.bottom + 6;
-
+  if (top < 60) top = rect.bottom + 6;
   pop.style.left = `${left}px`;
   pop.style.top = `${top}px`;
 }
@@ -635,93 +720,86 @@ document.addEventListener('click', () => {
   document.getElementById('popover').style.display = 'none';
 });
 
-async function setPick(mode, idx, field, val) {
+async function choosePick(mode, idx, field, val) {
   document.getElementById('popover').style.display = 'none';
-  state[mode][idx][field] = val;
-  render();
-  await saveState();
+  const list = mode === '16' ? appState.list16 : appState.list14;
+  list[idx][field] = val;
+  renderApp();
+  await pushDb();
 }
 
-function openAiModal(mode, idx) {
-  const row = state[mode][idx];
-  const ai = row.ai || { p1: 34, px: 33, p2: 33, reason: 'אין מידע' };
-  document.getElementById('aiModalTitle').textContent = `🤖 ${row.teams}`;
-  document.getElementById('aiModalBody').innerHTML = `
+function showAi(mode, idx) {
+  const list = mode === '16' ? appState.list16 : appState.list14;
+  const r = list[idx];
+  const ai = r.ai || { p1: 34, px: 33, p2: 33, reason: '' };
+  document.getElementById('aiDlgTitle').textContent = `🤖 ${r.match}`;
+  document.getElementById('aiDlgBody').innerHTML = `
     <div style="display:flex; gap:8px; margin-bottom:12px; text-align:center;">
       <div style="flex:1; background:#1d4ed8; padding:8px; border-radius:8px;"><b>1</b><br>${ai.p1}%</div>
       <div style="flex:1; background:#c2410c; padding:8px; border-radius:8px;"><b>X</b><br>${ai.px}%</div>
       <div style="flex:1; background:#15803d; padding:8px; border-radius:8px;"><b>2</b><br>${ai.p2}%</div>
     </div>
     <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155;">
-      <b>נימוק מקצועי (${mode === 'w16' ? '90 דקות' : 'מחצית 45 דקות'}):</b><br>${ai.reason || 'ללא נימוק'}
+      <b>נימוק (${mode === '16' ? 'סיום 90 דקות' : 'מחצית 45 דקות'}):</b><br>${ai.reason || 'טרם הוזן נימוק'}
     </div>
   `;
-  document.getElementById('aiModal').style.display = 'flex';
+  document.getElementById('aiDlg').style.display = 'flex';
 }
 
-function generateColumnsData(mode) {
-  const rows = state[mode];
-  const base = rows.map(r => calcMajority(r) || '1');
-  const tripleIndices = [];
-  base.forEach((v, i) => {
-    if (v === '3' && tripleIndices.length < 5) tripleIndices.push(i);
-  });
+function compute27(mode) {
+  const rows = mode === '16' ? appState.list16 : appState.list14;
+  const base = rows.map(r => getMajority(r) || '1');
+  const triples = [];
+  base.forEach((v, i) => { if (v === '3' && triples.length < 5) triples.push(i); });
 
   const signs = ['1', 'X', '2'];
-  const columns = REDUCE_1_9.map((pattern, cIdx) => {
+  const cols = MATRIX_27.map((pat, cIdx) => {
     const picks = [...base];
-    tripleIndices.forEach((rowIdx, tPos) => {
-      picks[rowIdx] = signs[pattern[tPos]];
-    });
+    triples.forEach((rowIdx, tIdx) => { picks[rowIdx] = signs[pat[tIdx]]; });
     picks.forEach((p, i) => { if (p === '3') picks[i] = '1'; });
-
     let hits = 0;
-    picks.forEach((p, i) => {
-      if (rows[i].real && p === rows[i].real) hits++;
-    });
+    picks.forEach((p, i) => { if (rows[i].truth && p === rows[i].truth) hits++; });
     return { num: cIdx + 1, picks, hits };
   });
 
-  const maxHits = Math.max(...columns.map(c => c.hits));
-  const hasAnyReal = rows.some(r => !!r.real);
-  return { columns, maxHits: hasAnyReal ? maxHits : -1, rows };
+  const anyTruth = rows.some(r => !!r.truth);
+  const maxHits = anyTruth ? Math.max(...cols.map(c => c.hits)) : -1;
+  return { cols, maxHits, rows };
 }
 
-function renderColumns() {
-  const { columns, maxHits, rows } = generateColumnsData(colsMode);
+function buildColsHtml() {
+  const { cols, maxHits, rows } = compute27(colsSubTab);
   let html = `
-    <div class="sub-switcher">
-      <button class="sub-btn ${colsMode === 'w16' ? 'active' : ''}" onclick="colsMode='w16';render()">ווינר 16 (27 טורים)</button>
-      <button class="sub-btn ${colsMode === 'w14' ? 'active' : ''}" onclick="colsMode='w14';render()">מחצית 14 (27 טורים)</button>
+    <div class="cols-top">
+      <button class="cols-tab ${colsSubTab === '16' ? 'active' : ''}" onclick="colsSubTab='16';renderApp()">ווינר 16 (27 טורים)</button>
+      <button class="cols-tab ${colsSubTab === '14' ? 'active' : ''}" onclick="colsSubTab='14';renderApp()">מחצית 14 (27 טורים)</button>
     </div>
-    <div class="cols-grid">
+    <div class="grid-27">
   `;
-
-  columns.forEach(col => {
-    const isLeader = maxHits > 0 && col.hits === maxHits;
-    html += `<div class="col-card ${isLeader ? 'leader' : ''}">
-      <div class="col-card-hdr">
-        <span>טור ${col.num} ${isLeader ? '🏆' : ''}</span>
-        <span style="color:#38bdf8;">${col.hits}/${rows.length}</span>
+  cols.forEach(c => {
+    const lead = maxHits > 0 && c.hits === maxHits;
+    html += `<div class="t-card ${lead ? 'top-hit' : ''}">
+      <div class="t-head">
+        <span>טור ${c.num} ${lead ? '🏆' : ''}</span>
+        <span style="color:#38bdf8;">${c.hits}/${rows.length}</span>
       </div>`;
-    col.picks.forEach((p, i) => {
-      const real = rows[i].real;
-      const cls = real ? (p === real ? 'ok' : 'bad') : '';
-      html += `<div class="col-row ${cls}"><span>${i + 1}.</span><b>${p}</b></div>`;
+    c.picks.forEach((p, i) => {
+      const tr = rows[i].truth;
+      const cls = tr ? (p === tr ? 'ok' : 'no') : '';
+      html += `<div class="t-line ${cls}"><span>${i + 1}.</span><b>${p}</b></div>`;
     });
     html += `</div>`;
   });
-
   html += `</div>`;
   return html;
 }
 
-function renderHistory() {
-  if (!state.history.length) {
-    return `<div style="padding:30px; text-align:center; color:#94a3b8;">אין עדיין מחזורים שמורים בהיסטוריה.</div>`;
+function buildHistHtml() {
+  if (!appState.history.length) {
+    return `<div style="padding:30px; text-align:center; color:#94a3b8;">אין עדיין מחזורים בהיסטוריה.</div>`;
   }
-  return state.history.map(h => `
-    <div class="hist-card">
+  return appState.history.map(h => `
+    <div class="h-item">
       <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
         <span>מחזור ${h.round}</span>
         <span style="color:#94a3b8; font-size:12px;">${h.date}</span>
@@ -731,24 +809,29 @@ function renderHistory() {
   `).join('');
 }
 
-function switchTab(tab) {
-  activeTab = tab;
-  render();
+function setTab(t) {
+  currentTab = t;
+  renderApp();
 }
 
-// משיכה ישירה מ-ESPN כל 60 שניות ללא תלות בקובץ api/live.js חיצוני
-const HE_EN_MAP = {
+// סנכרון חי ישירות מ-ESPN כל 60 שניות
+const TEAM_DICT = {
   'מכבי תל אביב': 'maccabi tel aviv',
+  'מכבי תא': 'maccabi tel aviv',
   'הפועל תל אביב': 'hapoel tel aviv',
+  'הפועל תא': 'hapoel tel aviv',
   'מכבי חיפה': 'maccabi haifa',
   'הפועל באר שבע': 'hapoel beer sheva',
+  'הפועל בש': 'hapoel beer sheva',
   'ביתר ירושלים': 'beitar jerusalem',
   'הפועל ירושלים': 'hapoel jerusalem',
   'בני סכנין': 'bnei sakhnin',
   'מכבי נתניה': 'maccabi netanya',
   'הפועל חיפה': 'hapoel haifa',
   'עירוני קריית שמונה': 'ironi kiryat shmona',
+  'קריית שמונה': 'ironi kiryat shmona',
   'מכבי בני ריינה': 'bnei reineh',
+  'בני ריינה': 'bnei reineh',
   'הפועל חדרה': 'hapoel hadera',
   'מכבי פתח תקווה': 'maccabi petah tikva',
   'הפועל פתח תקווה': 'hapoel petah tikva',
@@ -765,73 +848,102 @@ const HE_EN_MAP = {
   'אסטון וילה': 'aston villa',
   'ברייטון': 'brighton',
   'ווסטהאם': 'west ham',
+  'בורנמות': 'bournemouth',
+  'פולהאם': 'fulham',
+  'ברנטפורד': 'brentford',
+  'אברטון': 'everton',
+  'נוטינגהאם': 'nottingham forest',
+  'קריסטל פאלאס': 'crystal palace',
+  'וולבס': 'wolverhampton',
+  'לסטר': 'leicester',
+  'איפסוויץ': 'ipswich',
+  'סאותהמפטון': 'southampton',
   'ריאל מדריד': 'real madrid',
   'ברצלונה': 'barcelona',
   'אתלטיקו מדריד': 'atletico madrid',
+  'אתלטיק בילבאו': 'athletic club',
+  'ריאל סוסיאדד': 'real sociedad',
+  'ויאריאל': 'villarreal',
+  'בטיס': 'real betis',
+  'סביליה': 'sevilla',
+  'ולנסיה': 'valencia',
+  'גירונה': 'girona',
+  'סלטה ויגו': 'celta vigo',
+  'מיורקה': 'mallorca',
+  'אוסאסונה': 'osasuna',
+  'חטאפה': 'getafe',
   'באיירן מינכן': 'bayern munich',
   'דורטמונד': 'borussia dortmund',
   'לברקוזן': 'bayer leverkusen',
+  'לייפציג': 'rb leipzig',
+  'שטוטגרט': 'stuttgart',
+  'פרנקפורט': 'eintracht frankfurt',
   'אינטר': 'inter',
   'מילאן': 'ac milan',
   'יובנטוס': 'juventus',
   'נאפולי': 'napoli',
   'רומא': 'roma',
+  'לאציו': 'lazio',
   'אטאלנטה': 'atalanta',
+  'פיורנטינה': 'fiorentina',
+  'בולוניה': 'bologna',
   'פריז סן זרמן': 'paris saint germain',
-  'פ.ס.ז': 'paris saint germain'
+  'פ.ס.ז': 'paris saint germain',
+  'מונאקו': 'monaco',
+  'מארסיי': 'marseille',
+  'ליון': 'lyon',
+  'ליל': 'lille'
 };
 
-function normalizeTeam(str) {
-  let clean = (str || '').replace(/['"״׳\-]/g, '').trim().toLowerCase();
-  for (const [he, en] of Object.entries(HE_EN_MAP)) {
-    const cleanHe = he.replace(/['"״׳\-]/g, '');
-    if (clean.includes(cleanHe)) return en;
+function cleanName(s) {
+  let c = (s || '').replace(/['"״׳\-]/g, '').trim().toLowerCase();
+  for (const [he, en] of Object.entries(TEAM_DICT)) {
+    const ch = he.replace(/['"״׳\-]/g, '');
+    if (c.includes(ch)) return en;
   }
-  return clean;
+  return c;
 }
 
-function matchEspnEvent(rowTeams, events) {
-  const parts = rowTeams.split('-');
+function findMatchInEspn(matchStr, events) {
+  const parts = matchStr.split('-');
   if (parts.length < 2) return null;
-  const hNorm = normalizeTeam(parts[0]);
-  const aNorm = normalizeTeam(parts[1]);
+  const h = cleanName(parts[0]);
+  const a = cleanName(parts[1]);
 
   return events.find(ev => {
     const eh = (ev.homeName + ' ' + ev.homeShort).toLowerCase();
     const ea = (ev.awayName + ' ' + ev.awayShort).toLowerCase();
-    const hOk = hNorm.split(' ').some(w => w.length > 3 && eh.includes(w));
-    const aOk = aNorm.split(' ').some(w => w.length > 3 && ea.includes(w));
-    return hOk && aOk;
+    const hMatch = h.split(' ').some(w => w.length > 3 && eh.includes(w));
+    const aMatch = a.split(' ').some(w => w.length > 3 && ea.includes(w));
+    return hMatch && aMatch;
   });
 }
 
-function scoreToSign(h, a) {
+function toSign(h, a) {
   if (h > a) return '1';
   if (a > h) return '2';
   return 'X';
 }
 
-async function fetchEspnDirect(force = false) {
+async function pullEspn(force = false) {
   const now = Date.now();
-  if (!force && (now - lastEspnFetchTime) < 55000 && liveMatchesCache.length) {
-    return liveMatchesCache;
-  }
+  if (!force && (now - lastFetchTs) < 55000 && espnEvents.length) return espnEvents;
 
   const today = new Date();
   const yesterday = new Date(today.getTime() - 86400000);
-  const fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
-  const dateRange = `${fmt(yesterday)}-${fmt(today)}`;
+  const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+  const range = `${fmt(yesterday)}-${fmt(today)}`;
 
-  const requests = ESPN_LEAGUES.map(league =>
-    fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${dateRange}`)
+  const reqs = ESPN_LEAGUES.map(lg =>
+    fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${range}`)
       .then(r => r.ok ? r.json() : null)
       .catch(() => null)
   );
 
-  const results = await Promise.all(requests);
-  const matches = [];
+  const all = await Promise.all(reqs);
+  const list = [];
 
-  for (const data of results) {
+  for (const data of all) {
     if (!data || !data.events) continue;
     for (const ev of data.events) {
       const comp = ev.competitions?.[0];
@@ -840,19 +952,18 @@ async function fetchEspnDirect(force = false) {
       const away = comp.competitors?.find(c => c.homeAway === 'away');
       if (!home || !away) continue;
 
-      const homeHt = home.linescores?.[0]?.value ?? null;
-      const awayHt = away.linescores?.[0]?.value ?? null;
+      const hHt = home.linescores?.[0]?.value ?? null;
+      const aHt = away.linescores?.[0]?.value ?? null;
 
-      matches.push({
-        id: ev.id,
+      list.push({
         homeName: home.team?.displayName || home.team?.name || '',
         homeShort: home.team?.shortDisplayName || '',
         awayName: away.team?.displayName || away.team?.name || '',
         awayShort: away.team?.shortDisplayName || '',
         homeScore: parseInt(home.score ?? '0', 10),
         awayScore: parseInt(away.score ?? '0', 10),
-        homeHt: homeHt !== null ? parseInt(homeHt, 10) : null,
-        awayHt: awayHt !== null ? parseInt(awayHt, 10) : null,
+        homeHt: hHt !== null ? parseInt(hHt, 10) : null,
+        awayHt: aHt !== null ? parseInt(aHt, 10) : null,
         state: ev.status?.type?.state || 'pre',
         completed: ev.status?.type?.completed || false,
         period: ev.status?.period || 0,
@@ -862,91 +973,79 @@ async function fetchEspnDirect(force = false) {
     }
   }
 
-  if (matches.length) {
-    liveMatchesCache = matches;
-    lastEspnFetchTime = now;
+  if (list.length) {
+    espnEvents = list;
+    lastFetchTs = now;
   }
-  return liveMatchesCache;
+  return espnEvents;
 }
 
-async function syncLiveScores(force = false) {
+async function updateLive(force = false) {
   try {
-    const events = await fetchEspnDirect(force);
+    const events = await pullEspn(force);
     if (!events || !events.length) return;
+    let dirty = false;
 
-    let changed = false;
-
-    state.w16.forEach(row => {
-      const ev = matchEspnEvent(row.teams, events);
+    appState.list16.forEach(r => {
+      const ev = findMatchInEspn(r.match, events);
       if (!ev || ev.state === 'pre') return;
-
-      const label = ev.completed
-        ? `סיום ${ev.homeScore}-${ev.awayScore}`
-        : `${ev.detail || ev.clock} | ${ev.homeScore}-${ev.awayScore}`;
-
-      if (row.liveText !== label || row.liveFinished !== ev.completed) {
-        row.liveText = label;
-        row.liveFinished = ev.completed;
-        changed = true;
+      const lbl = ev.completed ? `סיום ${ev.homeScore}-${ev.awayScore}` : `${ev.detail || ev.clock} | ${ev.homeScore}-${ev.awayScore}`;
+      if (r.liveInfo !== lbl || r.isDone !== ev.completed) {
+        r.liveInfo = lbl;
+        r.isDone = ev.completed;
+        dirty = true;
       }
-
-      const newSign = scoreToSign(ev.homeScore, ev.awayScore);
-      if (row.real !== newSign) {
-        row.real = newSign;
-        changed = true;
+      const s = toSign(ev.homeScore, ev.awayScore);
+      if (r.truth !== s) {
+        r.truth = s;
+        dirty = true;
       }
     });
 
-    state.w14.forEach(row => {
-      const ev = matchEspnEvent(row.teams, events);
+    appState.list14.forEach(r => {
+      const ev = findMatchInEspn(r.match, events);
       if (!ev || ev.state === 'pre') return;
-
       const htDone = ev.period >= 2 || ev.completed || (ev.detail && ev.detail.toUpperCase().includes('HT'));
-      const hVal = (htDone && ev.homeHt !== null) ? ev.homeHt : ev.homeScore;
-      const aVal = (htDone && ev.awayHt !== null) ? ev.awayHt : ev.awayScore;
-
-      const label = htDone
-        ? `מחצית ${hVal}-${aVal}`
-        : `${ev.detail || ev.clock} | ${hVal}-${aVal}`;
-
-      if (row.liveText !== label || row.liveFinished !== htDone) {
-        row.liveText = label;
-        row.liveFinished = htDone;
-        changed = true;
+      const hs = (htDone && ev.homeHt !== null) ? ev.homeHt : ev.homeScore;
+      const as = (htDone && ev.awayHt !== null) ? ev.awayHt : ev.awayScore;
+      const lbl = htDone ? `מחצית ${hs}-${as}` : `${ev.detail || ev.clock} | ${hs}-${as}`;
+      if (r.liveInfo !== lbl || r.isDone !== htDone) {
+        r.liveInfo = lbl;
+        r.isDone = htDone;
+        dirty = true;
       }
-
-      const newSign = scoreToSign(hVal, aVal);
-      if (row.real !== newSign) {
-        row.real = newSign;
-        changed = true;
+      const s = toSign(hs, as);
+      if (r.truth !== s) {
+        r.truth = s;
+        dirty = true;
       }
     });
 
-    if (changed) {
-      render();
-      await saveState();
+    if (dirty) {
+      renderApp();
+      await pushDb();
     }
   } catch (e) {}
 }
 
-function forceLiveSync() {
-  syncLiveScores(true);
+function manualLiveRefresh() {
+  updateLive(true);
   alert('מסנכרן תוצאות חיות מ-ESPN...');
 }
 
 function openAdmin() {
-  document.getElementById('adminModal').style.display = 'flex';
-  if (adminUnlocked) {
-    document.getElementById('adminAuth').style.display = 'none';
-    document.getElementById('adminPanel').style.display = 'block';
-    document.getElementById('inpRound').value = state.round;
-    document.getElementById('toggleLockBtn').textContent = state.locked ? '🔓 בטל נעילת ניחושים' : '🔒 נעל ניחושים';
+  document.getElementById('adminDlg').style.display = 'flex';
+  if (pinOk) {
+    document.getElementById('pinBox').style.display = 'none';
+    document.getElementById('ctrlBox').style.display = 'block';
+    document.getElementById('roundInp').value = appState.round;
+    document.getElementById('lockBtn').textContent = appState.locked ? '🔓 פתח נעילת ניחושים' : '🔒 נעל ניחושים';
   }
 }
 
-function checkPin() {
-  if (document.getElementById('adminPin').value === ADMIN_CODE) {
-    adminUnlocked = true;
+function verifyPin() {
+  if (document.getElementById('pinInp').value === ADMIN_PIN) {
+    pinOk = true;
     openAdmin();
   } else {
     alert('קוד שגוי');
@@ -954,78 +1053,81 @@ function checkPin() {
 }
 
 async function toggleLock() {
-  state.locked = !state.locked;
-  render();
-  await saveState();
+  appState.locked = !appState.locked;
+  renderApp();
+  await pushDb();
 }
 
-async function applyData(mode, aiOnly) {
-  const newRound = document.getElementById('inpRound').value.trim();
-  if (newRound) state.round = newRound;
+async function importRows(mode, aiOnly) {
+  const rVal = document.getElementById('roundInp').value.trim();
+  if (rVal) appState.round = rVal;
 
-  const raw = document.getElementById('inpMatches').value.trim();
+  const raw = document.getElementById('bulkInp').value.trim();
   const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-  const targetCount = mode === 'w16' ? 16 : 14;
+  const count = mode === '16' ? 16 : 14;
+  let target = mode === '16' ? appState.list16 : appState.list14;
 
   if (!aiOnly) {
-    state[mode] = makeEmptyList(targetCount);
+    target = defaultRows(count);
+    if (mode === '16') appState.list16 = target;
+    else appState.list14 = target;
   }
 
-  lines.slice(0, targetCount).forEach((line, i) => {
+  lines.slice(0, count).forEach((line, i) => {
     const parts = line.split('|').map(p => p.trim());
-    const teams = parts[0] || `משחק ${i + 1}`;
+    const match = parts[0] || `משחק ${i + 1}`;
     const meta = parts[1] || '';
-    const pctStr = parts[2] || '';
+    const pct = parts[2] || '';
     const reason = parts[3] || '';
 
-    const m1 = pctStr.match(/1:(\d+)/);
-    const mx = pctStr.match(/X:(\d+)/i);
-    const m2 = pctStr.match(/2:(\d+)/);
+    const m1 = pct.match(/1:(\d+)/);
+    const mx = pct.match(/X:(\d+)/i);
+    const m2 = pct.match(/2:(\d+)/);
 
-    if (!state[mode][i]) state[mode][i] = makeEmptyList(targetCount)[i];
-    state[mode][i].teams = teams;
-    state[mode][i].meta = meta;
-    state[mode][i].ai = {
+    if (!target[i]) target[i] = defaultRows(count)[i];
+    target[i].match = match;
+    target[i].meta = meta;
+    target[i].ai = {
       p1: m1 ? parseInt(m1[1], 10) : 34,
       px: mx ? parseInt(mx[1], 10) : 33,
       p2: m2 ? parseInt(m2[1], 10) : 33,
-      reason: reason || state[mode][i].ai?.reason || ''
+      reason: reason || target[i].ai?.reason || ''
     };
   });
 
-  document.getElementById('adminModal').style.display = 'none';
-  render();
-  await saveState();
-  syncLiveScores(true);
+  document.getElementById('adminDlg').style.display = 'none';
+  renderApp();
+  await pushDb();
+  updateLive(true);
 }
 
-async function archiveNow() {
-  const d16 = generateColumnsData('w16');
-  const d14 = generateColumnsData('w14');
-  state.history.unshift({
-    round: state.round,
+async function saveToHistory() {
+  const d16 = compute27('16');
+  const d14 = compute27('14');
+  appState.history.unshift({
+    round: appState.round,
     date: new Date().toLocaleDateString('he-IL'),
     best16: Math.max(0, d16.maxHits),
     best14: Math.max(0, d14.maxHits)
   });
-  render();
-  await saveState();
+  renderApp();
+  await pushDb();
   alert('המחזור נשמר בהיסטוריה!');
 }
 
-function checkAutoArchive() {
-  const all16Done = state.w16.length && state.w16.every(r => !!r.real);
-  const hoursPassed = (Date.now() - (state.lastUpdated || 0)) > 24 * 3600 * 1000;
-  const alreadySaved = state.history.some(h => h.round === state.round);
-  if (all16Done && hoursPassed && !alreadySaved) {
-    archiveNow();
+function autoArchiveCheck() {
+  const done16 = appState.list16.length && appState.list16.every(r => !!r.truth);
+  const passed24h = (Date.now() - (appState.updatedAt || 0)) > 24 * 3600 * 1000;
+  const exists = appState.history.some(h => h.round === appState.round);
+  if (done16 && passed24h && !exists) {
+    saveToHistory();
   }
 }
 
-loadState().then(() => {
-  syncLiveScores(true);
-  setInterval(() => syncLiveScores(false), 60000);
-  setInterval(loadState, 20000);
+fetchDb().then(() => {
+  updateLive(true);
+  setInterval(() => updateLive(false), 60000);
+  setInterval(fetchDb, 20000);
 });
 </script>
 </body>
