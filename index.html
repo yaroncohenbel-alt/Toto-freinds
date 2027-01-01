@@ -3,1149 +3,945 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>טוטו חברים - ירון, סהר ושבי</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1120'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1120'/%3E%3Ctext x='24' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%233b82f6' text-anchor='middle'%3E1%3C/text%3E%3Ctext x='60' y='76' font-family='Arial,sans-serif' font-weight='900' font-size='48' fill='%23f97316' text-anchor='middle'%3EX%3C/text%3E%3Ctext x='96' y='74' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%2322c55e' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --c1: #2563eb;
-      --cx: #ea580c;
-      --c2: #16a34a;
-      --c3: #9333ea;
-    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 65px;
-      overflow-x: hidden;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-size: 13px;
+      padding-bottom: 60px;
     }
-    header {
-      background: #131c31;
+    .header {
+      background: #0f172a;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #1e293b;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
     }
-    .hdr-right h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .hdr-sub {
-      font-size: 11px;
-      color: #38bdf8;
-      font-weight: 700;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .live-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 1px 6px;
-      border-radius: 99px;
-      font-size: 10px;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: blink 1.4s infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-
-    .hdr-actions { display: flex; align-items: center; gap: 6px; }
-    .lock-pill {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-weight: 700;
-      background: rgba(234, 88, 12, 0.2);
-      color: #fdba74;
-      border: 1px solid rgba(234, 88, 12, 0.4);
-    }
-    .lock-pill.open {
-      background: rgba(34, 197, 94, 0.15);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.3);
-    }
-    .btn-admin {
-      background: #334155;
-      color: #fff;
-      border: none;
+    .title-area h1 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+    .title-area .sub { font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px; }
+    .admin-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
     }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .lock-badge {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #131c31;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 53px;
-      z-index: 49;
+      gap: 4px;
+      padding: 8px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
     }
     .tab {
-      padding: 10px 4px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-    }
-    .tab.active {
-      color: #38bdf8;
-      border-bottom-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    th {
-      background: #162035;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 7px 2px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-    }
-    td {
-      border-bottom: 1px solid var(--border);
-      padding: 5px 2px;
-      text-align: center;
-      vertical-align: middle;
-    }
-    .c-match { width: 35%; text-align: right; padding-right: 6px; }
-    .c-user { width: 10.5%; }
-    .c-maj { width: 11%; }
-    .c-ai { width: 10.5%; }
-    .c-real { width: 11.5%; }
-
-    .m-title { font-size: 12px; font-weight: 700; line-height: 1.25; word-break: break-word; }
-    .m-num { color: #38bdf8; font-weight: 800; margin-left: 3px; }
-    .m-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
-    .m-live {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-    }
-    .m-live.done {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.35);
-    }
-
-    .pick-box {
-      width: 100%;
-      height: 34px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: none;
+      padding: 7px 4px;
       border-radius: 6px;
-      border: 1px solid #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab.active { background: #2563eb; color: #fff; }
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #131c31;
+      font-size: 11px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1e293b;
+    }
+    .table-header {
+      display: grid;
+      grid-template-columns: 1fr 34px 34px 34px 38px 54px 34px;
+      gap: 3px;
+      padding: 6px 8px;
       background: #0f172a;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 93px;
+      z-index: 30;
+    }
+    .table-header div:first-child { text-align: right; padding-right: 2px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 34px 34px 34px 38px 54px 34px;
+      gap: 3px;
+      padding: 6px 8px;
+      border-bottom: 1px solid #1e293b;
+      align-items: center;
+      background: #0b1120;
+    }
+    .row:nth-child(even) { background: #0e1629; }
+    .match-info { overflow: hidden; padding-left: 2px; user-select: none; }
+    .match-teams { font-size: 12px; font-weight: 600; color: #f1f5f9; line-height: 1.25; }
+    .match-meta { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .cell {
+      height: 30px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      position: relative;
       user-select: none;
     }
-    .v-1 { background: var(--c1) !important; border-color: #60a5fa !important; }
-    .v-X { background: var(--cx) !important; border-color: #fb923c !important; }
-    .v-2 { background: var(--c2) !important; border-color: #4ade80 !important; }
-    .v-3 { background: var(--c3) !important; border-color: #c084fc !important; }
-
-    .is-hit { box-shadow: inset 0 0 0 2px #4ade80, 0 0 8px rgba(74, 222, 128, 0.5); }
-    .is-miss { opacity: 0.42; }
-
-    .ai-box {
-      width: 100%;
-      height: 34px;
+    .cell.locked {
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+    .cell.v-1 { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .cell.v-X { background: #ea580c; border-color: #f97316; color: #fff; }
+    .cell.v-2 { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .cell.v-3 { background: #9333ea; border-color: #a855f7; color: #fff; }
+    .cell.hit { box-shadow: inset 0 0 0 2px #4ade80, 0 0 6px rgba(74, 222, 128, 0.4); }
+    .cell.miss { opacity: 0.45; box-shadow: inset 0 0 0 2px #ef4444; }
+    .ai-cell {
+      height: 30px;
       border-radius: 6px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
+      background: #172554;
+      border: 1px solid #1e40af;
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 700;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1.1;
+      cursor: pointer;
+      text-align: center;
+      padding: 0 2px;
     }
-    .ai-pct { font-size: 9px; color: #38bdf8; }
-
-    #popover {
+    .popover {
       position: fixed;
-      display: none;
       background: #1e293b;
-      border: 1px solid #64748b;
+      border: 1px solid #475569;
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.75);
-      z-index: 120;
+      display: flex;
       gap: 5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      z-index: 100;
     }
-    .pop-opt {
-      width: 38px;
-      height: 36px;
-      border: none;
+    .pop-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 7px;
-      font-weight: 900;
-      font-size: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
       color: #fff;
       cursor: pointer;
     }
-    .pop-clr { background: #475569; font-size: 11px; width: 42px; }
-
-    .backdrop {
+    .pop-1 { background: #2563eb; }
+    .pop-X { background: #ea580c; }
+    .pop-2 { background: #16a34a; }
+    .pop-3 { background: #9333ea; }
+    .pop-clr { background: #475569; font-size: 11px; width: auto; padding: 0 8px; }
+    .ai-modal {
+      position: fixed;
+      background: #1e293b;
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 12px;
+      width: 260px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+      z-index: 100;
+      color: #f8fafc;
+    }
+    .ai-bars { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .ai-bar-row { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
+    .ai-bar-bg { flex: 1; height: 8px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+    .ai-bar-fill { height: 100%; border-radius: 4px; }
+    .ai-note { font-size: 11px; color: #cbd5e1; background: #0f172a; padding: 6px 8px; border-radius: 6px; line-height: 1.35; }
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.78);
-      display: none;
+      background: rgba(0,0,0,0.75);
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 200;
-      padding: 14px;
+      z-index: 90;
+      padding: 12px;
     }
-    .dialog {
+    .modal-box {
       background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 14px;
+      border: 1px solid #334155;
+      border-radius: 12px;
       width: 100%;
-      max-width: 460px;
+      max-width: 420px;
+      padding: 14px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 16px;
     }
-    .dialog-hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .x-btn { background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
-    input, textarea {
+    .modal-box h3 { margin: 0 0 10px; font-size: 15px; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .input-group input, .input-group textarea {
       width: 100%;
       background: #0f172a;
-      border: 1px solid #475569;
+      border: 1px solid #334155;
       color: #fff;
       border-radius: 8px;
       padding: 8px;
-      font-size: 13px;
-      margin-bottom: 10px;
+      font-size: 12px;
       font-family: inherit;
     }
-    .act-btn {
+    .btn {
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
       font-size: 13px;
-      color: #fff;
-      background: #2563eb;
       cursor: pointer;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .act-warn { background: #d97706; }
-    .act-red { background: #dc2626; }
-    .act-gray { background: #334155; }
-
-    .cols-top {
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      background: #131c31;
-      border-bottom: 1px solid var(--border);
-    }
-    .cols-tab {
-      flex: 1;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .cols-tab.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .grid-27 {
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-gray { background: #334155; color: #e2e8f0; }
+    .cols-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 8px;
-      padding: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px;
     }
-    .t-card {
-      background: #1e293b;
-      border: 1px solid #334155;
+    .col-card {
+      background: #131c31;
+      border: 1px solid #1e293b;
       border-radius: 8px;
       padding: 6px;
+    }
+    .col-card-hdr {
+      display: flex;
+      justify-content: space-between;
       font-size: 11px;
-    }
-    .t-card.top-hit {
-      border: 2px solid #eab308;
-      background: rgba(234, 179, 8, 0.09);
-    }
-    .t-head {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      padding-bottom: 4px;
+      font-weight: 700;
       margin-bottom: 4px;
-      border-bottom: 1px solid #334155;
+      color: #38bdf8;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 3px;
     }
-    .t-line {
+    .col-line {
       display: flex;
       justify-content: space-between;
+      font-size: 11px;
       padding: 1px 3px;
       border-radius: 3px;
     }
-    .t-line.ok { background: rgba(34, 197, 94, 0.22); color: #86efac; font-weight: 700; }
-    .t-line.no { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-    .h-item {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px;
+    .col-line.hit { background: rgba(22, 163, 74, 0.25); color: #4ade80; font-weight: 700; }
+    .col-line.miss { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .hist-card {
+      background: #131c31;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 10px;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="hdr-right">
+<div class="header">
+  <div class="title-area">
     <h1>טוטו חברים - ירון, סהר ושבי</h1>
-    <div class="hdr-sub">
-      <span id="roundText">ווינר 16 (סיום) - מחזור 270101</span>
-      <span class="live-tag"><span class="live-dot"></span> LIVE</span>
-    </div>
+    <div class="sub" id="subTitle">ווינר 16 (סיום) - מחזור 270101</div>
   </div>
-  <div class="hdr-actions">
-    <span id="lockPill" class="lock-pill open">🔓 פתוח</span>
-    <button class="btn-admin" onclick="openAdmin()">ניהול ⚙️</button>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span id="lockIndicator"></span>
+    <button class="admin-btn" id="adminBtn">
+      <span class="dot" id="connDot"></span>
+      <span>ניהול ⚙️</span>
+    </button>
   </div>
-</header>
+</div>
 
 <div class="tabs">
-  <div class="tab active" id="t-16" onclick="setTab('16')">ווינר 16</div>
-  <div class="tab" id="t-14" onclick="setTab('14')">מחצית (14)</div>
-  <div class="tab" id="t-cols" onclick="setTab('cols')">טורים 1:9</div>
-  <div class="tab" id="t-hist" onclick="setTab('hist')">היסטוריה</div>
+  <button class="tab active" data-tab="w16">ווינר 16</button>
+  <button class="tab" data-tab="w14">מחצית (14)</button>
+  <button class="tab" data-tab="cols">טורים 1:9</button>
+  <button class="tab" data-tab="hist">היסטוריה</button>
 </div>
 
-<div id="viewArea"></div>
-<div id="popover"></div>
-
-<div class="backdrop" id="aiDlg" onclick="if(event.target===this)this.style.display='none'">
-  <div class="dialog">
-    <div class="dialog-hdr">
-      <span id="aiDlgTitle">ניתוח AI</span>
-      <button class="x-btn" onclick="document.getElementById('aiDlg').style.display='none'">&times;</button>
-    </div>
-    <div id="aiDlgBody" style="font-size:14px; line-height:1.5;"></div>
-  </div>
-</div>
-
-<div class="backdrop" id="adminDlg" onclick="if(event.target===this)this.style.display='none'">
-  <div class="dialog">
-    <div class="dialog-hdr">
-      <span>ניהול מערכת</span>
-      <button class="x-btn" onclick="document.getElementById('adminDlg').style.display='none'">&times;</button>
-    </div>
-    <div id="pinBox">
-      <input type="password" id="pinInp" placeholder="קוד ניהול (1809)" inputmode="numeric" />
-      <button class="act-btn" onclick="verifyPin()">כניסה לניהול</button>
-    </div>
-    <div id="ctrlBox" style="display:none;">
-      <button class="act-btn act-warn" id="lockBtn" onclick="toggleLock()">🔒 נעל ניחושים</button>
-      <button class="act-btn act-gray" onclick="manualLiveRefresh()">🔄 סנכרן תוצאות חיות מ-ESPN עכשיו</button>
-      <button class="act-btn act-gray" onclick="resetToCurrentToto()">⚡ טען מחדש את משחקי מחזור 270101 מהטוטו</button>
-      <button class="act-btn act-gray" onclick="saveToHistory()">📦 שמור מחזור נוכחי להיסטוריה</button>
-      <hr style="border-color:#334155; margin:12px 0;" />
-      <label style="font-size:12px; font-weight:700;">מספר מחזור:</label>
-      <input type="text" id="roundInp" placeholder="לדוגמה: 270101" />
-      <label style="font-size:12px; font-weight:700;">הדבק משחקים (פורמט: קבוצה א - קבוצה ב | מועד וליגה | 1:50 X:25 2:25 | נימוק):</label>
-      <textarea id="bulkInp" rows="7" placeholder="הדבק כאן שורות משחקים..."></textarea>
-      <div style="display:flex; gap:6px;">
-        <button class="act-btn" onclick="importRows('16', true)">עדכן AI בלבד (16)</button>
-        <button class="act-btn" onclick="importRows('14', true)">עדכן AI בלבד (14)</button>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button class="act-btn act-red" onclick="importRows('16', false)">טען מחזור חדש (16)</button>
-        <button class="act-btn act-red" onclick="importRows('14', false)">טען מחזור חדש (14)</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div id="mainView"></div>
+<div id="overlayRoot"></div>
 
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
-}
-if ('caches' in window) {
-  caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
-}
+const DB_URL = "https://toto-freinds-default-rtdb.firebaseio.com";
+const ADMIN_PIN = "1809";
 
-const DB_ROOT = 'https://toto-freinds-default-rtdb.firebaseio.com';
-const FIREBASE_URL = DB_ROOT + '/totoState.json';
-const ADMIN_PIN = '1809';
-
-// רשימת המשחקים הרשמית והעדכנית של טוטו ווינר 16 ומחצית 14 - מחזור 270101
-const TOTO_270101_16 = [
-  { id: 1, match: 'הפועל תל אביב - מכבי תל אביב', meta: 'שני 20:30 | ליגת Winner', ai: { p1: 24, px: 28, p2: 48, reason: 'הדרבי התל אביבי בבלומפילד: למכבי ת"א יתרון איכות ועומק, אך הפועל ת"א מסוכנת במשחקי דרבי ביתיים.' } },
-  { id: 2, match: 'מכבי פתח תקווה - בית"ר ירושלים', meta: 'שבת 19:30 | ליגת Winner', ai: { p1: 26, px: 29, p2: 45, reason: 'בית"ר ירושלים מגיעה בכושר התקפי טוב יותר, פ"ת תנסה להאט את הקצב ולגנוב נקודה.' } },
-  { id: 3, match: 'הפועל ירושלים - עירוני טבריה', meta: 'שבת 18:00 | ליגת Winner', ai: { p1: 44, px: 31, p2: 25, reason: 'יתרון ביתיות וסדר טקטי להפועל ירושלים מול טבריה שמתקשה במשחקי חוץ.' } },
-  { id: 4, match: 'בני סכנין - הפועל חיפה', meta: 'שבת 18:00 | ליגת Winner', ai: { p1: 36, px: 34, p2: 30, reason: 'משחק שקול בדוחא בין שתי קבוצות מרכז טבלה עם נטייה קלה לתיקו או הכרעה מינימלית.' } },
-  { id: 5, match: 'מכבי נתניה - הפועל רמת גן', meta: 'שבת 17:30 | ליגת Winner', ai: { p1: 52, px: 26, p2: 22, reason: 'מכבי נתניה פייבוריטית ברורה בביתה בזכות קצב המשחק הגבוה והתמיכה בנתניה.' } },
-  { id: 6, match: 'מ.ס. כפר קאסם - הפועל ראשון לציון', meta: 'שני 19:00 | ליגה לאומית', ai: { p1: 38, px: 34, p2: 28, reason: 'קרב צמוד בלאומית: כפר קאסם יציבה יותר בבית, ראשון לציון מרבה לסיים בתיקו בחוץ.' } },
-  { id: 7, match: 'מ.ס. קרית ים - הפועל כפר שלם', meta: 'שני 19:00 | ליגה לאומית', ai: { p1: 33, px: 32, p2: 35, reason: 'מפגש פתוח לחלוטין בין שתי קבוצות התקפיות; יתרון קל לכפר שלם בניסיון.' } },
-  { id: 8, match: 'סנדרלנד - האל', meta: 'שבת 17:00 | פרמייר ליג', ai: { p1: 54, px: 26, p2: 20, reason: 'סנדרלנד חזקה מאוד באצטדיון האור מול האל שמתקשה לעמוד בקצב החוץ.' } },
-  { id: 9, match: 'בורנמות' - אסטון וילה', meta: 'שבת 19:30 | פרמייר ליג', ai: { p1: 32, px: 28, p2: 40, reason: 'אסטון וילה איכותית יותר בסגל, אך בורנמות' בבית לוחצת גבוה ומייצרת הרבה מצבים.' } },
-  { id: 10, match: 'מלאגה - אלצ'ה', meta: 'ראשון 19:30 | ספרדית', ai: { p1: 35, px: 35, p2: 30, reason: 'משחק טקטי וצמוד בספרד עם אחוזי תיקו גבוהים לשתי הקבוצות.' } },
-  { id: 11, match: 'סלטה ויגו - דפורטיבו לה קורוניה', meta: 'ראשון 22:00 | ספרדית', ai: { p1: 50, px: 27, p2: 23, reason: 'הדרבי של גליסיה: סלטה ויגו עדיפה בביתה בבלאידוס, אך דרבי תמיד טעון.' } },
-  { id: 12, match: 'לבאנטה - ולנסיה', meta: 'שבת 17:15 | ספרדית', ai: { p1: 30, px: 33, p2: 37, reason: 'דרבי ולנסיאני צמוד: ולנסיה מגיעה עם סגל מעט עמוק יותר, לבאנטה מסוכנת במתפרצות.' } },
-  { id: 13, match: 'ויאריאל - סביליה', meta: 'ראשון 15:00 | ספרדית', ai: { p1: 51, px: 27, p2: 22, reason: 'ויאריאל מציגה התקפה יעילה מאוד בביתה מול סביליה הלא יציבה העונה.' } },
-  { id: 14, match: 'אודינזה - אטאלנטה', meta: 'ראשון 16:00 | איטלקית ראשונה', ai: { p1: 23, px: 26, p2: 51, reason: 'אטאלנטה פייבוריטית בזכות הכושר ההתקפי המרשים שלה גם במשחקי חוץ.' } },
-  { id: 15, match: 'בולוניה - יובנטוס', meta: 'ראשון 21:45 | איטלקית ראשונה', ai: { p1: 27, px: 34, p2: 39, reason: 'בולוניה קשוחה מאוד בביתה, ליובנטוס הגנה חזקה ונטייה למשחקים צמודים.' } },
-  { id: 16, match: 'ברסט - מארסיי', meta: 'שבת 18:00 | צרפתית ראשונה', ai: { p1: 28, px: 28, p2: 44, reason: 'מארסיי עדיפה באיכות הסגל ובמשחק המעבר, ברסט תנסה להקשות דרך מצבים נייחים.' } }
+const DEFAULT_AI_ANALYSIS = [
+  { p1: 23, px: 27, p2: 50, note: "יתרון איכות למכבי ת\"א בדרבי, הפועל מסוכנת במעברים" },
+  { p1: 26, px: 28, p2: 46, note: "בית\"ר בכושר הבקעה עדיף, פ\"ת מקשה בבית" },
+  { p1: 43, px: 32, p2: 25, note: "יתרון ביתיות להפועל י-ם מול טבריה המתגוננת" },
+  { p1: 35, px: 34, p2: 31, note: "משחק שקול בדוחא, נטייה קלה לביתית ולתיקו" },
+  { p1: 55, px: 26, p2: 19, note: "נתניה פייבוריטית ברורה בבית מבחינת סגל וקצב" },
+  { p1: 39, px: 33, p2: 28, note: "משחק לאומית צמוד עם יתרון קל לכפר קאסם בבית" },
+  { p1: 28, px: 31, p2: 41, note: "כפר שלם עדיפה התקפית בחוץ" },
+  { p1: 57, px: 25, p2: 18, note: "סנדרלנד חזקה מאוד באצטדיון האור" },
+  { p1: 32, px: 28, p2: 40, note: "יתרון איכות לאסטון וילה במשחק פתוח ומרובה מצבים" },
+  { p1: 30, px: 35, p2: 35, note: "מפגש צמוד מאוד עם סבירות גבוהה לחלוקת נקודות" },
+  { p1: 53, px: 26, p2: 21, note: "דרבי גליסיאני חם, סלטה עדיפה בבלאידוס" },
+  { p1: 29, px: 31, p2: 40, note: "דרבי ולנסיאני, עדיפות מקצועית קלה לוולנסיה" },
+  { p1: 47, px: 28, p2: 25, note: "ויאריאל דומיננטית יותר בבית מול סביליה הלא יציבה" },
+  { p1: 21, px: 25, p2: 54, note: "אטאלנטה עדיפה משמעותית בכושר ובאיכות הסגל" },
+  { p1: 26, px: 33, p2: 41, note: "יובנטוס פייבוריטית קלה, בולוניה קשוחה בבית" },
+  { p1: 24, px: 27, p2: 49, note: "מארסיי עדיפה איכותית ומגיעה כפייבוריטית בחוץ" }
 ];
 
-const TOTO_270101_14 = TOTO_270101_16.slice(0, 14).map(m => ({
-  id: m.id,
-  match: m.match,
-  meta: m.meta + ' (מחצית)',
-  ai: {
-    p1: Math.max(18, m.ai.p1 - 7),
-    px: Math.min(54, m.ai.px + 14),
-    p2: Math.max(18, m.ai.p2 - 7),
-    reason: 'מחצית ראשונה (45 דקות): סבירות גבוהה יותר לשוויון במחצית לעומת סיום המשחק.'
-  }
-}));
-
-const ESPN_LEAGUES = [
-  'isr.1',
-  'eng.1', 'eng.2', 'eng.fa', 'eng.league_cup',
-  'esp.1', 'esp.2', 'esp.copa_del_rey',
-  'ita.1', 'ita.2', 'ita.coppa_italia',
-  'ger.1', 'ger.2', 'ger.dfb_pokal',
-  'fra.1', 'fra.2', 'fra.coupe_de_france',
-  'uefa.champions', 'uefa.europa', 'uefa.europa.conf',
-  'ned.1', 'por.1', 'bel.1', 'tur.1', 'sco.1', 'gre.1'
+const DEFAULT_MATCHES = [
+  { teams: "הפועל תל אביב - מכבי תל אביב", meta: "04/01 20:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[0] },
+  { teams: "מכבי פתח תקווה - בית\"ר ירושלים", meta: "02/01 19:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[1] },
+  { teams: "הפועל ירושלים - עירוני טבריה", meta: "02/01 18:00 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[2] },
+  { teams: "בני סכנין - הפועל חיפה", meta: "02/01 18:00 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[3] },
+  { teams: "מכבי נתניה - הפועל רמת גן", meta: "02/01 17:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[4] },
+  { teams: "מ.ס. כפר קאסם - הפועל ראשון לציון", meta: "04/01 19:00 • לאומית", ai: DEFAULT_AI_ANALYSIS[5] },
+  { teams: "מ.ס קרית ים - הפועל כפר שלם", meta: "04/01 19:00 • לאומית", ai: DEFAULT_AI_ANALYSIS[6] },
+  { teams: "סנדרלנד - האל", meta: "02/01 17:00 • פרמייר ליג", ai: DEFAULT_AI_ANALYSIS[7] },
+  { teams: "בורנמות' - אסטון וילה", meta: "02/01 19:30 • פרמייר ליג", ai: DEFAULT_AI_ANALYSIS[8] },
+  { teams: "מלאגה - אלצ'ה", meta: "03/01 19:30 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[9] },
+  { teams: "סלטה ויגו - דפורטיבו לה קורוניה", meta: "03/01 22:00 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[10] },
+  { teams: "לבאנטה - ולנסיה", meta: "02/01 17:15 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[11] },
+  { teams: "ויאריאל - סביליה", meta: "03/01 15:00 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[12] },
+  { teams: "אודינזה - אטאלנטה", meta: "03/01 16:00 • סרייה א'", ai: DEFAULT_AI_ANALYSIS[13] },
+  { teams: "בולוניה - יובנטוס", meta: "03/01 21:45 • סרייה א'", ai: DEFAULT_AI_ANALYSIS[14] },
+  { teams: "ברסט - מארסיי", meta: "02/01 18:00 • ליגה צרפתית", ai: DEFAULT_AI_ANALYSIS[15] }
 ];
 
-const MATRIX_27 = [
-  [0,0,0,0,0],[0,0,1,1,2],[0,0,2,2,1],
-  [0,1,0,1,1],[0,1,1,2,0],[0,1,2,0,2],
-  [0,2,0,2,2],[0,2,1,0,1],[0,2,2,1,0],
-  [1,0,0,1,2],[1,0,1,2,1],[1,0,2,0,0],
-  [1,1,0,2,0],[1,1,1,0,2],[1,1,2,1,1],
-  [1,2,0,0,1],[1,2,1,1,0],[1,2,2,2,2],
-  [2,0,0,2,1],[2,0,1,0,0],[2,0,2,1,2],
-  [2,1,0,0,2],[2,1,1,1,1],[2,1,2,2,0],
-  [2,2,0,1,0],[2,2,1,2,2],[2,2,2,0,1]
+// Official Ternary Hamming Code 1:9 reduction table for 5 triples (27 columns)
+const TOTO_REDUCTION_27 = [
+  ["1","1","1","1","1"], ["1","1","X","X","2"], ["1","1","2","2","X"],
+  ["1","X","1","X","X"], ["1","X","X","2","1"], ["1","X","2","1","2"],
+  ["1","2","1","2","2"], ["1","2","X","1","X"], ["1","2","2","X","1"],
+  ["X","1","1","X","2"], ["X","1","X","2","X"], ["X","1","2","1","1"],
+  ["X","X","1","2","1"], ["X","X","X","1","2"], ["X","X","2","X","X"],
+  ["X","2","1","1","X"], ["X","2","X","X","1"], ["X","2","2","2","2"],
+  ["2","1","1","2","X"], ["2","1","X","1","1"], ["2","1","2","X","2"],
+  ["2","X","1","1","2"], ["2","X","X","X","X"], ["2","X","2","2","1"],
+  ["2","2","1","X","1"], ["2","2","X","2","2"], ["2","2","2","1","X"]
 ];
 
-let appState = {
-  round: '270101',
+let activeTab = "w16";
+let state = {
   locked: false,
-  updatedAt: Date.now(),
-  list16: [],
-  list14: [],
+  w16: createModeState(16, "270101"),
+  w14: createModeState(14, "270101"),
   history: []
 };
+let isOnline = false;
+let lastSyncHash = "";
 
-let currentTab = '16';
-let colsSubTab = '16';
-let pinOk = false;
-let espnEvents = [];
-let lastFetchTs = 0;
-
-function buildDefaultState() {
+function createModeState(count, round) {
   return {
-    round: '270101',
-    locked: false,
-    updatedAt: Date.now(),
-    list16: TOTO_270101_16.map(m => ({
-      id: m.id, match: m.match, meta: m.meta,
-      yaron: '', sahar: '', shabi: '', majority: '', truth: '',
-      liveInfo: '', isDone: false, ai: { ...m.ai }
-    })),
-    list14: TOTO_270101_14.map(m => ({
-      id: m.id, match: m.match, meta: m.meta,
-      yaron: '', sahar: '', shabi: '', majority: '', truth: '',
-      liveInfo: '', isDone: false, ai: { ...m.ai }
-    })),
-    history: []
+    round,
+    endTime: "2026-01-04T22:30",
+    matches: DEFAULT_MATCHES.slice(0, count).map((m, idx) => ({
+      num: idx + 1,
+      teams: m.teams,
+      meta: m.meta,
+      ai: { ...m.ai },
+      yaron: "",
+      sahar: "",
+      shabi: "",
+      majOverride: "",
+      result: ""
+    }))
   };
 }
 
-function isPlaceholderList(arr) {
-  if (!Array.isArray(arr) || !arr.length) return true;
-  return arr.every((x, i) => {
-    const name = String(x && (x.match || x.teams || x.name || '')).trim();
-    return !name || /^משחק\s*\d+$/.test(name);
+function normalizeAndUpgradeAi(st) {
+  let changed = false;
+  if (typeof st.locked !== "boolean") {
+    st.locked = false;
+  }
+  ["w16", "w14"].forEach(mode => {
+    const count = mode === "w16" ? 16 : 14;
+    if (!st[mode] || !Array.isArray(st[mode].matches) || st[mode].matches.length !== count) {
+      st[mode] = createModeState(count, "270101");
+      changed = true;
+    } else {
+      st[mode].matches.forEach((m, i) => {
+        const isGeneric34 = !m.ai || (m.ai.p1 === 34 && m.ai.px === 33 && m.ai.p2 === 33) || (m.ai.p1 === 34 && m.ai.px === 34);
+        if (isGeneric34 && DEFAULT_AI_ANALYSIS[i]) {
+          m.ai = { ...DEFAULT_AI_ANALYSIS[i] };
+          changed = true;
+        }
+      });
+    }
+  });
+  if (!Array.isArray(st.history)) {
+    st.history = [];
+  }
+  return changed;
+}
+
+function getMajority(m) {
+  if (m.majOverride) return m.majOverride;
+  const votes = [m.yaron, m.sahar, m.shabi].filter(Boolean);
+  if (votes.includes("3")) return "3";
+  const counts = { "1": 0, "X": 0, "2": 0 };
+  votes.forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+  if (counts["1"] >= 2) return "1";
+  if (counts["X"] >= 2) return "X";
+  if (counts["2"] >= 2) return "2";
+  if (votes.length === 3) return "3";
+  return "";
+}
+
+function formatAiBadge(ai) {
+  if (!ai) return "(1) 34%";
+  const arr = [
+    { k: "1", v: Number(ai.p1) || 34 },
+    { k: "X", v: Number(ai.px) || 33 },
+    { k: "2", v: Number(ai.p2) || 33 }
+  ].sort((a, b) => b.v - a.v);
+  return `(${arr[0].k}) ${arr[0].v}%`;
+}
+
+function generate27Columns(matches) {
+  const tripleIndices = [];
+  matches.forEach((m, idx) => {
+    if (getMajority(m) === "3" && tripleIndices.length < 5) {
+      tripleIndices.push(idx);
+    }
+  });
+  return TOTO_REDUCTION_27.map((pattern, colIdx) => {
+    const picks = matches.map((m, mIdx) => {
+      const tPos = tripleIndices.indexOf(mIdx);
+      if (tPos !== -1) return pattern[tPos];
+      const maj = getMajority(m);
+      return maj && maj !== "3" ? maj : "-";
+    });
+    let hits = 0;
+    let played = 0;
+    picks.forEach((p, idx) => {
+      const res = matches[idx].result;
+      if (res) {
+        played++;
+        if (p === res) hits++;
+      }
+    });
+    return { colNum: colIdx + 1, picks, hits, played };
   });
 }
 
-function normalizeRow(item, idx, fallbackList) {
-  const fb = fallbackList[idx] || { id: idx + 1, match: `משחק ${idx + 1}`, meta: '', ai: { p1: 34, px: 33, p2: 33, reason: '' } };
-  if (!item || typeof item !== 'object') {
-    return { ...fb, yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false };
-  }
-  const rawName = String(item.match || item.teams || item.name || item.title || '').trim();
-  const useFallbackName = !rawName || /^משחק\s*\d+$/.test(rawName);
-
-  return {
-    id: item.id || idx + 1,
-    match: useFallbackName ? fb.match : rawName,
-    meta: item.meta || item.info || fb.meta || '',
-    yaron: item.yaron || item.u1 || '',
-    sahar: item.sahar || item.u2 || '',
-    shabi: item.shabi || item.u3 || '',
-    majority: item.majority || item.majOverride || '',
-    truth: item.truth || item.real || '',
-    liveInfo: item.liveInfo || item.liveText || '',
-    isDone: !!(item.isDone || item.liveFinished),
-    ai: (item.ai && item.ai.reason) ? item.ai : (useFallbackName ? { ...fb.ai } : (item.ai || { ...fb.ai }))
-  };
+function check24hAutoArchive() {
+  const now = Date.now();
+  let archived = false;
+  ["w16", "w14"].forEach(mode => {
+    const mState = state[mode];
+    if (!mState || !mState.endTime) return;
+    const endMs = new Date(mState.endTime).getTime();
+    if (endMs > 0 && now - endMs >= 24 * 60 * 60 * 1000) {
+      const cols = generate27Columns(mState.matches);
+      const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+      state.history.unshift({
+        id: `${now}-${mode}`,
+        mode,
+        title: mode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)",
+        round: mState.round,
+        date: new Date().toLocaleDateString("he-IL"),
+        totalGames: mState.matches.length,
+        maxHits,
+        matches: JSON.parse(JSON.stringify(mState.matches))
+      });
+      const nextRound = String((parseInt(mState.round, 10) || 270101) + 1);
+      state[mode] = createModeState(mState.matches.length, nextRound);
+      state[mode].endTime = new Date(now + 5 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
+      state.locked = false;
+      archived = true;
+    }
+  });
+  if (archived) saveRemoteState();
 }
 
-async function fetchDb() {
-  const def = buildDefaultState();
+async function loadRemoteState() {
   try {
-    const res = await fetch(FIREBASE_URL);
+    const res = await fetch(`${DB_URL}/totoState.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("Network");
     const data = await res.json();
-    if (data && typeof data === 'object') {
-      appState.round = data.round || '270101';
-      appState.locked = !!data.locked;
-      appState.updatedAt = data.updatedAt || Date.now();
-
-      const raw16 = data.games16 || data.w16 || [];
-      const raw14 = data.games14 || data.w14 || [];
-
-      appState.list16 = Array.isArray(raw16) && raw16.length
-        ? raw16.map((x, i) => normalizeRow(x, i, def.list16))
-        : def.list16;
-      appState.list14 = Array.isArray(raw14) && raw14.length
-        ? raw14.map((x, i) => normalizeRow(x, i, def.list14))
-        : def.list14;
-      appState.history = Array.isArray(data.history) ? data.history : [];
-
-      if (isPlaceholderList(raw16) || isPlaceholderList(raw14)) {
-        await pushDb();
+    isOnline = true;
+    document.getElementById("connDot").classList.add("online");
+    if (data && (data.w16 || data.w14)) {
+      const upgraded = normalizeAndUpgradeAi(data);
+      const h = JSON.stringify(data);
+      if (h !== lastSyncHash) {
+        state = data;
+        lastSyncHash = h;
+        render();
       }
-      autoArchiveCheck();
+      if (upgraded) {
+        await saveRemoteState();
+      }
     } else {
-      appState = def;
-      await pushDb();
+      normalizeAndUpgradeAi(state);
+      await saveRemoteState();
+      render();
+    }
+    check24hAutoArchive();
+  } catch (e) {
+    isOnline = false;
+    document.getElementById("connDot").classList.remove("online");
+  }
+}
+
+async function saveRemoteState() {
+  try {
+    lastSyncHash = JSON.stringify(state);
+    const res = await fetch(`${DB_URL}/totoState.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: lastSyncHash
+    });
+    if (res.ok) {
+      isOnline = true;
+      document.getElementById("connDot").classList.add("online");
     }
   } catch (e) {
-    if (!appState.list16.length) appState = def;
+    isOnline = false;
+    document.getElementById("connDot").classList.remove("online");
   }
-  renderApp();
 }
 
-async function pushDb() {
-  appState.updatedAt = Date.now();
-  const payload = {
-    round: appState.round,
-    locked: appState.locked,
-    updatedAt: appState.updatedAt,
-    games16: appState.list16,
-    games14: appState.list14,
-    w16: appState.list16,
-    w14: appState.list14,
-    history: appState.history
-  };
-  try {
-    await fetch(FIREBASE_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {}
+function updateHeader() {
+  const mode = activeTab === "w14" ? "w14" : "w16";
+  const label = mode === "w14" ? "ווינר מחצית (14)" : "ווינר 16 (סיום)";
+  const rnd = state[mode]?.round || "270101";
+  document.getElementById("subTitle").textContent = `${label} - מחזור ${rnd}`;
+  const lockEl = document.getElementById("lockIndicator");
+  lockEl.innerHTML = state.locked ? `<span class="lock-badge">🔒 נעול</span>` : "";
 }
 
-async function resetToCurrentToto() {
-  const def = buildDefaultState();
-  appState.round = '270101';
-  appState.list16 = def.list16;
-  appState.list14 = def.list14;
-  document.getElementById('adminDlg').style.display = 'none';
-  renderApp();
-  await pushDb();
-  updateLive(true);
-}
-
-function getMajority(row) {
-  if (row.majority) return row.majority;
-  const picks = [row.yaron, row.sahar, row.shabi].filter(v => v === '1' || v === 'X' || v === '2');
-  const cnt = { '1': 0, 'X': 0, '2': 0 };
-  picks.forEach(p => cnt[p]++);
-  if (cnt['1'] >= 2) return '1';
-  if (cnt['X'] >= 2) return 'X';
-  if (cnt['2'] >= 2) return '2';
-  return '';
-}
-
-function checkHit(pick, truth) {
-  if (!pick || !truth) return null;
-  if (pick === '3') return true;
-  return pick === truth;
-}
-
-function bestAi(ai) {
-  if (!ai) return '-';
-  const m = Math.max(ai.p1 || 0, ai.px || 0, ai.p2 || 0);
-  if (m === ai.p1) return '1';
-  if (m === ai.px) return 'X';
-  return '2';
-}
-
-function renderApp() {
-  const modeLabel = currentTab === '14' ? 'מחצית (14)' : 'ווינר 16 (סיום)';
-  document.getElementById('roundText').textContent = `${modeLabel} - מחזור ${appState.round}`;
-
-  const pill = document.getElementById('lockPill');
-  if (appState.locked) {
-    pill.textContent = '🔒 נעול';
-    pill.classList.remove('open');
+function render() {
+  updateHeader();
+  const root = document.getElementById("mainView");
+  if (activeTab === "w16" || activeTab === "w14") {
+    renderMatchTable(root, activeTab);
+  } else if (activeTab === "cols") {
+    renderColumnsView(root);
   } else {
-    pill.textContent = '🔓 פתוח';
-    pill.classList.add('open');
+    renderHistoryView(root);
   }
+}
 
-  if (pinOk) {
-    document.getElementById('lockBtn').textContent = appState.locked ? '🔓 פתח נעילת ניחושים' : '🔒 נעל ניחושים';
-  }
-
-  ['16', '14', 'cols', 'hist'].forEach(t => {
-    document.getElementById(`t-${t}`).classList.toggle('active', currentTab === t);
+function renderMatchTable(root, mode) {
+  const matches = state[mode].matches;
+  const decided = matches.filter(m => getMajority(m) !== "").length;
+  const triples = matches.filter(m => getMajority(m) === "3").length;
+  let majHits = 0;
+  let played = 0;
+  matches.forEach(m => {
+    if (m.result) {
+      played++;
+      const maj = getMajority(m);
+      if (maj === "3" || maj === m.result) majHits++;
+    }
   });
 
-  const area = document.getElementById('viewArea');
-  if (currentTab === '16' || currentTab === '14') {
-    area.innerHTML = buildTableHtml(currentTab);
-  } else if (currentTab === 'cols') {
-    area.innerHTML = buildColsHtml();
-  } else {
-    area.innerHTML = buildHistHtml();
-  }
-}
-
-function buildTableHtml(mode) {
-  const rows = mode === '16' ? appState.list16 : appState.list14;
-  let html = `<table>
-    <thead>
-      <tr>
-        <th class="c-match">משחק</th>
-        <th class="c-user">ירון</th>
-        <th class="c-user">סהר</th>
-        <th class="c-user">שבי</th>
-        <th class="c-maj">הרוב</th>
-        <th class="c-ai">AI 🤖</th>
-        <th class="c-real">אמת</th>
-      </tr>
-    </thead>
-    <tbody>`;
-
-  rows.forEach((r, idx) => {
-    const maj = getMajority(r);
-    const aiSign = bestAi(r.ai);
-    const aiPct = r.ai ? Math.max(r.ai.p1 || 0, r.ai.px || 0, r.ai.p2 || 0) + '%' : '';
-
-    const box = (field, val, triple) => {
-      const hit = checkHit(val, r.truth);
-      const hCls = hit === true ? 'is-hit' : (hit === false ? 'is-miss' : '');
-      const vCls = val ? `v-${val}` : '';
-      return `<div class="pick-box ${vCls} ${hCls}" onclick="openPickMenu(event, '${mode}', ${idx}, '${field}', ${triple})">${val || ''}</div>`;
-    };
-
-    const liveBadge = r.liveInfo
-      ? `<div class="m-live ${r.isDone ? 'done' : ''}">${r.liveInfo}</div>`
-      : '';
-
-    html += `<tr>
-      <td class="c-match">
-        <div class="m-title"><span class="m-num">${r.id}.</span>${r.match}</div>
-        ${r.meta ? `<div class="m-meta">${r.meta}</div>` : ''}
-        ${liveBadge}
-      </td>
-      <td>${box('yaron', r.yaron, false)}</td>
-      <td>${box('sahar', r.sahar, false)}</td>
-      <td>${box('shabi', r.shabi, false)}</td>
-      <td>${box('majority', maj, true)}</td>
-      <td>
-        <div class="ai-box" onclick="showAi('${mode}', ${idx})">
-          <span>${aiSign}</span>
-          <span class="ai-pct">${aiPct}</span>
-        </div>
-      </td>
-      <td>${box('truth', r.truth, false)}</td>
-    </tr>`;
-  });
-
-  html += `</tbody></table>`;
-  return html;
-}
-
-function openPickMenu(ev, mode, idx, field, triple) {
-  ev.stopPropagation();
-  if (appState.locked && field !== 'truth') {
-    alert('הניחושים נעולים לעריכה. עמודת אמת פתוחה.');
-    return;
-  }
-  const pop = document.getElementById('popover');
-  const opts = triple ? ['1', 'X', '2', '3'] : ['1', 'X', '2'];
-  let html = opts.map(o => `<button class="pop-opt v-${o}" onclick="choosePick('${mode}', ${idx}, '${field}', '${o}')">${o}</button>`).join('');
-  html += `<button class="pop-opt pop-clr" onclick="choosePick('${mode}', ${idx}, '${field}', '')">נקה</button>`;
-  pop.innerHTML = html;
-  pop.style.display = 'flex';
-
-  const rect = ev.currentTarget.getBoundingClientRect();
-  const w = triple ? 225 : 185;
-  let left = rect.left + rect.width / 2 - w / 2;
-  if (left < 8) left = 8;
-  if (left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
-  let top = rect.top - 48;
-  if (top < 60) top = rect.bottom + 6;
-  pop.style.left = `${left}px`;
-  pop.style.top = `${top}px`;
-}
-
-document.addEventListener('click', () => {
-  document.getElementById('popover').style.display = 'none';
-});
-
-async function choosePick(mode, idx, field, val) {
-  document.getElementById('popover').style.display = 'none';
-  const list = mode === '16' ? appState.list16 : appState.list14;
-  list[idx][field] = val;
-  renderApp();
-  await pushDb();
-}
-
-function showAi(mode, idx) {
-  const list = mode === '16' ? appState.list16 : appState.list14;
-  const r = list[idx];
-  const ai = r.ai || { p1: 34, px: 33, p2: 33, reason: '' };
-  document.getElementById('aiDlgTitle').textContent = `🤖 ${r.match}`;
-  document.getElementById('aiDlgBody').innerHTML = `
-    <div style="display:flex; gap:8px; margin-bottom:12px; text-align:center;">
-      <div style="flex:1; background:#1d4ed8; padding:8px; border-radius:8px;"><b>1</b><br>${ai.p1}%</div>
-      <div style="flex:1; background:#c2410c; padding:8px; border-radius:8px;"><b>X</b><br>${ai.px}%</div>
-      <div style="flex:1; background:#15803d; padding:8px; border-radius:8px;"><b>2</b><br>${ai.p2}%</div>
+  let html = `
+    <div class="stats-bar">
+      <span>הוכרעו: ${decided}/${matches.length} | שלשות: ${triples}/5</span>
+      <span>פגיעות הרוב: ${majHits}${played ? "/" + played : ""}</span>
     </div>
-    <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155;">
-      <b>נימוק (${mode === '16' ? 'סיום 90 דקות' : 'מחצית 45 דקות'}):</b><br>${ai.reason || 'טרם הוזן נימוק'}
+    <div class="table-header">
+      <div>משחק</div>
+      <div>ירון</div>
+      <div>סהר</div>
+      <div>שבי</div>
+      <div>הרוב</div>
+      <div>AI 🤖</div>
+      <div>אמת</div>
     </div>
   `;
-  document.getElementById('aiDlg').style.display = 'flex';
-}
 
-function compute27(mode) {
-  const rows = mode === '16' ? appState.list16 : appState.list14;
-  const base = rows.map(r => getMajority(r) || '1');
-  const triples = [];
-  base.forEach((v, i) => { if (v === '3' && triples.length < 5) triples.push(i); });
+  const lockCls = state.locked ? " locked" : "";
 
-  const signs = ['1', 'X', '2'];
-  const cols = MATRIX_27.map((pat, cIdx) => {
-    const picks = [...base];
-    triples.forEach((rowIdx, tIdx) => { picks[rowIdx] = signs[pat[tIdx]]; });
-    picks.forEach((p, i) => { if (p === '3') picks[i] = '1'; });
-    let hits = 0;
-    picks.forEach((p, i) => { if (rows[i].truth && p === rows[i].truth) hits++; });
-    return { num: cIdx + 1, picks, hits };
+  matches.forEach((m, idx) => {
+    const maj = getMajority(m);
+    const res = m.result;
+    const clsFor = (val, isMaj = false) => {
+      if (!val) return "cell" + lockCls;
+      let c = `cell v-${val}${lockCls}`;
+      if (res) {
+        const isHit = (isMaj && val === "3") || val === res;
+        c += isHit ? " hit" : " miss";
+      }
+      return c;
+    };
+    html += `
+      <div class="row">
+        <div class="match-info">
+          <div class="match-teams">${m.num}. ${m.teams}</div>
+          <div class="match-meta">${m.meta}</div>
+        </div>
+        <div class="${clsFor(m.yaron)}" onclick="openPicker(event, '${mode}', ${idx}, 'yaron')">${m.yaron || "-"}</div>
+        <div class="${clsFor(m.sahar)}" onclick="openPicker(event, '${mode}', ${idx}, 'sahar')">${m.sahar || "-"}</div>
+        <div class="${clsFor(m.shabi)}" onclick="openPicker(event, '${mode}', ${idx}, 'shabi')">${m.shabi || "-"}</div>
+        <div class="${clsFor(maj, true)}" onclick="openPicker(event, '${mode}', ${idx}, 'majOverride')">${maj || "-"}</div>
+        <div class="ai-cell" onclick="openAiInfo(event, '${mode}', ${idx})">${formatAiBadge(m.ai)}</div>
+        <div class="${res ? 'cell v-' + res : 'cell'}" onclick="openResultPicker(event, '${mode}', ${idx})">${res || "-"}</div>
+      </div>
+    `;
   });
 
-  const anyTruth = rows.some(r => !!r.truth);
-  const maxHits = anyTruth ? Math.max(...cols.map(c => c.hits)) : -1;
-  return { cols, maxHits, rows };
+  root.innerHTML = html;
 }
 
-function buildColsHtml() {
-  const { cols, maxHits, rows } = compute27(colsSubTab);
+function renderColumnsView(root) {
+  const matches = state.w16.matches;
+  const cols = generate27Columns(matches);
+  const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
   let html = `
-    <div class="cols-top">
-      <button class="cols-tab ${colsSubTab === '16' ? 'active' : ''}" onclick="colsSubTab='16';renderApp()">ווינר 16 (27 טורים)</button>
-      <button class="cols-tab ${colsSubTab === '14' ? 'active' : ''}" onclick="colsSubTab='14';renderApp()">מחצית 14 (27 טורים)</button>
+    <div class="stats-bar">
+      <span>פריסת 27 טורים (צמצום 1:9 רשמי)</span>
+      <span>שיא פגיעות: ${maxHits}/16</span>
     </div>
-    <div class="grid-27">
+    <div class="cols-grid">
   `;
   cols.forEach(c => {
-    const lead = maxHits > 0 && c.hits === maxHits;
-    html += `<div class="t-card ${lead ? 'top-hit' : ''}">
-      <div class="t-head">
-        <span>טור ${c.num} ${lead ? '🏆' : ''}</span>
-        <span style="color:#38bdf8;">${c.hits}/${rows.length}</span>
-      </div>`;
-    c.picks.forEach((p, i) => {
-      const tr = rows[i].truth;
-      const cls = tr ? (p === tr ? 'ok' : 'no') : '';
-      html += `<div class="t-line ${cls}"><span>${i + 1}.</span><b>${p}</b></div>`;
+    html += `<div class="col-card">
+      <div class="col-card-hdr"><span>טור ${c.colNum}</span><span>${c.hits}${c.played ? "/" + c.played : ""}</span></div>`;
+    c.picks.forEach((p, idx) => {
+      const res = matches[idx].result;
+      let lineCls = "col-line";
+      if (res && p !== "-") lineCls += p === res ? " hit" : " miss";
+      html += `<div class="${lineCls}"><span>${idx + 1}.</span><b>${p}</b></div>`;
     });
     html += `</div>`;
   });
   html += `</div>`;
-  return html;
+  root.innerHTML = html;
 }
 
-function buildHistHtml() {
-  if (!appState.history.length) {
-    return `<div style="padding:30px; text-align:center; color:#94a3b8;">אין עדיין מחזורים בהיסטוריה.</div>`;
+function renderHistoryView(root) {
+  if (!state.history || state.history.length === 0) {
+    root.innerHTML = `<div style="padding:24px;text-align:center;color:#94a3b8;">אין עדיין מחזורים שמורים בהיסטוריה.<br/>מחזורים עוברים לכאן אוטומטית 24 שעות אחרי הסיום או דרך תפריט הניהול.</div>`;
+    return;
   }
-  return appState.history.map(h => `
-    <div class="h-item">
-      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">
-        <span>מחזור ${h.round}</span>
-        <span style="color:#94a3b8; font-size:12px;">${h.date}</span>
+  let html = "";
+  state.history.forEach((item, hIdx) => {
+    html += `
+      <div class="hist-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b style="color:#fff;">${item.title} - מחזור ${item.round}</b>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">תאריך: ${item.date} • שיא מ-27 טורים: <b style="color:#4ade80;">${item.maxHits ?? 0}/${item.totalGames}</b></div>
+          </div>
+          <button class="admin-btn" onclick="viewHistoryTable(${hIdx})">טבלה 📋</button>
+        </div>
       </div>
-      <div style="font-size:13px; color:#38bdf8;">🏆 שיא פגיעות (16): ${h.best16}/16 | שיא מחצית (14): ${h.best14}/14</div>
-    </div>
-  `).join('');
-}
-
-function setTab(t) {
-  currentTab = t;
-  renderApp();
-}
-
-const TEAM_DICT = {
-  'מכבי תל אביב': 'maccabi tel aviv',
-  'הפועל תל אביב': 'hapoel tel aviv',
-  'מכבי חיפה': 'maccabi haifa',
-  'הפועל באר שבע': 'hapoel beer sheva',
-  'ביתר ירושלים': 'beitar jerusalem',
-  'הפועל ירושלים': 'hapoel jerusalem',
-  'בני סכנין': 'bnei sakhnin',
-  'מכבי נתניה': 'maccabi netanya',
-  'הפועל חיפה': 'hapoel haifa',
-  'עירוני קריית שמונה': 'ironi kiryat shmona',
-  'מכבי בני ריינה': 'bnei reineh',
-  'הפועל חדרה': 'hapoel hadera',
-  'מכבי פתח תקווה': 'maccabi petah tikva',
-  'הפועל פתח תקווה': 'hapoel petah tikva',
-  'הפועל רמת גן': 'hapoel ramat gan',
-  'מ.ס. אשדוד': 'ashdod',
-  'עירוני טבריה': 'ironi tiberias',
-  'ארסנל': 'arsenal',
-  'ליברפול': 'liverpool',
-  'מנצסטר סיטי': 'manchester city',
-  'מנצסטר יונייטד': 'manchester united',
-  'צלסי': 'chelsea',
-  'טוטנהאם': 'tottenham',
-  'ניוקאסל': 'newcastle',
-  'אסטון וילה': 'aston villa',
-  'ברייטון': 'brighton',
-  'ווסטהאם': 'west ham',
-  'בורנמות': 'bournemouth',
-  'סנדרלנד': 'sunderland',
-  'האל': 'hull',
-  'ריאל מדריד': 'real madrid',
-  'ברצלונה': 'barcelona',
-  'אתלטיקו מדריד': 'atletico madrid',
-  'סלטה ויגו': 'celta vigo',
-  'דפורטיבו לה קורוניה': 'deportivo',
-  'לבאנטה': 'levante',
-  'ולנסיה': 'valencia',
-  'ויאריאל': 'villarreal',
-  'סביליה': 'sevilla',
-  'מלאגה': 'malaga',
-  'אלצה': 'elche',
-  'אינטר': 'inter',
-  'מילאן': 'ac milan',
-  'יובנטוס': 'juventus',
-  'נאפולי': 'napoli',
-  'רומא': 'roma',
-  'אטאלנטה': 'atalanta',
-  'אודינזה': 'udinese',
-  'בולוניה': 'bologna',
-  'פריז סן זרמן': 'paris saint germain',
-  'מארסיי': 'marseille',
-  'ברסט': 'brest'
-};
-
-function cleanName(s) {
-  let c = (s || '').replace(/['"״׳\-]/g, '').trim().toLowerCase();
-  for (const [he, en] of Object.entries(TEAM_DICT)) {
-    const ch = he.replace(/['"״׳\-]/g, '');
-    if (c.includes(ch)) return en;
-  }
-  return c;
-}
-
-function findMatchInEspn(matchStr, events) {
-  const parts = matchStr.split('-');
-  if (parts.length < 2) return null;
-  const h = cleanName(parts[0]);
-  const a = cleanName(parts[1]);
-
-  return events.find(ev => {
-    const eh = (ev.homeName + ' ' + ev.homeShort).toLowerCase();
-    const ea = (ev.awayName + ' ' + ev.awayShort).toLowerCase();
-    const hMatch = h.split(' ').some(w => w.length > 3 && eh.includes(w));
-    const aMatch = a.split(' ').some(w => w.length > 3 && ea.includes(w));
-    return hMatch && aMatch;
+    `;
   });
+  root.innerHTML = html;
 }
 
-function toSign(h, a) {
-  if (h > a) return '1';
-  if (a > h) return '2';
-  return 'X';
+function viewHistoryTable(hIdx) {
+  const item = state.history[hIdx];
+  if (!item) return;
+  const rows = item.matches.map(m => {
+    const maj = m.majOverride || m.yaron || "-";
+    return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #334155;font-size:11px;">
+      <span>${m.num}. ${m.teams}</span>
+      <span>רוב: <b>${maj}</b> | אמת: <b>${m.result || "-"}</b></span>
+    </div>`;
+  }).join("");
+  document.getElementById("overlayRoot").innerHTML = `
+    <div class="modal-backdrop" onclick="closeOverlay()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <h3>${item.title} - מחזור ${item.round}</h3>
+        ${rows}
+        <button class="btn btn-gray" style="margin-top:10px;" onclick="closeOverlay()">סגור</button>
+      </div>
+    </div>
+  `;
 }
 
-async function pullEspn(force = false) {
-  const now = Date.now();
-  if (!force && (now - lastFetchTs) < 55000 && espnEvents.length) return espnEvents;
+function closeOverlay() {
+  document.getElementById("overlayRoot").innerHTML = "";
+}
 
-  const today = new Date();
-  const yesterday = new Date(today.getTime() - 86400000);
-  const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, '');
-  const range = `${fmt(yesterday)}-${fmt(today)}`;
-
-  const reqs = ESPN_LEAGUES.map(lg =>
-    fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${range}`)
-      .then(r => r.ok ? r.json() : null)
-      .catch(() => null)
-  );
-
-  const all = await Promise.all(reqs);
-  const list = [];
-
-  for (const data of all) {
-    if (!data || !data.events) continue;
-    for (const ev of data.events) {
-      const comp = ev.competitions?.[0];
-      if (!comp) continue;
-      const home = comp.competitors?.find(c => c.homeAway === 'home');
-      const away = comp.competitors?.find(c => c.homeAway === 'away');
-      if (!home || !away) continue;
-
-      const hHt = home.linescores?.[0]?.value ?? null;
-      const aHt = away.linescores?.[0]?.value ?? null;
-
-      list.push({
-        homeName: home.team?.displayName || home.team?.name || '',
-        homeShort: home.team?.shortDisplayName || '',
-        awayName: away.team?.displayName || away.team?.name || '',
-        awayShort: away.team?.shortDisplayName || '',
-        homeScore: parseInt(home.score ?? '0', 10),
-        awayScore: parseInt(away.score ?? '0', 10),
-        homeHt: hHt !== null ? parseInt(hHt, 10) : null,
-        awayHt: aHt !== null ? parseInt(aHt, 10) : null,
-        state: ev.status?.type?.state || 'pre',
-        completed: ev.status?.type?.completed || false,
-        period: ev.status?.period || 0,
-        clock: ev.status?.displayClock || '',
-        detail: ev.status?.type?.shortDetail || ''
-      });
-    }
+function openPicker(ev, mode, idx, field) {
+  ev.stopPropagation();
+  if (state.locked) {
+    alert("🔒 הטופס נעול לשינויים על ידי מנהל המערכת.\nניתן לפתוח נעילה דרך תפריט ניהול (1809).");
+    return;
   }
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.max(10, rect.top - 48);
+  const left = Math.min(window.innerWidth - 210, Math.max(8, rect.left - 70));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="popover" style="top:${top}px;left:${left}px;">
+      <button class="pop-btn pop-1" onclick="setPick('${mode}',${idx},'${field}','1')">1</button>
+      <button class="pop-btn pop-X" onclick="setPick('${mode}',${idx},'${field}','X')">X</button>
+      <button class="pop-btn pop-2" onclick="setPick('${mode}',${idx},'${field}','2')">2</button>
+      <button class="pop-btn pop-3" onclick="setPick('${mode}',${idx},'${field}','3')">3</button>
+      <button class="pop-btn pop-clr" onclick="setPick('${mode}',${idx},'${field}','')">נקה</button>
+    </div>
+  `;
+}
 
-  if (list.length) {
-    espnEvents = list;
-    lastFetchTs = now;
+function openResultPicker(ev, mode, idx) {
+  ev.stopPropagation();
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.max(10, rect.top - 48);
+  const left = Math.min(window.innerWidth - 170, Math.max(8, rect.left - 10));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="popover" style="top:${top}px;left:${left}px;">
+      <button class="pop-btn pop-1" onclick="setResult('${mode}',${idx},'1')">1</button>
+      <button class="pop-btn pop-X" onclick="setResult('${mode}',${idx},'X')">X</button>
+      <button class="pop-btn pop-2" onclick="setResult('${mode}',${idx},'2')">2</button>
+      <button class="pop-btn pop-clr" onclick="setResult('${mode}',${idx},'')">נקה</button>
+    </div>
+  `;
+}
+
+async function setPick(mode, idx, field, val) {
+  if (state.locked) {
+    closeOverlay();
+    return;
   }
-  return espnEvents;
+  closeOverlay();
+  state[mode].matches[idx][field] = val;
+  render();
+  await saveRemoteState();
 }
 
-async function updateLive(force = false) {
-  try {
-    const events = await pullEspn(force);
-    if (!events || !events.length) return;
-    let dirty = false;
-
-    appState.list16.forEach(r => {
-      const ev = findMatchInEspn(r.match, events);
-      if (!ev || ev.state === 'pre') return;
-      const lbl = ev.completed ? `סיום ${ev.homeScore}-${ev.awayScore}` : `${ev.detail || ev.clock} | ${ev.homeScore}-${ev.awayScore}`;
-      if (r.liveInfo !== lbl || r.isDone !== ev.completed) {
-        r.liveInfo = lbl;
-        r.isDone = ev.completed;
-        dirty = true;
-      }
-      const s = toSign(ev.homeScore, ev.awayScore);
-      if (r.truth !== s) {
-        r.truth = s;
-        dirty = true;
-      }
-    });
-
-    appState.list14.forEach(r => {
-      const ev = findMatchInEspn(r.match, events);
-      if (!ev || ev.state === 'pre') return;
-      const htDone = ev.period >= 2 || ev.completed || (ev.detail && ev.detail.toUpperCase().includes('HT'));
-      const hs = (htDone && ev.homeHt !== null) ? ev.homeHt : ev.homeScore;
-      const as = (htDone && ev.awayHt !== null) ? ev.awayHt : ev.awayScore;
-      const lbl = htDone ? `מחצית ${hs}-${as}` : `${ev.detail || ev.clock} | ${hs}-${as}`;
-      if (r.liveInfo !== lbl || r.isDone !== htDone) {
-        r.liveInfo = lbl;
-        r.isDone = htDone;
-        dirty = true;
-      }
-      const s = toSign(hs, as);
-      if (r.truth !== s) {
-        r.truth = s;
-        dirty = true;
-      }
-    });
-
-    if (dirty) {
-      renderApp();
-      await pushDb();
-    }
-  } catch (e) {}
-}
-
-function manualLiveRefresh() {
-  updateLive(true);
-  alert('מסנכרן תוצאות חיות מ-ESPN...');
-}
-
-function openAdmin() {
-  document.getElementById('adminDlg').style.display = 'flex';
-  if (pinOk) {
-    document.getElementById('pinBox').style.display = 'none';
-    document.getElementById('ctrlBox').style.display = 'block';
-    document.getElementById('roundInp').value = appState.round;
-    document.getElementById('lockBtn').textContent = appState.locked ? '🔓 פתח נעילת ניחושים' : '🔒 נעל ניחושים';
+async function setResult(mode, idx, val) {
+  closeOverlay();
+  state[mode].matches[idx].result = val;
+  const other = mode === "w16" ? "w14" : "w16";
+  if (state[other]?.matches[idx]) {
+    state[other].matches[idx].result = val;
   }
+  render();
+  await saveRemoteState();
 }
 
-function verifyPin() {
-  if (document.getElementById('pinInp').value === ADMIN_PIN) {
-    pinOk = true;
-    openAdmin();
-  } else {
-    alert('קוד שגוי');
+function openAiInfo(ev, mode, idx) {
+  ev.stopPropagation();
+  const m = state[mode].matches[idx];
+  const ai = m.ai || { p1: 34, px: 33, p2: 33, note: "ניתוח AI משוקלל" };
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.min(window.innerHeight - 190, Math.max(12, rect.bottom + 6));
+  const left = Math.min(window.innerWidth - 270, Math.max(10, rect.left - 90));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="ai-modal" style="top:${top}px;left:${left}px;">
+      <div style="font-weight:700;font-size:12px;color:#38bdf8;">🤖 ניתוח AI: ${m.teams}</div>
+      <div class="ai-bars">
+        <div class="ai-bar-row"><span style="width:24px;">1</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.p1}%;background:#3b82f6;"></div></div><span>${ai.p1}%</span></div>
+        <div class="ai-bar-row"><span style="width:24px;">X</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.px}%;background:#f97316;"></div></div><span>${ai.px}%</span></div>
+        <div class="ai-bar-row"><span style="width:24px;">2</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.p2}%;background:#22c55e;"></div></div><span>${ai.p2}%</span></div>
+      </div>
+      <div class="ai-note">${ai.note || ""}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    render();
+  });
+});
+
+document.getElementById("adminBtn").addEventListener("click", () => {
+  const pin = prompt("הזן קוד ניהול:");
+  if (pin !== ADMIN_PIN) {
+    if (pin !== null) alert("קוד שגוי");
+    return;
   }
+  openAdminModal();
+});
+
+function openAdminModal() {
+  const curRound = state.w16.round || "270101";
+  const curEnd = state.w16.endTime || "2026-01-04T22:30";
+  const lockBtnClass = state.locked ? "btn-green" : "btn-red";
+  const lockBtnText = state.locked
+    ? "🔓 פתח נעילת ניחושים (אפשר עריכה)"
+    : "🔒 נעל ניחושים למניעת שינוי בשוגג";
+
+  document.getElementById("overlayRoot").innerHTML = `
+    <div class="modal-backdrop" onclick="closeOverlay()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <h3>ניהול מחזור ועדכוני AI ⚙️</h3>
+        <button class="btn ${lockBtnClass}" onclick="toggleLock()">${lockBtnText}</button>
+        <div class="input-group" style="margin-top:8px;">
+          <label>מספר מחזור:</label>
+          <input type="text" id="admRound" value="${curRound}" />
+        </div>
+        <div class="input-group">
+          <label>מועד סיום משחק אחרון (לסגירה אוטומטית אחרי 24 שעות):</label>
+          <input type="datetime-local" id="admEnd" value="${curEnd}" />
+        </div>
+        <div class="input-group">
+          <label>הדבק רשימת משחקים / אחוזי AI (קבוצה א - קבוצה ב | מועד | 1:50 X:25 2:25 | נימוק):</label>
+          <textarea id="admLines" rows="6" placeholder="הדבק כאן 16 שורות..."></textarea>
+        </div>
+        <button class="btn btn-green" onclick="updateAiOnly()">🤖 עדכן אחוזי AI בלבד (שומר ניחושים קיימים!)</button>
+        <button class="btn btn-primary" onclick="saveNewRound()">🔄 שמור מחזור חדש (מאפס ניחושים)</button>
+        <button class="btn btn-amber" onclick="archiveNow()">📦 סגור מחזור והעבר להיסטוריה עכשיו</button>
+        <button class="btn btn-gray" onclick="closeOverlay()">ביטול</button>
+      </div>
+    </div>
+  `;
 }
 
 async function toggleLock() {
-  appState.locked = !appState.locked;
-  renderApp();
-  await pushDb();
+  state.locked = !state.locked;
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert(state.locked
+    ? "🔒 הניחושים ננעלו! לא ניתן לשנות סימונים של החברים או הרוב (עמודת אמת נשארת פתוחה לעדכון תוצאות)."
+    : "🔓 הנעילה הוסרה! כעת ניתן לערוך ניחושים כרגיל.");
 }
 
-async function importRows(mode, aiOnly) {
-  const rVal = document.getElementById('roundInp').value.trim();
-  if (rVal) appState.round = rVal;
-
-  const raw = document.getElementById('bulkInp').value.trim();
-  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-  const count = mode === '16' ? 16 : 14;
-  let target = mode === '16' ? appState.list16 : appState.list14;
-
-  if (!aiOnly) {
-    target = Array.from({ length: count }, (_, i) => ({
-      id: i + 1, match: `משחק ${i + 1}`, meta: '', yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false, ai: { p1: 34, px: 33, p2: 33, reason: '' }
-    }));
-    if (mode === '16') appState.list16 = target;
-    else appState.list14 = target;
-  }
-
-  lines.slice(0, count).forEach((line, i) => {
-    const parts = line.split('|').map(p => p.trim());
-    const match = parts[0] || `משחק ${i + 1}`;
-    const meta = parts[1] || '';
-    const pct = parts[2] || '';
-    const reason = parts[3] || '';
-
-    const m1 = pct.match(/1:(\d+)/);
-    const mx = pct.match(/X:(\d+)/i);
-    const m2 = pct.match(/2:(\d+)/);
-
-    if (!target[i]) target[i] = { id: i + 1, match: '', meta: '', yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false, ai: {} };
-    target[i].match = match;
-    target[i].meta = meta;
-    target[i].ai = {
-      p1: m1 ? parseInt(m1[1], 10) : 34,
-      px: mx ? parseInt(mx[1], 10) : 33,
-      p2: m2 ? parseInt(m2[1], 10) : 33,
-      reason: reason || target[i].ai?.reason || ''
+function parseAdminLines(raw) {
+  const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+  return lines.map((line, idx) => {
+    const parts = line.split("|").map(p => p.trim());
+    const teams = (parts[0] || "").replace(/^\d+\.\s*/, "");
+    const meta = parts[1] || "תוכניית ווינר";
+    const probStr = parts[2] || "";
+    const note = parts[3] || "ניתוח AI משוקלל";
+    const m1 = probStr.match(/1\s*:\s*(\d+)/);
+    const mx = probStr.match(/X\s*:\s*(\d+)/i);
+    const m2 = probStr.match(/2\s*:\s*(\d+)/);
+    return {
+      teams,
+      meta,
+      ai: {
+        p1: m1 ? parseInt(m1[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.p1 || 34),
+        px: mx ? parseInt(mx[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.px || 33),
+        p2: m2 ? parseInt(m2[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.p2 || 33),
+        note
+      }
     };
   });
-
-  document.getElementById('adminDlg').style.display = 'none';
-  renderApp();
-  await pushDb();
-  updateLive(true);
 }
 
-async function saveToHistory() {
-  const d16 = compute27('16');
-  const d14 = compute27('14');
-  appState.history.unshift({
-    round: appState.round,
-    date: new Date().toLocaleDateString('he-IL'),
-    best16: Math.max(0, d16.maxHits),
-    best14: Math.max(0, d14.maxHits)
+async function updateAiOnly() {
+  const raw = document.getElementById("admLines").value.trim();
+  const parsed = raw ? parseAdminLines(raw) : DEFAULT_MATCHES;
+  ["w16", "w14"].forEach(mode => {
+    state[mode].matches.forEach((m, i) => {
+      if (parsed[i] && parsed[i].ai) {
+        m.ai = { ...parsed[i].ai };
+      }
+    });
   });
-  renderApp();
-  await pushDb();
-  alert('המחזור נשמר בהיסטוריה!');
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert("אחוזי ה-AI עודכנו בהצלחה בשני הטפסים מבלי למחוק אף סימון!");
 }
 
-function autoArchiveCheck() {
-  const done16 = appState.list16.length && appState.list16.every(r => !!r.truth);
-  const passed24h = (Date.now() - (appState.updatedAt || 0)) > 24 * 3600 * 1000;
-  const exists = appState.history.some(h => h.round === appState.round);
-  if (done16 && passed24h && !exists) {
-    saveToHistory();
-  }
+async function saveNewRound() {
+  const rnd = document.getElementById("admRound").value.trim() || "270101";
+  const endT = document.getElementById("admEnd").value || "2026-01-04T22:30";
+  const raw = document.getElementById("admLines").value.trim();
+  const parsed = raw ? parseAdminLines(raw) : DEFAULT_MATCHES;
+  state.locked = false;
+  ["w16", "w14"].forEach(mode => {
+    const count = mode === "w16" ? 16 : 14;
+    state[mode] = {
+      round: rnd,
+      endTime: endT,
+      matches: parsed.slice(0, count).map((p, idx) => ({
+        num: idx + 1,
+        teams: p.teams || DEFAULT_MATCHES[idx]?.teams || `משחק ${idx + 1}`,
+        meta: p.meta,
+        ai: { ...p.ai },
+        yaron: "",
+        sahar: "",
+        shabi: "",
+        majOverride: "",
+        result: ""
+      }))
+    };
+  });
+  closeOverlay();
+  render();
+  await saveRemoteState();
 }
 
-appState = buildDefaultState();
-renderApp();
-fetchDb().then(() => {
-  updateLive(true);
-  setInterval(() => updateLive(false), 60000);
-  setInterval(fetchDb, 20000);
-});
+async function archiveNow() {
+  const now = Date.now();
+  ["w16", "w14"].forEach(mode => {
+    const mState = state[mode];
+    const cols = generate27Columns(mState.matches);
+    const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+    state.history.unshift({
+      id: `${now}-${mode}`,
+      mode,
+      title: mode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)",
+      round: mState.round,
+      date: new Date().toLocaleDateString("he-IL"),
+      totalGames: mState.matches.length,
+      maxHits,
+      matches: JSON.parse(JSON.stringify(mState.matches))
+    });
+  });
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert("המחזור נשמר בהיסטוריה!");
+}
+
+render();
+loadRemoteState();
+setInterval(loadRemoteState, 4000);
 </script>
 </body>
 </html>
