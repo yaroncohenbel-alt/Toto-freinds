@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>טוטו חברים - ירון, סהר ושבי</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
@@ -81,6 +84,29 @@
       text-align: center;
     }
     .tab.active { background: #2563eb; color: #fff; }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+    }
+    .mode-switch-btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-switch-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
     .stats-bar {
       display: flex;
       justify-content: space-between;
@@ -334,6 +360,13 @@
 <div id="overlayRoot"></div>
 
 <script>
+// Unregister any old service worker so browser always loads latest version
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    for (let r of regs) r.unregister();
+  });
+}
+
 const DB_URL = "https://toto-freinds-default-rtdb.firebaseio.com";
 const ADMIN_PIN = "1809";
 
@@ -388,6 +421,7 @@ const TOTO_REDUCTION_27 = [
 ];
 
 let activeTab = "w16";
+let lastFormMode = "w16";
 let state = {
   locked: false,
   w16: createModeState(16, "270101"),
@@ -422,10 +456,24 @@ function normalizeAndUpgradeAi(st) {
   }
   ["w16", "w14"].forEach(mode => {
     const count = mode === "w16" ? 16 : 14;
-    if (!st[mode] || !Array.isArray(st[mode].matches) || st[mode].matches.length !== count) {
+    if (!st[mode] || !Array.isArray(st[mode].matches)) {
       st[mode] = createModeState(count, "270101");
       changed = true;
     } else {
+      if (st[mode].matches.length > count) {
+        st[mode].matches = st[mode].matches.slice(0, count);
+        changed = true;
+      } else if (st[mode].matches.length < count) {
+        while (st[mode].matches.length < count) {
+          const i = st[mode].matches.length;
+          const dm = DEFAULT_MATCHES[i] || { teams: `משחק ${i + 1}`, meta: "", ai: { p1: 34, px: 33, p2: 33, note: "" } };
+          st[mode].matches.push({
+            num: i + 1, teams: dm.teams, meta: dm.meta, ai: { ...dm.ai },
+            yaron: "", sahar: "", shabi: "", majOverride: "", result: ""
+          });
+        }
+        changed = true;
+      }
       st[mode].matches.forEach((m, i) => {
         const isGeneric34 = !m.ai || (m.ai.p1 === 34 && m.ai.px === 33 && m.ai.p2 === 33) || (m.ai.p1 === 34 && m.ai.px === 34);
         if (isGeneric34 && DEFAULT_AI_ANALYSIS[i]) {
@@ -570,7 +618,7 @@ async function saveRemoteState() {
 }
 
 function updateHeader() {
-  const mode = activeTab === "w14" ? "w14" : "w16";
+  const mode = activeTab === "cols" ? lastFormMode : (activeTab === "w14" ? "w14" : "w16");
   const label = mode === "w14" ? "ווינר מחצית (14)" : "ווינר 16 (סיום)";
   const rnd = state[mode]?.round || "270101";
   document.getElementById("subTitle").textContent = `${label} - מחזור ${rnd}`;
@@ -650,8 +698,16 @@ function renderMatchTable(root, mode) {
   root.innerHTML = html;
 }
 
+function switchColsMode(m) {
+  lastFormMode = m;
+  render();
+}
+
 function renderColumnsView(root) {
-  const matches = state.w16.matches;
+  const mode = lastFormMode;
+  const totalGames = mode === "w14" ? 14 : 16;
+  const matches = state[mode].matches.slice(0, totalGames);
+  const formName = mode === "w14" ? "ווינר מחצית (14)" : "ווינר 16 (סיום)";
   const cols = generate27Columns(matches);
   const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
   const playedCount = cols[0]?.played || 0;
@@ -662,17 +718,21 @@ function renderColumnsView(root) {
   let leadingBannerHtml = "";
   if (leadingCols.length > 0) {
     const label = leadingCols.length === 1
-      ? `🏆 הטור המוביל כרגע: <b>טור ${leadingCols[0]}</b> (${maxHits}/${playedCount} פגיעות)`
-      : `🏆 טורים מובילים כרגע: <b>${leadingCols.map(n => "טור " + n).join(", ")}</b> (${maxHits}/${playedCount} פגיעות)`;
+      ? `🏆 הטור המוביל כרגע (${formName}): <b>טור ${leadingCols[0]}</b> (${maxHits}/${playedCount} פגיעות)`
+      : `🏆 טורים מובילים כרגע (${formName}): <b>${leadingCols.map(n => "טור " + n).join(", ")}</b> (${maxHits}/${playedCount} פגיעות)`;
     leadingBannerHtml = `<div class="leading-banner"><span>${label}</span></div>`;
   } else {
-    leadingBannerHtml = `<div class="leading-banner"><span>⏳ טרם הוזנו תוצאות אמת — הטורים המובילים יוצגו כאן אוטומטית</span></div>`;
+    leadingBannerHtml = `<div class="leading-banner"><span>⏳ ${formName}: טרם הוזנו תוצאות אמת — הטורים המובילים יוצגו כאן אוטומטית</span></div>`;
   }
 
   let html = `
+    <div class="mode-switch">
+      <button class="mode-switch-btn ${mode === 'w16' ? 'active' : ''}" onclick="switchColsMode('w16')">טורי ווינר 16 (סיום)</button>
+      <button class="mode-switch-btn ${mode === 'w14' ? 'active' : ''}" onclick="switchColsMode('w14')">טורי מחצית (14)</button>
+    </div>
     <div class="stats-bar">
-      <span>פריסת 27 טורים (צמצום 1:9 רשמי)</span>
-      <span>שיא פגיעות: ${maxHits}/${playedCount || 16}</span>
+      <span>פריסת 27 טורים - ${formName}</span>
+      <span>שיא פגיעות: ${maxHits}/${playedCount || totalGames}</span>
     </div>
     ${leadingBannerHtml}
     <div class="cols-grid">
@@ -788,10 +848,6 @@ async function setPick(mode, idx, field, val) {
 async function setResult(mode, idx, val) {
   closeOverlay();
   state[mode].matches[idx].result = val;
-  const other = mode === "w16" ? "w14" : "w16";
-  if (state[other]?.matches[idx]) {
-    state[other].matches[idx].result = val;
-  }
   render();
   await saveRemoteState();
 }
@@ -822,6 +878,9 @@ document.querySelectorAll(".tab").forEach(btn => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeTab = btn.dataset.tab;
+    if (activeTab === "w16" || activeTab === "w14") {
+      lastFormMode = activeTab;
+    }
     render();
   });
 });
