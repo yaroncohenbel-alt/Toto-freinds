@@ -358,7 +358,7 @@
   <div class="hdr-right">
     <h1>טוטו חברים - ירון, סהר ושבי</h1>
     <div class="hdr-sub">
-      <span id="roundText">ווינר 16 (סיום) - מחזור --</span>
+      <span id="roundText">ווינר 16 (סיום) - מחזור 270101</span>
       <span class="live-tag"><span class="live-dot"></span> LIVE</span>
     </div>
   </div>
@@ -401,6 +401,7 @@
     <div id="ctrlBox" style="display:none;">
       <button class="act-btn act-warn" id="lockBtn" onclick="toggleLock()">🔒 נעל ניחושים</button>
       <button class="act-btn act-gray" onclick="manualLiveRefresh()">🔄 סנכרן תוצאות חיות מ-ESPN עכשיו</button>
+      <button class="act-btn act-gray" onclick="resetToCurrentToto()">⚡ טען מחדש את משחקי מחזור 270101 מהטוטו</button>
       <button class="act-btn act-gray" onclick="saveToHistory()">📦 שמור מחזור נוכחי להיסטוריה</button>
       <hr style="border-color:#334155; margin:12px 0;" />
       <label style="font-size:12px; font-weight:700;">מספר מחזור:</label>
@@ -428,7 +429,40 @@ if ('caches' in window) {
 }
 
 const DB_ROOT = 'https://toto-freinds-default-rtdb.firebaseio.com';
+const FIREBASE_URL = DB_ROOT + '/totoState.json';
 const ADMIN_PIN = '1809';
+
+// רשימת המשחקים הרשמית והעדכנית של טוטו ווינר 16 ומחצית 14 - מחזור 270101
+const TOTO_270101_16 = [
+  { id: 1, match: 'הפועל תל אביב - מכבי תל אביב', meta: 'שני 20:30 | ליגת Winner', ai: { p1: 24, px: 28, p2: 48, reason: 'הדרבי התל אביבי בבלומפילד: למכבי ת"א יתרון איכות ועומק, אך הפועל ת"א מסוכנת במשחקי דרבי ביתיים.' } },
+  { id: 2, match: 'מכבי פתח תקווה - בית"ר ירושלים', meta: 'שבת 19:30 | ליגת Winner', ai: { p1: 26, px: 29, p2: 45, reason: 'בית"ר ירושלים מגיעה בכושר התקפי טוב יותר, פ"ת תנסה להאט את הקצב ולגנוב נקודה.' } },
+  { id: 3, match: 'הפועל ירושלים - עירוני טבריה', meta: 'שבת 18:00 | ליגת Winner', ai: { p1: 44, px: 31, p2: 25, reason: 'יתרון ביתיות וסדר טקטי להפועל ירושלים מול טבריה שמתקשה במשחקי חוץ.' } },
+  { id: 4, match: 'בני סכנין - הפועל חיפה', meta: 'שבת 18:00 | ליגת Winner', ai: { p1: 36, px: 34, p2: 30, reason: 'משחק שקול בדוחא בין שתי קבוצות מרכז טבלה עם נטייה קלה לתיקו או הכרעה מינימלית.' } },
+  { id: 5, match: 'מכבי נתניה - הפועל רמת גן', meta: 'שבת 17:30 | ליגת Winner', ai: { p1: 52, px: 26, p2: 22, reason: 'מכבי נתניה פייבוריטית ברורה בביתה בזכות קצב המשחק הגבוה והתמיכה בנתניה.' } },
+  { id: 6, match: 'מ.ס. כפר קאסם - הפועל ראשון לציון', meta: 'שני 19:00 | ליגה לאומית', ai: { p1: 38, px: 34, p2: 28, reason: 'קרב צמוד בלאומית: כפר קאסם יציבה יותר בבית, ראשון לציון מרבה לסיים בתיקו בחוץ.' } },
+  { id: 7, match: 'מ.ס. קרית ים - הפועל כפר שלם', meta: 'שני 19:00 | ליגה לאומית', ai: { p1: 33, px: 32, p2: 35, reason: 'מפגש פתוח לחלוטין בין שתי קבוצות התקפיות; יתרון קל לכפר שלם בניסיון.' } },
+  { id: 8, match: 'סנדרלנד - האל', meta: 'שבת 17:00 | פרמייר ליג', ai: { p1: 54, px: 26, p2: 20, reason: 'סנדרלנד חזקה מאוד באצטדיון האור מול האל שמתקשה לעמוד בקצב החוץ.' } },
+  { id: 9, match: 'בורנמות' - אסטון וילה', meta: 'שבת 19:30 | פרמייר ליג', ai: { p1: 32, px: 28, p2: 40, reason: 'אסטון וילה איכותית יותר בסגל, אך בורנמות' בבית לוחצת גבוה ומייצרת הרבה מצבים.' } },
+  { id: 10, match: 'מלאגה - אלצ'ה', meta: 'ראשון 19:30 | ספרדית', ai: { p1: 35, px: 35, p2: 30, reason: 'משחק טקטי וצמוד בספרד עם אחוזי תיקו גבוהים לשתי הקבוצות.' } },
+  { id: 11, match: 'סלטה ויגו - דפורטיבו לה קורוניה', meta: 'ראשון 22:00 | ספרדית', ai: { p1: 50, px: 27, p2: 23, reason: 'הדרבי של גליסיה: סלטה ויגו עדיפה בביתה בבלאידוס, אך דרבי תמיד טעון.' } },
+  { id: 12, match: 'לבאנטה - ולנסיה', meta: 'שבת 17:15 | ספרדית', ai: { p1: 30, px: 33, p2: 37, reason: 'דרבי ולנסיאני צמוד: ולנסיה מגיעה עם סגל מעט עמוק יותר, לבאנטה מסוכנת במתפרצות.' } },
+  { id: 13, match: 'ויאריאל - סביליה', meta: 'ראשון 15:00 | ספרדית', ai: { p1: 51, px: 27, p2: 22, reason: 'ויאריאל מציגה התקפה יעילה מאוד בביתה מול סביליה הלא יציבה העונה.' } },
+  { id: 14, match: 'אודינזה - אטאלנטה', meta: 'ראשון 16:00 | איטלקית ראשונה', ai: { p1: 23, px: 26, p2: 51, reason: 'אטאלנטה פייבוריטית בזכות הכושר ההתקפי המרשים שלה גם במשחקי חוץ.' } },
+  { id: 15, match: 'בולוניה - יובנטוס', meta: 'ראשון 21:45 | איטלקית ראשונה', ai: { p1: 27, px: 34, p2: 39, reason: 'בולוניה קשוחה מאוד בביתה, ליובנטוס הגנה חזקה ונטייה למשחקים צמודים.' } },
+  { id: 16, match: 'ברסט - מארסיי', meta: 'שבת 18:00 | צרפתית ראשונה', ai: { p1: 28, px: 28, p2: 44, reason: 'מארסיי עדיפה באיכות הסגל ובמשחק המעבר, ברסט תנסה להקשות דרך מצבים נייחים.' } }
+];
+
+const TOTO_270101_14 = TOTO_270101_16.slice(0, 14).map(m => ({
+  id: m.id,
+  match: m.match,
+  meta: m.meta + ' (מחצית)',
+  ai: {
+    p1: Math.max(18, m.ai.p1 - 7),
+    px: Math.min(54, m.ai.px + 14),
+    p2: Math.max(18, m.ai.p2 - 7),
+    reason: 'מחצית ראשונה (45 דקות): סבירות גבוהה יותר לשוויון במחצית לעומת סיום המשחק.'
+  }
+}));
 
 const ESPN_LEAGUES = [
   'isr.1',
@@ -453,8 +487,6 @@ const MATRIX_27 = [
   [2,2,0,1,0],[2,2,1,2,2],[2,2,2,0,1]
 ];
 
-let activeDbPath = 'totoState';
-let rawNodeData = {};
 let appState = {
   round: '270101',
   locked: false,
@@ -470,159 +502,94 @@ let pinOk = false;
 let espnEvents = [];
 let lastFetchTs = 0;
 
-function defaultRows(n) {
-  return Array.from({ length: n }, (_, i) => ({
-    id: i + 1,
-    match: `משחק ${i + 1}`,
-    meta: '',
-    yaron: '',
-    sahar: '',
-    shabi: '',
-    majority: '',
-    truth: '',
-    liveInfo: '',
-    isDone: false,
-    ai: { p1: 34, px: 33, p2: 33, reason: '' }
-  }));
+function buildDefaultState() {
+  return {
+    round: '270101',
+    locked: false,
+    updatedAt: Date.now(),
+    list16: TOTO_270101_16.map(m => ({
+      id: m.id, match: m.match, meta: m.meta,
+      yaron: '', sahar: '', shabi: '', majority: '', truth: '',
+      liveInfo: '', isDone: false, ai: { ...m.ai }
+    })),
+    list14: TOTO_270101_14.map(m => ({
+      id: m.id, match: m.match, meta: m.meta,
+      yaron: '', sahar: '', shabi: '', majority: '', truth: '',
+      liveInfo: '', isDone: false, ai: { ...m.ai }
+    })),
+    history: []
+  };
 }
 
-function hasRealMatchData(arr) {
-  if (!Array.isArray(arr) || !arr.length) return false;
-  return arr.some(item => {
-    if (!item || typeof item !== 'object') return false;
-    const txt = String(item.match || item.teams || item.name || item.title || item.home || '');
-    return txt.trim().length > 0 && !/^משחק\s*\d+$/.test(txt.trim());
+function isPlaceholderList(arr) {
+  if (!Array.isArray(arr) || !arr.length) return true;
+  return arr.every((x, i) => {
+    const name = String(x && (x.match || x.teams || x.name || '')).trim();
+    return !name || /^משחק\s*\d+$/.test(name);
   });
 }
 
-function extractListsFromNode(node) {
-  if (!node || typeof node !== 'object') return null;
-  let arr16 = null;
-  let arr14 = null;
-
-  const keys16 = ['games16', 'matches16', 'toto16', 'winner16', 'w16', 'list16', 'games', 'matches', 'rows'];
-  const keys14 = ['games14', 'matches14', 'toto14', 'half14', 'w14', 'list14'];
-
-  for (const k of keys16) {
-    if (Array.isArray(node[k]) && node[k].length) { arr16 = node[k]; break; }
+function normalizeRow(item, idx, fallbackList) {
+  const fb = fallbackList[idx] || { id: idx + 1, match: `משחק ${idx + 1}`, meta: '', ai: { p1: 34, px: 33, p2: 33, reason: '' } };
+  if (!item || typeof item !== 'object') {
+    return { ...fb, yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false };
   }
-  for (const k of keys14) {
-    if (Array.isArray(node[k]) && node[k].length) { arr14 = node[k]; break; }
-  }
-
-  if (!arr16 || !arr14) {
-    for (const [k, v] of Object.entries(node)) {
-      if (Array.isArray(v)) {
-        if (!arr16 && v.length === 16) arr16 = v;
-        if (!arr14 && v.length === 14) arr14 = v;
-      }
-    }
-  }
-  return { arr16, arr14 };
-}
-
-function normalizeRow(item, idx) {
-  if (!item || typeof item !== 'object') return defaultRows(1)[0];
-  const matchName = item.match || item.teams || item.name || item.title || (item.home && item.away ? `${item.home} - ${item.away}` : `משחק ${idx + 1}`);
-  const metaText = item.meta || item.info || item.league || item.time || item.date || '';
-  const yaronPick = item.yaron || item.u1 || item.p1 || '';
-  const saharPick = item.sahar || item.u2 || item.p2 || '';
-  const shabiPick = item.shabi || item.u3 || item.p3 || '';
-  const majPick = item.majority || item.majOverride || item.maj || item.net || '';
-  const truthPick = item.truth || item.real || item.actual || item.result || '';
-
-  let aiObj = { p1: 34, px: 33, p2: 33, reason: '' };
-  if (item.ai && typeof item.ai === 'object') {
-    aiObj = {
-      p1: Number(item.ai.p1 ?? item.ai['1'] ?? 34),
-      px: Number(item.ai.px ?? item.ai.X ?? item.ai.x ?? 33),
-      p2: Number(item.ai.p2 ?? item.ai['2'] ?? 33),
-      reason: item.ai.reason || item.ai.text || item.ai.note || ''
-    };
-  } else if (item.ai1 !== undefined) {
-    aiObj = {
-      p1: Number(item.ai1 || 34),
-      px: Number(item.aix || 33),
-      p2: Number(item.ai2 || 33),
-      reason: item.aiReason || ''
-    };
-  }
+  const rawName = String(item.match || item.teams || item.name || item.title || '').trim();
+  const useFallbackName = !rawName || /^משחק\s*\d+$/.test(rawName);
 
   return {
     id: item.id || idx + 1,
-    match: matchName,
-    meta: metaText,
-    yaron: yaronPick,
-    sahar: saharPick,
-    shabi: shabiPick,
-    majority: majPick,
-    truth: truthPick,
+    match: useFallbackName ? fb.match : rawName,
+    meta: item.meta || item.info || fb.meta || '',
+    yaron: item.yaron || item.u1 || '',
+    sahar: item.sahar || item.u2 || '',
+    shabi: item.shabi || item.u3 || '',
+    majority: item.majority || item.majOverride || '',
+    truth: item.truth || item.real || '',
     liveInfo: item.liveInfo || item.liveText || '',
     isDone: !!(item.isDone || item.liveFinished),
-    ai: aiObj
+    ai: (item.ai && item.ai.reason) ? item.ai : (useFallbackName ? { ...fb.ai } : (item.ai || { ...fb.ai }))
   };
 }
 
 async function fetchDb() {
+  const def = buildDefaultState();
   try {
-    const res = await fetch(`${DB_ROOT}/.json`);
-    const rootData = await res.json();
-    if (rootData && typeof rootData === 'object') {
-      let chosenKey = 'totoState';
-      let chosenNode = rootData.totoState || null;
+    const res = await fetch(FIREBASE_URL);
+    const data = await res.json();
+    if (data && typeof data === 'object') {
+      appState.round = data.round || '270101';
+      appState.locked = !!data.locked;
+      appState.updatedAt = data.updatedAt || Date.now();
 
-      // סריקת כל הצמתים במסד הנתונים כדי לאתר היכן שמורים המשחקים האמיתיים
-      for (const [k, v] of Object.entries(rootData)) {
-        if (v && typeof v === 'object') {
-          const found = extractListsFromNode(v);
-          if (found && (hasRealMatchData(found.arr16) || hasRealMatchData(found.arr14))) {
-            chosenKey = k;
-            chosenNode = v;
-            break;
-          }
-        }
+      const raw16 = data.games16 || data.w16 || [];
+      const raw14 = data.games14 || data.w14 || [];
+
+      appState.list16 = Array.isArray(raw16) && raw16.length
+        ? raw16.map((x, i) => normalizeRow(x, i, def.list16))
+        : def.list16;
+      appState.list14 = Array.isArray(raw14) && raw14.length
+        ? raw14.map((x, i) => normalizeRow(x, i, def.list14))
+        : def.list14;
+      appState.history = Array.isArray(data.history) ? data.history : [];
+
+      if (isPlaceholderList(raw16) || isPlaceholderList(raw14)) {
+        await pushDb();
       }
-
-      if (!chosenNode) {
-        const rootFound = extractListsFromNode(rootData);
-        if (rootFound && (rootFound.arr16 || rootFound.arr14)) {
-          chosenKey = '';
-          chosenNode = rootData;
-        }
-      }
-
-      if (chosenNode) {
-        activeDbPath = chosenKey;
-        rawNodeData = chosenNode;
-        appState.round = chosenNode.round || chosenNode.roundNumber || chosenNode.mahzor || '270101';
-        appState.locked = !!(chosenNode.locked || chosenNode.isLocked);
-        appState.updatedAt = chosenNode.updatedAt || chosenNode.lastUpdated || Date.now();
-
-        const lists = extractListsFromNode(chosenNode) || {};
-        appState.list16 = Array.isArray(lists.arr16) && lists.arr16.length ? lists.arr16.map((x, i) => normalizeRow(x, i)) : defaultRows(16);
-        appState.list14 = Array.isArray(lists.arr14) && lists.arr14.length ? lists.arr14.map((x, i) => normalizeRow(x, i)) : defaultRows(14);
-        appState.history = Array.isArray(chosenNode.history) ? chosenNode.history : (Array.isArray(rootData.history) ? rootData.history : []);
-        autoArchiveCheck();
-      } else {
-        appState.list16 = defaultRows(16);
-        appState.list14 = defaultRows(14);
-      }
+      autoArchiveCheck();
     } else {
-      appState.list16 = defaultRows(16);
-      appState.list14 = defaultRows(14);
+      appState = def;
+      await pushDb();
     }
   } catch (e) {
-    if (!appState.list16.length) appState.list16 = defaultRows(16);
-    if (!appState.list14.length) appState.list14 = defaultRows(14);
+    if (!appState.list16.length) appState = def;
   }
   renderApp();
 }
 
 async function pushDb() {
   appState.updatedAt = Date.now();
-  const targetUrl = activeDbPath ? `${DB_ROOT}/${activeDbPath}.json` : `${DB_ROOT}/.json`;
   const payload = {
-    ...rawNodeData,
     round: appState.round,
     locked: appState.locked,
     updatedAt: appState.updatedAt,
@@ -633,12 +600,23 @@ async function pushDb() {
     history: appState.history
   };
   try {
-    await fetch(targetUrl, {
+    await fetch(FIREBASE_URL, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
   } catch (e) {}
+}
+
+async function resetToCurrentToto() {
+  const def = buildDefaultState();
+  appState.round = '270101';
+  appState.list16 = def.list16;
+  appState.list14 = def.list14;
+  document.getElementById('adminDlg').style.display = 'none';
+  renderApp();
+  await pushDb();
+  updateLive(true);
 }
 
 function getMajority(row) {
@@ -877,26 +855,21 @@ function setTab(t) {
 
 const TEAM_DICT = {
   'מכבי תל אביב': 'maccabi tel aviv',
-  'מכבי תא': 'maccabi tel aviv',
   'הפועל תל אביב': 'hapoel tel aviv',
-  'הפועל תא': 'hapoel tel aviv',
   'מכבי חיפה': 'maccabi haifa',
   'הפועל באר שבע': 'hapoel beer sheva',
-  'הפועל בש': 'hapoel beer sheva',
   'ביתר ירושלים': 'beitar jerusalem',
   'הפועל ירושלים': 'hapoel jerusalem',
   'בני סכנין': 'bnei sakhnin',
   'מכבי נתניה': 'maccabi netanya',
   'הפועל חיפה': 'hapoel haifa',
   'עירוני קריית שמונה': 'ironi kiryat shmona',
-  'קריית שמונה': 'ironi kiryat shmona',
   'מכבי בני ריינה': 'bnei reineh',
-  'בני ריינה': 'bnei reineh',
   'הפועל חדרה': 'hapoel hadera',
   'מכבי פתח תקווה': 'maccabi petah tikva',
   'הפועל פתח תקווה': 'hapoel petah tikva',
+  'הפועל רמת גן': 'hapoel ramat gan',
   'מ.ס. אשדוד': 'ashdod',
-  'אשדוד': 'ashdod',
   'עירוני טבריה': 'ironi tiberias',
   'ארסנל': 'arsenal',
   'ליברפול': 'liverpool',
@@ -909,50 +882,30 @@ const TEAM_DICT = {
   'ברייטון': 'brighton',
   'ווסטהאם': 'west ham',
   'בורנמות': 'bournemouth',
-  'פולהאם': 'fulham',
-  'ברנטפורד': 'brentford',
-  'אברטון': 'everton',
-  'נוטינגהאם': 'nottingham forest',
-  'קריסטל פאלאס': 'crystal palace',
-  'וולבס': 'wolverhampton',
-  'לסטר': 'leicester',
-  'איפסוויץ': 'ipswich',
-  'סאותהמפטון': 'southampton',
+  'סנדרלנד': 'sunderland',
+  'האל': 'hull',
   'ריאל מדריד': 'real madrid',
   'ברצלונה': 'barcelona',
   'אתלטיקו מדריד': 'atletico madrid',
-  'אתלטיק בילבאו': 'athletic club',
-  'ריאל סוסיאדד': 'real sociedad',
-  'ויאריאל': 'villarreal',
-  'בטיס': 'real betis',
-  'סביליה': 'sevilla',
-  'ולנסיה': 'valencia',
-  'גירונה': 'girona',
   'סלטה ויגו': 'celta vigo',
-  'מיורקה': 'mallorca',
-  'אוסאסונה': 'osasuna',
-  'חטאפה': 'getafe',
-  'באיירן מינכן': 'bayern munich',
-  'דורטמונד': 'borussia dortmund',
-  'לברקוזן': 'bayer leverkusen',
-  'לייפציג': 'rb leipzig',
-  'שטוטגרט': 'stuttgart',
-  'פרנקפורט': 'eintracht frankfurt',
+  'דפורטיבו לה קורוניה': 'deportivo',
+  'לבאנטה': 'levante',
+  'ולנסיה': 'valencia',
+  'ויאריאל': 'villarreal',
+  'סביליה': 'sevilla',
+  'מלאגה': 'malaga',
+  'אלצה': 'elche',
   'אינטר': 'inter',
   'מילאן': 'ac milan',
   'יובנטוס': 'juventus',
   'נאפולי': 'napoli',
   'רומא': 'roma',
-  'לאציו': 'lazio',
   'אטאלנטה': 'atalanta',
-  'פיורנטינה': 'fiorentina',
+  'אודינזה': 'udinese',
   'בולוניה': 'bologna',
   'פריז סן זרמן': 'paris saint germain',
-  'פ.ס.ז': 'paris saint germain',
-  'מונאקו': 'monaco',
   'מארסיי': 'marseille',
-  'ליון': 'lyon',
-  'ליל': 'lille'
+  'ברסט': 'brest'
 };
 
 function cleanName(s) {
@@ -1128,7 +1081,9 @@ async function importRows(mode, aiOnly) {
   let target = mode === '16' ? appState.list16 : appState.list14;
 
   if (!aiOnly) {
-    target = defaultRows(count);
+    target = Array.from({ length: count }, (_, i) => ({
+      id: i + 1, match: `משחק ${i + 1}`, meta: '', yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false, ai: { p1: 34, px: 33, p2: 33, reason: '' }
+    }));
     if (mode === '16') appState.list16 = target;
     else appState.list14 = target;
   }
@@ -1144,7 +1099,7 @@ async function importRows(mode, aiOnly) {
     const mx = pct.match(/X:(\d+)/i);
     const m2 = pct.match(/2:(\d+)/);
 
-    if (!target[i]) target[i] = defaultRows(count)[i];
+    if (!target[i]) target[i] = { id: i + 1, match: '', meta: '', yaron: '', sahar: '', shabi: '', majority: '', truth: '', liveInfo: '', isDone: false, ai: {} };
     target[i].match = match;
     target[i].meta = meta;
     target[i].ai = {
@@ -1184,6 +1139,8 @@ function autoArchiveCheck() {
   }
 }
 
+appState = buildDefaultState();
+renderApp();
 fetchDb().then(() => {
   updateLive(true);
   setInterval(() => updateLive(false), 60000);
