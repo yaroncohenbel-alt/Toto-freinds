@@ -158,6 +158,10 @@
     .match-info { overflow: hidden; padding-left: 2px; user-select: none; }
     .match-teams { font-size: 12px; font-weight: 600; color: #f1f5f9; line-height: 1.25; }
     .match-meta { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .live-score { font-size: 10px; color: #fbbf24; font-weight: 800; margin-top: 3px; min-height: 12px; direction: rtl; }
+    .live-score.finished { color: #86efac; }
+    .live-score.pending { color: #64748b; font-weight: 600; }
+
     .cell {
       height: 30px;
       border-radius: 6px;
@@ -360,12 +364,21 @@
 <div id="overlayRoot"></div>
 
 <script>
-// Unregister any old service worker so browser always loads latest version
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    for (let r of regs) r.unregister();
-  });
-}
+// ניקוי גרסאות PWA ישנות: ביטול כל Service Worker ומחיקת Cache Storage
+(async function clearOldAppCaches() {
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(reg => reg.unregister()));
+    }
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(key => caches.delete(key)));
+    }
+  } catch (err) {
+    console.warn("Cache cleanup:", err);
+  }
+})();
 
 const DB_URL = "https://toto-freinds-default-rtdb.firebaseio.com";
 const ADMIN_PIN = "1809";
@@ -430,6 +443,180 @@ let state = {
 };
 let isOnline = false;
 let lastSyncHash = "";
+
+// נתוני משחקים חיים נשמרים בזיכרון בלבד; מבנה Firebase נשאר ללא שינוי.
+let liveMatches = {};
+let lastEspnPollAt = 0;
+let espnPollRunning = false;
+const ESPN_LEAGUES = [
+  "isr.1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+  "uefa.champions", "uefa.europa", "uefa.europa.conf"
+];
+
+// מילון שמות נפוצים בעברית לשמות הקבוצות כפי שמופיעים ב-ESPN.
+const TEAM_ENGLISH = {
+  "הפועל תל אביב":"Hapoel Tel Aviv", "מכבי תל אביב":"Maccabi Tel Aviv",
+  "מכבי פתח תקווה":"Maccabi Petah Tikva", "ביתר ירושלים":"Beitar Jerusalem",
+  "הפועל ירושלים":"Hapoel Jerusalem",
+  "עירוני טבריה":"Ironi Tiberias", "בני סכנין":"Bnei Sakhnin",
+  "הפועל חיפה":"Hapoel Haifa", "מכבי נתניה":"Maccabi Netanya",
+  "הפועל רמת גן":"Hapoel Ramat Gan", "מ.ס. כפר קאסם":"MS Kafr Qasim",
+  "מ.ס כפר קאסם":"MS Kafr Qasim", "הפועל ראשון לציון":"Hapoel Rishon LeZion",
+  "מ.ס קרית ים":"MS Kiryat Yam", "מ.ס. קרית ים":"MS Kiryat Yam",
+  "הפועל כפר שלם":"Hapoel Kfar Shalem",
+  "סנדרלנד":"Sunderland", "האל":"Hull City", "בורנמות'":"Bournemouth",
+  "אסטון וילה":"Aston Villa", "מלאגה":"Malaga", "אלצ'ה":"Elche",
+  "סלטה ויגו":"Celta Vigo", "דפורטיבו לה קורוניה":"Deportivo La Coruna",
+  "לבאנטה":"Levante", "ולנסיה":"Valencia", "ויאריאל":"Villarreal",
+  "סביליה":"Sevilla", "אודינזה":"Udinese", "אטאלנטה":"Atalanta",
+  "בולוניה":"Bologna", "יובנטוס":"Juventus", "ברסט":"Brest",
+  "מארסיי":"Marseille", "ריאל מדריד":"Real Madrid", "ברצלונה":"Barcelona",
+  "אתלטיקו מדריד":"Atletico Madrid", "מנצ'סטר סיטי":"Manchester City",
+  "מנצ'סטר יונייטד":"Manchester United", "ליברפול":"Liverpool",
+  "ארסנל":"Arsenal", "צ'לסי":"Chelsea", "טוטנהאם":"Tottenham Hotspur",
+  "באיירן מינכן":"Bayern Munich", "דורטמונד":"Borussia Dortmund",
+  "אינטר":"Inter", "מילאן":"AC Milan", "נאפולי":"Napoli",
+  "פריז סן ז'רמן":"Paris Saint-Germain"
+};
+
+function normalizeTeamName(value) {
+  return String(value || "").toLowerCase()
+    .replace(/[’'".,()-]/g, " ").replace(/\b(fc|cf|sc|afc|ac)\b/g, " ")
+    .replace(/[^a-z0-9א-ת ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function translatedTeamName(value) {
+  const raw = String(value || "").trim();
+  return TEAM_ENGLISH[raw] || TEAM_ENGLISH[raw.replace(/\s+/g, " ")] || raw;
+}
+function splitMatchTeams(value) {
+  const parts = String(value || "").split(/\s+[-–—]\s+/);
+  return parts.length >= 2 ? [translatedTeamName(parts[0]), translatedTeamName(parts.slice(1).join(" - "))] : [translatedTeamName(value), ""];
+}
+function scoreOutcome(home, away) {
+  const a = Number(home), b = Number(away);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return "";
+  return a > b ? "1" : a < b ? "2" : "X";
+}
+function getEspnScore(comp) {
+  const competitors = comp?.competitors || [];
+  const home = competitors.find(c => c.homeAway === "home") || competitors[0];
+  const away = competitors.find(c => c.homeAway === "away") || competitors[1];
+  if (!home || !away) return null;
+  const homeScore = Number(home.score), awayScore = Number(away.score);
+  const status = comp.status || {};
+  const type = status.type || {};
+  const completed = !!type.completed || type.state === "post";
+  const clock = status.displayClock || "";
+  const period = Number(status.period || 0);
+  const detail = type.detail || type.shortDetail || status.type?.description || "";
+  const halfHome = home.linescores?.[0]?.value ?? home.linescores?.[0]?.displayValue;
+  const halfAway = away.linescores?.[0]?.value ?? away.linescores?.[0]?.displayValue;
+  const halfResult = (halfHome !== undefined && halfAway !== undefined)
+    ? scoreOutcome(halfHome, halfAway) : "";
+  return {
+    home: home.team?.displayName || home.team?.name || "",
+    away: away.team?.displayName || away.team?.name || "",
+    homeScore, awayScore, completed, clock, period, detail, halfResult,
+    halfComplete: completed || period >= 2 || /half.?time|מחצית/i.test(String(detail || "")),
+    live: !completed && (type.state === "in" || period > 0 || !!clock),
+    display: completed ? `סיום | ${homeScore}-${awayScore}` :
+      (type.state === "pre" ? "טרם התחיל" : `${clock || (period ? period + "׳" : "משחק חי")} | ${homeScore}-${awayScore}`)
+  };
+}
+function findEspnMatch(teams, eventList) {
+  const [homeName, awayName] = teams;
+  const homeNorm = normalizeTeamName(homeName), awayNorm = normalizeTeamName(awayName);
+  if (!homeNorm || !awayNorm) return null;
+  for (const item of eventList) {
+    const eHome = normalizeTeamName(item.home), eAway = normalizeTeamName(item.away);
+    if (eHome === homeNorm && eAway === awayNorm) return { item, reversed: false };
+    if (eHome === awayNorm && eAway === homeNorm) return { item, reversed: true };
+  }
+  // התאמה חלקית מבוקרת לשמות עם/בלי תחיליות מועדון
+  for (const item of eventList) {
+    const eHome = normalizeTeamName(item.home), eAway = normalizeTeamName(item.away);
+    const homeOk = eHome.includes(homeNorm) || homeNorm.includes(eHome);
+    const awayOk = eAway.includes(awayNorm) || awayNorm.includes(eAway);
+    if (homeOk && awayOk) return { item, reversed: false };
+  }
+  return null;
+}
+function getHalfScoreResult(item, reversed) {
+  if (!item.halfResult) return "";
+  if (!reversed) return item.halfResult;
+  return item.halfResult === "1" ? "2" : item.halfResult === "2" ? "1" : "X";
+}
+async function refreshEspnLiveScores() {
+  if (espnPollRunning) return;
+  espnPollRunning = true;
+  try {
+    const now = new Date();
+    const from = new Date(now); from.setDate(from.getDate() - 1);
+    const to = new Date(now); to.setDate(to.getDate() + 1);
+    const ymd = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+    const dateRange = `${ymd(from)}-${ymd(to)}`;
+    const responses = await Promise.allSettled(ESPN_LEAGUES.map(async league => {
+      const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${dateRange}&limit=100`;
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${league}: HTTP ${response.status}`);
+      return response.json();
+    }));
+    const events = [];
+    responses.forEach(result => {
+      if (result.status === "fulfilled") {
+        (result.value.events || []).forEach(event => {
+          const comp = event.competitions?.[0];
+          if (!comp) return;
+          const parsed = getEspnScore(comp);
+          if (parsed) events.push(parsed);
+        });
+      }
+    });
+    const nextLive = {};
+    let changedResults = false;
+    ["w16", "w14"].forEach(mode => {
+      (state[mode]?.matches || []).forEach((match, index) => {
+        const found = findEspnMatch(splitMatchTeams(match.teams), events);
+        if (!found) return;
+        const item = found.item;
+        const key = `${mode}-${index}`;
+        nextLive[key] = {
+          text: item.display,
+          finished: item.completed,
+          live: item.live
+        };
+        // ווינר 16: אמת רק לאחר סיום המשחק (תוצאת 90 דקות/סיום).
+        if (mode === "w16" && item.completed && Number.isFinite(item.homeScore) && Number.isFinite(item.awayScore)) {
+          const result = scoreOutcome(found.reversed ? item.awayScore : item.homeScore, found.reversed ? item.homeScore : item.awayScore);
+          if (result && match.result !== result) {
+            match.result = result;
+            changedResults = true;
+          }
+        }
+        // מחצית 14: אמת לפי תוצאת המחצית; לאחר שנקלטת היא נשמרת ולא מתחלפת בסיום.
+        if (mode === "w14" && item.halfComplete && item.halfResult) {
+          const result = getHalfScoreResult(item, found.reversed);
+          if (result && match.result !== result) {
+            match.result = result;
+            changedResults = true;
+          }
+        }
+      });
+    });
+    const oldLive = JSON.stringify(liveMatches);
+    liveMatches = nextLive;
+    if (JSON.stringify(liveMatches) !== oldLive) render();
+    if (changedResults) {
+      render();
+      await saveRemoteState();
+    }
+    lastEspnPollAt = Date.now();
+  } catch (err) {
+    console.warn("ESPN live update failed:", err);
+  } finally {
+    espnPollRunning = false;
+  }
+}
 
 function createModeState(count, round) {
   return {
@@ -684,6 +871,7 @@ function renderMatchTable(root, mode) {
         <div class="match-info">
           <div class="match-teams">${m.num}. ${m.teams}</div>
           <div class="match-meta">${m.meta}</div>
+          <div class="live-score ${liveMatches[`${mode}-${idx}`]?.finished ? "finished" : (liveMatches[`${mode}-${idx}`] ? "" : "pending")}">${liveMatches[`${mode}-${idx}`]?.text || "תוצאה חיה תופיע בזמן המשחק"}</div>
         </div>
         <div class="${clsFor(m.yaron)}" onclick="openPicker(event, '${mode}', ${idx}, 'yaron')">${m.yaron || "-"}</div>
         <div class="${clsFor(m.sahar)}" onclick="openPicker(event, '${mode}', ${idx}, 'sahar')">${m.sahar || "-"}</div>
@@ -1024,7 +1212,9 @@ async function archiveNow() {
 
 render();
 loadRemoteState();
+refreshEspnLiveScores();
 setInterval(loadRemoteState, 4000);
+setInterval(refreshEspnLiveScores, 60000);
 </script>
 </body>
 </html>
