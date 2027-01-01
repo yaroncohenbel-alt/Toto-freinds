@@ -29,6 +29,23 @@
     }
     .title-area h1 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
     .title-area .sub { font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lock-badge {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
     .admin-btn {
       background: #1e293b;
       border: 1px solid #334155;
@@ -44,18 +61,6 @@
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
     .dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-    .lock-badge {
-      background: rgba(220, 38, 38, 0.2);
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -85,7 +90,19 @@
       font-size: 11px;
       color: #94a3b8;
       border-bottom: 1px solid #1e293b;
+      gap: 8px;
     }
+    .leading-banner {
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.22), rgba(37, 99, 235, 0.22));
+      border-bottom: 1px solid #1e3a8a;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .leading-banner b { color: #4ade80; }
     .table-header {
       display: grid;
       grid-template-columns: 1fr 34px 34px 34px 38px 54px 34px;
@@ -130,10 +147,7 @@
       position: relative;
       user-select: none;
     }
-    .cell.locked {
-      cursor: not-allowed;
-      opacity: 0.88;
-    }
+    .cell.locked { cursor: not-allowed; opacity: 0.9; }
     .cell.v-1 { background: #2563eb; border-color: #3b82f6; color: #fff; }
     .cell.v-X { background: #ea580c; border-color: #f97316; color: #fff; }
     .cell.v-2 { background: #16a34a; border-color: #22c55e; color: #fff; }
@@ -242,8 +256,8 @@
     }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
-    .btn-amber { background: #d97706; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
     .btn-gray { background: #334155; color: #e2e8f0; }
     .cols-grid {
       display: grid;
@@ -257,6 +271,11 @@
       border-radius: 8px;
       padding: 6px;
     }
+    .col-card.leading {
+      border: 1.5px solid #22c55e;
+      background: #132520;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+    }
     .col-card-hdr {
       display: flex;
       justify-content: space-between;
@@ -266,6 +285,9 @@
       color: #38bdf8;
       border-bottom: 1px solid #1e293b;
       padding-bottom: 3px;
+    }
+    .col-card.leading .col-card-hdr {
+      color: #4ade80;
     }
     .col-line {
       display: flex;
@@ -292,8 +314,8 @@
     <h1>טוטו חברים - ירון, סהר ושבי</h1>
     <div class="sub" id="subTitle">ווינר 16 (סיום) - מחזור 270101</div>
   </div>
-  <div style="display:flex;align-items:center;gap:6px;">
-    <span id="lockIndicator"></span>
+  <div class="header-actions">
+    <span class="lock-badge" id="lockBadge" style="display:none;">🔒 נעול</span>
     <button class="admin-btn" id="adminBtn">
       <span class="dot" id="connDot"></span>
       <span>ניהול ⚙️</span>
@@ -353,7 +375,6 @@ const DEFAULT_MATCHES = [
   { teams: "ברסט - מארסיי", meta: "02/01 18:00 • ליגה צרפתית", ai: DEFAULT_AI_ANALYSIS[15] }
 ];
 
-// Official Ternary Hamming Code 1:9 reduction table for 5 triples (27 columns)
 const TOTO_REDUCTION_27 = [
   ["1","1","1","1","1"], ["1","1","X","X","2"], ["1","1","2","2","X"],
   ["1","X","1","X","X"], ["1","X","X","2","1"], ["1","X","2","1","2"],
@@ -553,8 +574,7 @@ function updateHeader() {
   const label = mode === "w14" ? "ווינר מחצית (14)" : "ווינר 16 (סיום)";
   const rnd = state[mode]?.round || "270101";
   document.getElementById("subTitle").textContent = `${label} - מחזור ${rnd}`;
-  const lockEl = document.getElementById("lockIndicator");
-  lockEl.innerHTML = state.locked ? `<span class="lock-badge">🔒 נעול</span>` : "";
+  document.getElementById("lockBadge").style.display = state.locked ? "flex" : "none";
 }
 
 function render() {
@@ -599,15 +619,13 @@ function renderMatchTable(root, mode) {
     </div>
   `;
 
-  const lockCls = state.locked ? " locked" : "";
-
   matches.forEach((m, idx) => {
     const maj = getMajority(m);
     const res = m.result;
     const clsFor = (val, isMaj = false) => {
-      if (!val) return "cell" + lockCls;
-      let c = `cell v-${val}${lockCls}`;
-      if (res) {
+      let c = val ? `cell v-${val}` : "cell";
+      if (state.locked) c += " locked";
+      if (val && res) {
         const isHit = (isMaj && val === "3") || val === res;
         c += isHit ? " hit" : " miss";
       }
@@ -636,16 +654,33 @@ function renderColumnsView(root) {
   const matches = state.w16.matches;
   const cols = generate27Columns(matches);
   const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+  const playedCount = cols[0]?.played || 0;
+  const leadingCols = playedCount > 0 && maxHits > 0
+    ? cols.filter(c => c.hits === maxHits).map(c => c.colNum)
+    : [];
+
+  let leadingBannerHtml = "";
+  if (leadingCols.length > 0) {
+    const label = leadingCols.length === 1
+      ? `🏆 הטור המוביל כרגע: <b>טור ${leadingCols[0]}</b> (${maxHits}/${playedCount} פגיעות)`
+      : `🏆 טורים מובילים כרגע: <b>${leadingCols.map(n => "טור " + n).join(", ")}</b> (${maxHits}/${playedCount} פגיעות)`;
+    leadingBannerHtml = `<div class="leading-banner"><span>${label}</span></div>`;
+  } else {
+    leadingBannerHtml = `<div class="leading-banner"><span>⏳ טרם הוזנו תוצאות אמת — הטורים המובילים יוצגו כאן אוטומטית</span></div>`;
+  }
+
   let html = `
     <div class="stats-bar">
       <span>פריסת 27 טורים (צמצום 1:9 רשמי)</span>
-      <span>שיא פגיעות: ${maxHits}/16</span>
+      <span>שיא פגיעות: ${maxHits}/${playedCount || 16}</span>
     </div>
+    ${leadingBannerHtml}
     <div class="cols-grid">
   `;
   cols.forEach(c => {
-    html += `<div class="col-card">
-      <div class="col-card-hdr"><span>טור ${c.colNum}</span><span>${c.hits}${c.played ? "/" + c.played : ""}</span></div>`;
+    const isLeading = leadingCols.includes(c.colNum);
+    html += `<div class="col-card${isLeading ? ' leading' : ''}">
+      <div class="col-card-hdr"><span>${isLeading ? '🏆 ' : ''}טור ${c.colNum}</span><span>${c.hits}${c.played ? "/" + c.played : ""}</span></div>`;
     c.picks.forEach((p, idx) => {
       const res = matches[idx].result;
       let lineCls = "col-line";
@@ -708,7 +743,7 @@ function closeOverlay() {
 function openPicker(ev, mode, idx, field) {
   ev.stopPropagation();
   if (state.locked) {
-    alert("🔒 הטופס נעול לשינויים על ידי מנהל המערכת.\nניתן לפתוח נעילה דרך תפריט ניהול (1809).");
+    alert("הטופס נעול כרגע על ידי המנהל למניעת שינוי בשוגג. ניתן לשחרר דרך תפריט ניהול.");
     return;
   }
   const rect = ev.currentTarget.getBoundingClientRect();
@@ -743,11 +778,8 @@ function openResultPicker(ev, mode, idx) {
 }
 
 async function setPick(mode, idx, field, val) {
-  if (state.locked) {
-    closeOverlay();
-    return;
-  }
   closeOverlay();
+  if (state.locked) return;
   state[mode].matches[idx][field] = val;
   render();
   await saveRemoteState();
@@ -800,22 +832,17 @@ document.getElementById("adminBtn").addEventListener("click", () => {
     if (pin !== null) alert("קוד שגוי");
     return;
   }
-  openAdminModal();
-});
-
-function openAdminModal() {
   const curRound = state.w16.round || "270101";
   const curEnd = state.w16.endTime || "2026-01-04T22:30";
-  const lockBtnClass = state.locked ? "btn-green" : "btn-red";
-  const lockBtnText = state.locked
-    ? "🔓 פתח נעילת ניחושים (אפשר עריכה)"
-    : "🔒 נעל ניחושים למניעת שינוי בשוגג";
+  const lockBtnHtml = state.locked
+    ? `<button class="btn btn-green" onclick="toggleLock()">🔓 פתח נעילת ניחושים (מאפשר עריכה)</button>`
+    : `<button class="btn btn-red" onclick="toggleLock()">🔒 נעל ניחושים למניעת שינוי בשוגג</button>`;
 
   document.getElementById("overlayRoot").innerHTML = `
     <div class="modal-backdrop" onclick="closeOverlay()">
       <div class="modal-box" onclick="event.stopPropagation()">
         <h3>ניהול מחזור ועדכוני AI ⚙️</h3>
-        <button class="btn ${lockBtnClass}" onclick="toggleLock()">${lockBtnText}</button>
+        ${lockBtnHtml}
         <div class="input-group" style="margin-top:8px;">
           <label>מספר מחזור:</label>
           <input type="text" id="admRound" value="${curRound}" />
@@ -835,16 +862,13 @@ function openAdminModal() {
       </div>
     </div>
   `;
-}
+});
 
 async function toggleLock() {
   state.locked = !state.locked;
   closeOverlay();
   render();
   await saveRemoteState();
-  alert(state.locked
-    ? "🔒 הניחושים ננעלו! לא ניתן לשנות סימונים של החברים או הרוב (עמודת אמת נשארת פתוחה לעדכון תוצאות)."
-    : "🔓 הנעילה הוסרה! כעת ניתן לערוך ניחושים כרגיל.");
 }
 
 function parseAdminLines(raw) {
