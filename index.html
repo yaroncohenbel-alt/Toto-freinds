@@ -6,904 +6,942 @@
   <title>טוטו חברים - ירון, סהר ושבי</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --c1: #2563eb;
-      --cx: #f59e0b;
-      --c2: #16a34a;
-      --c3: #9333ea;
-    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f1f5f9;
-      color: var(--text);
-      padding-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-size: 13px;
+      padding-bottom: 60px;
     }
-    header {
-      background: var(--bg);
-      color: #fff;
+    .header {
+      background: #0f172a;
       padding: 10px 12px;
+      border-bottom: 1px solid #1e293b;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       position: sticky;
       top: 0;
       z-index: 40;
     }
-    .header-title {
-      font-size: 15px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .title-area h1 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+    .title-area .sub { font-size: 12px; color: #38bdf8; font-weight: 600; margin-top: 2px; }
     .admin-btn {
-      background: var(--surface);
-      color: #fff;
+      background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 8px;
+      color: #e2e8f0;
       padding: 6px 10px;
-      font-size: 13px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ef4444;
-      display: inline-block;
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .lock-badge {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .status-dot.connected { background: #22c55e; }
-
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: var(--surface);
-      border-bottom: 1px solid #334155;
-      position: sticky;
-      top: 47px;
-      z-index: 35;
+      gap: 4px;
+      padding: 8px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
     }
     .tab {
-      padding: 10px 4px;
-      text-align: center;
+      background: #1e293b;
       color: #94a3b8;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-    }
-    .tab.active {
-      color: #fff;
-      border-bottom-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .sub-bar {
-      background: #e2e8f0;
-      padding: 6px 12px;
+      border: none;
+      padding: 7px 4px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab.active { background: #2563eb; color: #fff; }
+    .stats-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #334155;
+      padding: 6px 12px;
+      background: #131c31;
+      font-size: 11px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1e293b;
     }
-
-    table.main-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      table-layout: fixed;
-    }
-    table.main-table th {
-      background: #f8fafc;
-      color: #334155;
+    .table-header {
+      display: grid;
+      grid-template-columns: 1fr 34px 34px 34px 38px 54px 34px;
+      gap: 3px;
+      padding: 6px 8px;
+      background: #0f172a;
       font-size: 11px;
       font-weight: 700;
-      padding: 7px 2px;
-      border-bottom: 2px solid #cbd5e1;
-      border-left: 1px solid var(--border);
+      color: #94a3b8;
       text-align: center;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 93px;
+      z-index: 30;
     }
-    table.main-table th:first-child {
-      width: 39%;
-      text-align: right;
-      padding-right: 8px;
+    .table-header div:first-child { text-align: right; padding-right: 2px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 34px 34px 34px 38px 54px 34px;
+      gap: 3px;
+      padding: 6px 8px;
+      border-bottom: 1px solid #1e293b;
+      align-items: center;
+      background: #0b1120;
     }
-    table.main-table th.col-pick { width: 10%; }
-    table.main-table th.col-maj { width: 11%; background: #eff6ff; color: #1d4ed8; }
-    table.main-table th.col-net { width: 10%; }
-    table.main-table th.col-res { width: 10%; background: #f0fdf4; color: #15803d; }
-
-    table.main-table td {
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      padding: 4px 2px;
-      text-align: center;
-      vertical-align: middle;
-      height: 46px;
-    }
-    td.match-cell {
-      text-align: right;
-      padding: 5px 6px;
-      user-select: none;
-    }
-    .match-teams {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #0f172a;
-      word-break: break-word;
-    }
-    .match-meta {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pick-box {
-      width: 100%;
-      height: 36px;
+    .row:nth-child(even) { background: #0e1629; }
+    .match-info { overflow: hidden; padding-left: 2px; user-select: none; }
+    .match-teams { font-size: 12px; font-weight: 600; color: #f1f5f9; line-height: 1.25; }
+    .match-meta { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .cell {
+      height: 30px;
       border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
       cursor: pointer;
-      background: #f8fafc;
-      color: #0f172a;
       position: relative;
+      user-select: none;
     }
-    .maj-box { background: #eff6ff; border: 1px dashed #93c5fd; }
-    .res-box { background: #f0fdf4; border: 1px dashed #86efac; }
-    .val-1 { background: var(--c1) !important; color: #fff !important; border: none !important; }
-    .val-X { background: var(--cx) !important; color: #fff !important; border: none !important; }
-    .val-2 { background: var(--c2) !important; color: #fff !important; border: none !important; }
-    .val-3 { background: var(--c3) !important; color: #fff !important; border: none !important; }
-
-    .net-badge {
-      font-size: 11px;
+    .cell.locked {
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+    .cell.v-1 { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .cell.v-X { background: #ea580c; border-color: #f97316; color: #fff; }
+    .cell.v-2 { background: #16a34a; border-color: #22c55e; color: #fff; }
+    .cell.v-3 { background: #9333ea; border-color: #a855f7; color: #fff; }
+    .cell.hit { box-shadow: inset 0 0 0 2px #4ade80, 0 0 6px rgba(74, 222, 128, 0.4); }
+    .cell.miss { opacity: 0.45; box-shadow: inset 0 0 0 2px #ef4444; }
+    .ai-cell {
+      height: 30px;
+      border-radius: 6px;
+      background: #172554;
+      border: 1px solid #1e40af;
+      color: #93c5fd;
+      font-size: 10px;
       font-weight: 700;
-      color: #475569;
-      background: #f1f5f9;
-      padding: 3px 2px;
-      border-radius: 4px;
-      display: inline-block;
-      width: 92%;
-    }
-
-    /* Floating Popover */
-    #popover {
-      position: fixed;
-      display: none;
-      background: #0f172a;
-      padding: 6px;
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-      z-index: 100;
-      gap: 5px;
+      display: flex;
       align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-align: center;
+      padding: 0 2px;
+    }
+    .popover {
+      position: fixed;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      gap: 5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      z-index: 100;
     }
     .pop-btn {
-      width: 36px;
+      width: 34px;
       height: 34px;
-      border: none;
       border-radius: 7px;
+      border: none;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       color: #fff;
       cursor: pointer;
     }
-    .pop-btn.b1 { background: var(--c1); }
-    .pop-btn.bx { background: var(--cx); }
-    .pop-btn.b2 { background: var(--c2); }
-    .pop-btn.b3 { background: var(--c3); }
-    .pop-btn.bclear { background: #475569; font-size: 11px; width: 40px; }
-
-    /* Views */
-    .view-section { display: none; padding: 10px; }
-    .view-section.active { display: block; }
-    #view-table.active { padding: 0; }
-
-    .card {
-      background: #fff;
-      border-radius: 10px;
+    .pop-1 { background: #2563eb; }
+    .pop-X { background: #ea580c; }
+    .pop-2 { background: #16a34a; }
+    .pop-3 { background: #9333ea; }
+    .pop-clr { background: #475569; font-size: 11px; width: auto; padding: 0 8px; }
+    .ai-modal {
+      position: fixed;
+      background: #1e293b;
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
       padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      width: 260px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+      z-index: 100;
+      color: #f8fafc;
     }
-    .card h3 { margin: 0 0 8px 0; font-size: 15px; }
-
-    /* Columns 27 grid */
-    .cols-scroll {
-      overflow-x: auto;
-      background: #fff;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    table.cols-table {
-      border-collapse: collapse;
-      font-size: 11px;
-      min-width: 100%;
-    }
-    table.cols-table th, table.cols-table td {
-      border: 1px solid #e2e8f0;
-      padding: 5px 6px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    table.cols-table th { background: #1e293b; color: #fff; position: sticky; top: 0; }
-    table.cols-table td.m-name { text-align: right; font-weight: 600; background: #f8fafc; position: sticky; right: 0; z-index: 2; }
-    .hit-ok { background: #bbf7d0 !important; color: #14532d !important; font-weight: 800; }
-    .hit-no { background: #fecaca !important; color: #7f1d1d !important; font-weight: 800; }
-
-    /* Modal */
+    .ai-bars { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .ai-bar-row { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
+    .ai-bar-bg { flex: 1; height: 8px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+    .ai-bar-fill { height: 100%; border-radius: 4px; }
+    .ai-note { font-size: 11px; color: #cbd5e1; background: #0f172a; padding: 6px 8px; border-radius: 6px; line-height: 1.35; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
-      display: none;
+      background: rgba(0,0,0,0.75);
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 200;
-      padding: 14px;
+      z-index: 90;
+      padding: 12px;
     }
-    .modal {
-      background: #fff;
+    .modal-box {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 12px;
       width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
+      max-width: 420px;
+      padding: 14px;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 16px;
     }
-    .modal h2 { margin: 0 0 12px; font-size: 17px; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
+    .modal-box h3 { margin: 0 0 10px; font-size: 15px; }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .input-group input, .input-group textarea {
       width: 100%;
-      padding: 8px;
-      border: 1px solid #cbd5e1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fff;
       border-radius: 8px;
-      font-size: 13px;
+      padding: 8px;
+      font-size: 12px;
       font-family: inherit;
     }
     .btn {
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       border: none;
       border-radius: 8px;
-      font-size: 14px;
       font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
-      margin-top: 6px;
+      margin-bottom: 6px;
     }
     .btn-primary { background: #2563eb; color: #fff; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .btn-danger { background: #dc2626; color: #fff; }
-
-    .hist-item {
-      border: 1px solid #e2e8f0;
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-gray { background: #334155; color: #e2e8f0; }
+    .cols-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px;
+    }
+    .col-card {
+      background: #131c31;
+      border: 1px solid #1e293b;
       border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
+      padding: 6px;
+    }
+    .col-card-hdr {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #38bdf8;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 3px;
     }
-    .badge-high {
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 12px;
+    .col-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    .col-line.hit { background: rgba(22, 163, 74, 0.25); color: #4ade80; font-weight: 700; }
+    .col-line.miss { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .hist-card {
+      background: #131c31;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 10px;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-title" id="headerTitle">ווינר 16 (סיום) - מחזור 270101</div>
-  <button class="admin-btn" onclick="openAdminAuth()">
-    <span class="status-dot" id="syncDot"></span>
-    <span>ניהול ⚙️</span>
-  </button>
-</header>
+<div class="header">
+  <div class="title-area">
+    <h1>טוטו חברים - ירון, סהר ושבי</h1>
+    <div class="sub" id="subTitle">ווינר 16 (סיום) - מחזור 270101</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span id="lockIndicator"></span>
+    <button class="admin-btn" id="adminBtn">
+      <span class="dot" id="connDot"></span>
+      <span>ניהול ⚙️</span>
+    </button>
+  </div>
+</div>
 
 <div class="tabs">
-  <div class="tab active" id="tab-w16" onclick="switchTab('w16')">ווינר 16 (סיום)</div>
-  <div class="tab" id="tab-w14" onclick="switchTab('w14')">מחצית (14)</div>
-  <div class="tab" id="tab-cols" onclick="switchTab('cols')">טורים 1:9</div>
-  <div class="tab" id="tab-hist" onclick="switchTab('hist')">היסטוריה</div>
+  <button class="tab active" data-tab="w16">ווינר 16</button>
+  <button class="tab" data-tab="w14">מחצית (14)</button>
+  <button class="tab" data-tab="cols">טורים 1:9</button>
+  <button class="tab" data-tab="hist">היסטוריה</button>
 </div>
 
-<!-- VIEW: TABLE -->
-<div id="view-table" class="view-section active">
-  <div class="sub-bar">
-    <span id="summaryStats">הוכרעו: 0/16 | שלשות: 0</span>
-    <span id="autoStatusText" style="color:#2563eb;">סנכרון אוטומטי פעיל</span>
-  </div>
-  <table class="main-table">
-    <thead>
-      <tr>
-        <th>משחק</th>
-        <th class="col-pick">ירון</th>
-        <th class="col-pick">סהר</th>
-        <th class="col-pick">שבי</th>
-        <th class="col-maj">הרוב</th>
-        <th class="col-net">רשת</th>
-        <th class="col-res">אמת</th>
-      </tr>
-    </thead>
-    <tbody id="matchesBody"></tbody>
-  </table>
-</div>
-
-<!-- VIEW: 27 COLUMNS -->
-<div id="view-cols" class="view-section">
-  <div class="card">
-    <h3 id="colsTitle">פריסת 27 טורים (5 שלשות מצומצם 1:9)</h3>
-    <div id="colsInfo" style="font-size:12px; color:#475569; margin-bottom:8px;"></div>
-    <div class="cols-scroll" id="colsContainer"></div>
-  </div>
-</div>
-
-<!-- VIEW: HISTORY -->
-<div id="view-hist" class="view-section">
-  <div class="card">
-    <h3>היסטוריית שליחות ומחזורים קודמים</h3>
-    <div id="historyList"></div>
-  </div>
-  <div class="card" id="histDetailCard" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h3 id="histDetailTitle" style="margin:0;">פרטי מחזור</h3>
-      <button class="btn-secondary" style="width:auto; padding:4px 10px; margin:0; border-radius:6px; border:none;" onclick="document.getElementById('histDetailCard').style.display='none'">סגור ✕</button>
-    </div>
-    <div id="histDetailBody"></div>
-  </div>
-</div>
-
-<!-- FLOATING POPOVER -->
-<div id="popover">
-  <button class="pop-btn b1" onclick="selectOption('1')">1</button>
-  <button class="pop-btn bx" onclick="selectOption('X')">X</button>
-  <button class="pop-btn b2" onclick="selectOption('2')">2</button>
-  <button class="pop-btn b3" id="popBtn3" onclick="selectOption('3')">3</button>
-  <button class="pop-btn bclear" onclick="selectOption('')">נקה</button>
-</div>
-
-<!-- ADMIN MODAL -->
-<div class="modal-backdrop" id="adminModal">
-  <div class="modal">
-    <div id="adminLoginBox">
-      <h2>כניסת מנהל</h2>
-      <div class="form-group">
-        <label>הזן קוד סודי:</label>
-        <input type="password" id="adminPinInput" inputmode="numeric" placeholder="****" />
-      </div>
-      <button class="btn btn-primary" onclick="verifyAdminPin()">כניסה</button>
-      <button class="btn btn-secondary" onclick="closeAdmin()">ביטול</button>
-    </div>
-
-    <div id="adminPanelBox" style="display:none;">
-      <h2>ניהול מחזור וסנכרון</h2>
-      
-      <button class="btn btn-success" id="btnAutoSyncNow" onclick="triggerAutoSyncNow()">🔄 משוך מחזור חדש אוטומטית מהרשת עכשיו</button>
-      <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;" />
-
-      <div class="form-group">
-        <label>בחר טופס לעדכון ידני:</label>
-        <select id="adminGameType" onchange="loadAdminForm()">
-          <option value="w16">ווינר 16 (סיום)</option>
-          <option value="w14">ווינר מחצית (14)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>מספר מחזור:</label>
-        <input type="text" id="adminRoundInput" placeholder="לדוגמה: 270102" />
-      </div>
-      <div class="form-group">
-        <label>תאריך ושעת סיום המשחק האחרון (להעברה אוטומטית אחרי 24 שעות):</label>
-        <input type="datetime-local" id="adminEndTimeInput" />
-      </div>
-      <div class="form-group">
-        <label>הדבקת משחקים (פורמט לכל שורה: קבוצה א - קבוצה ב | מועד וליגה | נטיית רשת):</label>
-        <textarea id="adminMatchesText" rows="7" placeholder="הפועל ת&quot;א - מכבי ת&quot;א | שבת 20:30 • ליגת העל | 1/X"></textarea>
-      </div>
-      <button class="btn btn-primary" onclick="saveManualRound()">💾 שמור מחזור חדש (והעבר קודם להיסטוריה)</button>
-      <button class="btn btn-secondary" onclick="archiveCurrentNow()">📦 העבר מחזור נוכחי להיסטוריה עכשיו</button>
-      <button class="btn btn-danger" onclick="closeAdmin()">סגור ניהול</button>
-    </div>
-  </div>
-</div>
+<div id="mainView"></div>
+<div id="overlayRoot"></div>
 
 <script>
-  const DB_URL = "https://toto-freinds-default-rtdb.firebaseio.com";
-  const ADMIN_PIN = "1809";
+const DB_URL = "https://toto-freinds-default-rtdb.firebaseio.com";
+const ADMIN_PIN = "1809";
 
-  let activeTab = "w16";
-  let currentMode = "w16"; // w16 or w14
-  let activeCell = null; // { idx, field }
+const DEFAULT_AI_ANALYSIS = [
+  { p1: 23, px: 27, p2: 50, note: "יתרון איכות למכבי ת\"א בדרבי, הפועל מסוכנת במעברים" },
+  { p1: 26, px: 28, p2: 46, note: "בית\"ר בכושר הבקעה עדיף, פ\"ת מקשה בבית" },
+  { p1: 43, px: 32, p2: 25, note: "יתרון ביתיות להפועל י-ם מול טבריה המתגוננת" },
+  { p1: 35, px: 34, p2: 31, note: "משחק שקול בדוחא, נטייה קלה לביתית ולתיקו" },
+  { p1: 55, px: 26, p2: 19, note: "נתניה פייבוריטית ברורה בבית מבחינת סגל וקצב" },
+  { p1: 39, px: 33, p2: 28, note: "משחק לאומית צמוד עם יתרון קל לכפר קאסם בבית" },
+  { p1: 28, px: 31, p2: 41, note: "כפר שלם עדיפה התקפית בחוץ" },
+  { p1: 57, px: 25, p2: 18, note: "סנדרלנד חזקה מאוד באצטדיון האור" },
+  { p1: 32, px: 28, p2: 40, note: "יתרון איכות לאסטון וילה במשחק פתוח ומרובה מצבים" },
+  { p1: 30, px: 35, p2: 35, note: "מפגש צמוד מאוד עם סבירות גבוהה לחלוקת נקודות" },
+  { p1: 53, px: 26, p2: 21, note: "דרבי גליסיאני חם, סלטה עדיפה בבלאידוס" },
+  { p1: 29, px: 31, p2: 40, note: "דרבי ולנסיאני, עדיפות מקצועית קלה לוולנסיה" },
+  { p1: 47, px: 28, p2: 25, note: "ויאריאל דומיננטית יותר בבית מול סביליה הלא יציבה" },
+  { p1: 21, px: 25, p2: 54, note: "אטאלנטה עדיפה משמעותית בכושר ובאיכות הסגל" },
+  { p1: 26, px: 33, p2: 41, note: "יובנטוס פייבוריטית קלה, בולוניה קשוחה בבית" },
+  { p1: 24, px: 27, p2: 49, note: "מארסיי עדיפה איכותית ומגיעה כפייבוריטית בחוץ" }
+];
 
-  // 27-line reduced 5-triples 1:9 matrix (ternary orthogonal array L27 / 3^5 -> 27)
-  const MATRIX_27 = [
-    [0,0,0,0,0],[0,0,1,1,2],[0,0,2,2,1],
-    [0,1,0,1,1],[0,1,1,2,0],[0,1,2,0,2],
-    [0,2,0,2,2],[0,2,1,0,1],[0,2,2,1,0],
-    [1,0,0,1,2],[1,0,1,2,1],[1,0,2,0,0],
-    [1,1,0,2,0],[1,1,1,0,2],[1,1,2,1,1],
-    [1,2,0,0,1],[1,2,1,1,0],[1,2,2,2,2],
-    [2,0,0,2,1],[2,0,1,0,0],[2,0,2,1,2],
-    [2,1,0,0,2],[2,1,1,1,1],[2,1,2,2,0],
-    [2,2,0,1,0],[2,2,1,2,2],[2,2,2,0,1]
-  ];
-  const SYMBOLS = ["1", "X", "2"];
+const DEFAULT_MATCHES = [
+  { teams: "הפועל תל אביב - מכבי תל אביב", meta: "04/01 20:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[0] },
+  { teams: "מכבי פתח תקווה - בית\"ר ירושלים", meta: "02/01 19:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[1] },
+  { teams: "הפועל ירושלים - עירוני טבריה", meta: "02/01 18:00 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[2] },
+  { teams: "בני סכנין - הפועל חיפה", meta: "02/01 18:00 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[3] },
+  { teams: "מכבי נתניה - הפועל רמת גן", meta: "02/01 17:30 • ליגת Winner", ai: DEFAULT_AI_ANALYSIS[4] },
+  { teams: "מ.ס. כפר קאסם - הפועל ראשון לציון", meta: "04/01 19:00 • לאומית", ai: DEFAULT_AI_ANALYSIS[5] },
+  { teams: "מ.ס קרית ים - הפועל כפר שלם", meta: "04/01 19:00 • לאומית", ai: DEFAULT_AI_ANALYSIS[6] },
+  { teams: "סנדרלנד - האל", meta: "02/01 17:00 • פרמייר ליג", ai: DEFAULT_AI_ANALYSIS[7] },
+  { teams: "בורנמות' - אסטון וילה", meta: "02/01 19:30 • פרמייר ליג", ai: DEFAULT_AI_ANALYSIS[8] },
+  { teams: "מלאגה - אלצ'ה", meta: "03/01 19:30 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[9] },
+  { teams: "סלטה ויגו - דפורטיבו לה קורוניה", meta: "03/01 22:00 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[10] },
+  { teams: "לבאנטה - ולנסיה", meta: "02/01 17:15 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[11] },
+  { teams: "ויאריאל - סביליה", meta: "03/01 15:00 • לה ליגה", ai: DEFAULT_AI_ANALYSIS[12] },
+  { teams: "אודינזה - אטאלנטה", meta: "03/01 16:00 • סרייה א'", ai: DEFAULT_AI_ANALYSIS[13] },
+  { teams: "בולוניה - יובנטוס", meta: "03/01 21:45 • סרייה א'", ai: DEFAULT_AI_ANALYSIS[14] },
+  { teams: "ברסט - מארסיי", meta: "02/01 18:00 • ליגה צרפתית", ai: DEFAULT_AI_ANALYSIS[15] }
+];
 
-  function buildDefaultMatches(count) {
-    const arr = [];
-    for (let i = 1; i <= count; i++) {
-      arr.push({
-        num: i,
-        teams: i === 1 ? "הפועל תל אביב - מכבי תל אביב" : `קבוצה א' ${i} - קבוצה ב' ${i}`,
-        meta: i === 1 ? "שבת 20:30 • ליגת העל" : "שבת 17:00 • ליגה",
-        net: i % 3 === 1 ? "1/X" : (i % 3 === 2 ? "1" : "X/2"),
-        yaron: "",
-        sahar: "",
-        shabi: "",
-        majOverride: "",
-        result: ""
-      });
-    }
-    return arr;
-  }
+// Official Ternary Hamming Code 1:9 reduction table for 5 triples (27 columns)
+const TOTO_REDUCTION_27 = [
+  ["1","1","1","1","1"], ["1","1","X","X","2"], ["1","1","2","2","X"],
+  ["1","X","1","X","X"], ["1","X","X","2","1"], ["1","X","2","1","2"],
+  ["1","2","1","2","2"], ["1","2","X","1","X"], ["1","2","2","X","1"],
+  ["X","1","1","X","2"], ["X","1","X","2","X"], ["X","1","2","1","1"],
+  ["X","X","1","2","1"], ["X","X","X","1","2"], ["X","X","2","X","X"],
+  ["X","2","1","1","X"], ["X","2","X","X","1"], ["X","2","2","2","2"],
+  ["2","1","1","2","X"], ["2","1","X","1","1"], ["2","1","2","X","2"],
+  ["2","X","1","1","2"], ["2","X","X","X","X"], ["2","X","2","2","1"],
+  ["2","2","1","X","1"], ["2","2","X","2","2"], ["2","2","2","1","X"]
+];
 
-  let appState = {
-    w16: { round: "270101", endTime: "", matches: buildDefaultMatches(16) },
-    w14: { round: "270101", endTime: "", matches: buildDefaultMatches(14) },
-    history: []
+let activeTab = "w16";
+let state = {
+  locked: false,
+  w16: createModeState(16, "270101"),
+  w14: createModeState(14, "270101"),
+  history: []
+};
+let isOnline = false;
+let lastSyncHash = "";
+
+function createModeState(count, round) {
+  return {
+    round,
+    endTime: "2026-01-04T22:30",
+    matches: DEFAULT_MATCHES.slice(0, count).map((m, idx) => ({
+      num: idx + 1,
+      teams: m.teams,
+      meta: m.meta,
+      ai: { ...m.ai },
+      yaron: "",
+      sahar: "",
+      shabi: "",
+      majOverride: "",
+      result: ""
+    }))
   };
+}
 
-  async function fetchState() {
-    try {
-      const res = await fetch(`${DB_URL}/totoState.json`);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      document.getElementById("syncDot").classList.add("connected");
-      if (data && data.w16 && data.w14) {
-        appState = {
-          w16: data.w16,
-          w14: data.w14,
-          history: Array.isArray(data.history) ? data.history : []
-        };
-        check24HourAutoArchive();
-      } else {
-        await pushState();
-      }
-      renderAll();
-    } catch (e) {
-      document.getElementById("syncDot").classList.remove("connected");
-      renderAll();
-    }
+function normalizeAndUpgradeAi(st) {
+  let changed = false;
+  if (typeof st.locked !== "boolean") {
+    st.locked = false;
   }
-
-  async function pushState() {
-    try {
-      const res = await fetch(`${DB_URL}/totoState.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(appState)
-      });
-      if (res.ok) {
-        document.getElementById("syncDot").classList.add("connected");
-      }
-    } catch (e) {
-      document.getElementById("syncDot").classList.remove("connected");
-    }
-  }
-
-  function calcMajority(m) {
-    if (m.majOverride) return m.majOverride;
-    const votes = [m.yaron, m.sahar, m.shabi].filter(v => v === "1" || v === "X" || v === "2");
-    const counts = { "1": 0, "X": 0, "2": 0 };
-    votes.forEach(v => counts[v]++);
-    if (counts["1"] >= 2) return "1";
-    if (counts["X"] >= 2) return "X";
-    if (counts["2"] >= 2) return "2";
-    return "";
-  }
-
-  function compute27Columns(matches) {
-    const finals = matches.map(m => calcMajority(m));
-    const tripleIndices = [];
-    finals.forEach((v, idx) => {
-      if (v === "3") tripleIndices.push(idx);
-    });
-
-    const cols = [];
-    for (let c = 0; c < 27; c++) {
-      const colPicks = [];
-      let tPtr = 0;
-      for (let r = 0; r < matches.length; r++) {
-        const base = finals[r];
-        if (base === "3") {
-          const mRow = MATRIX_27[c];
-          const symIdx = tPtr < 5 ? mRow[tPtr] : (c + tPtr) % 3;
-          colPicks.push(SYMBOLS[symIdx]);
-          tPtr++;
-        } else {
-          colPicks.push(base || "-");
-        }
-      }
-      cols.push(colPicks);
-    }
-    return { cols, tripleCount: tripleIndices.length };
-  }
-
-  function getMaxHits(matches) {
-    const hasAnyResult = matches.some(m => m.result);
-    if (!hasAnyResult) return null;
-    const { cols } = compute27Columns(matches);
-    let best = 0;
-    cols.forEach(col => {
-      let hits = 0;
-      matches.forEach((m, idx) => {
-        if (m.result && col[idx] === m.result) hits++;
-      });
-      if (hits > best) best = hits;
-    });
-    return best;
-  }
-
-  async function check24HourAutoArchive() {
-    const now = Date.now();
-    let changed = false;
-    ["w16", "w14"].forEach(mode => {
-      const form = appState[mode];
-      if (form && form.endTime) {
-        const endMs = new Date(form.endTime).getTime();
-        if (!isNaN(endMs) && now - endMs >= 24 * 60 * 60 * 1000) {
-          archiveForm(mode, true);
+  ["w16", "w14"].forEach(mode => {
+    const count = mode === "w16" ? 16 : 14;
+    if (!st[mode] || !Array.isArray(st[mode].matches) || st[mode].matches.length !== count) {
+      st[mode] = createModeState(count, "270101");
+      changed = true;
+    } else {
+      st[mode].matches.forEach((m, i) => {
+        const isGeneric34 = !m.ai || (m.ai.p1 === 34 && m.ai.px === 33 && m.ai.p2 === 33) || (m.ai.p1 === 34 && m.ai.px === 34);
+        if (isGeneric34 && DEFAULT_AI_ANALYSIS[i]) {
+          m.ai = { ...DEFAULT_AI_ANALYSIS[i] };
           changed = true;
         }
-      }
-    });
-    if (changed) {
-      await pushState();
-      // Also trigger serverless sync if deployed on Netlify
-      fetch("/.netlify/functions/auto-sync").catch(() => {});
-    }
-  }
-
-  function archiveForm(mode, resetAfter) {
-    const form = appState[mode];
-    const maxHits = getMaxHits(form.matches);
-    const entry = {
-      id: Date.now() + "-" + mode,
-      mode,
-      title: mode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)",
-      round: form.round,
-      date: new Date().toLocaleDateString("he-IL"),
-      totalGames: form.matches.length,
-      maxHits: maxHits,
-      matches: JSON.parse(JSON.stringify(form.matches))
-    };
-    appState.history.unshift(entry);
-    if (resetAfter) {
-      const count = mode === "w16" ? 16 : 14;
-      appState[mode] = {
-        round: String((parseInt(form.round, 10) || 270101) + 1),
-        endTime: "",
-        matches: buildDefaultMatches(count)
-      };
-    }
-  }
-
-  function switchTab(tab) {
-    activeTab = tab;
-    document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
-    document.getElementById("tab-" + tab).classList.add("active");
-
-    document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-    if (tab === "w16" || tab === "w14") {
-      currentMode = tab;
-      document.getElementById("view-table").classList.add("active");
-    } else if (tab === "cols") {
-      document.getElementById("view-cols").classList.add("active");
-    } else if (tab === "hist") {
-      document.getElementById("view-hist").classList.add("active");
-    }
-    hidePopover();
-    renderAll();
-  }
-
-  function renderAll() {
-    const form = appState[currentMode];
-    const gameLabel = currentMode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)";
-    document.getElementById("headerTitle").textContent = `${gameLabel} - מחזור ${form.round}`;
-
-    renderTable(form);
-    renderColumns(form, gameLabel);
-    renderHistory();
-  }
-
-  function renderTable(form) {
-    const tbody = document.getElementById("matchesBody");
-    tbody.innerHTML = "";
-    let decided = 0;
-    let triples = 0;
-
-    form.matches.forEach((m, idx) => {
-      const maj = calcMajority(m);
-      if (maj) decided++;
-      if (maj === "3") triples++;
-
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td class="match-cell">
-          <div class="match-teams">${m.num}. ${escapeHtml(m.teams)}</div>
-          <div class="match-meta">${escapeHtml(m.meta || "")}</div>
-        </td>
-        <td>${renderPickBox(idx, "yaron", m.yaron, false)}</td>
-        <td>${renderPickBox(idx, "sahar", m.sahar, false)}</td>
-        <td>${renderPickBox(idx, "shabi", m.shabi, false)}</td>
-        <td>${renderPickBox(idx, "majOverride", maj, true)}</td>
-        <td><span class="net-badge">${escapeHtml(m.net || "-")}</span></td>
-        <td>${renderPickBox(idx, "result", m.result, false, true)}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById("summaryStats").textContent = `הוכרעו: ${decided}/${form.matches.length} | שלשות: ${triples}`;
-  }
-
-  function renderPickBox(idx, field, val, isMaj, isRes = false) {
-    const cls = val ? `val-${val}` : "";
-    const extra = isMaj ? "maj-box" : (isRes ? "res-box" : "");
-    return `<div class="pick-box ${extra} ${cls}" onclick="openPopover(event, ${idx}, '${field}', ${isRes})">${val || ""}</div>`;
-  }
-
-  function openPopover(ev, idx, field, isRes) {
-    ev.stopPropagation();
-    activeCell = { idx, field };
-    const pop = document.getElementById("popover");
-    document.getElementById("popBtn3").style.display = isRes ? "none" : "inline-block";
-
-    const rect = ev.currentTarget.getBoundingClientRect();
-    pop.style.display = "flex";
-    const popWidth = isRes ? 175 : 215;
-    let left = rect.left + rect.width / 2 - popWidth / 2;
-    if (left < 8) left = 8;
-    if (left + popWidth > window.innerWidth - 8) left = window.innerWidth - popWidth - 8;
-
-    let top = rect.top - 48;
-    if (top < 54) top = rect.bottom + 6;
-
-    pop.style.left = left + "px";
-    pop.style.top = top + "px";
-  }
-
-  function hidePopover() {
-    document.getElementById("popover").style.display = "none";
-    activeCell = null;
-  }
-
-  document.addEventListener("click", hidePopover);
-
-  async function selectOption(val) {
-    if (!activeCell) return;
-    const { idx, field } = activeCell;
-    const m = appState[currentMode].matches[idx];
-    if (field === "majOverride") {
-      m.majOverride = val;
-    } else {
-      m[field] = val;
-    }
-    hidePopover();
-    renderAll();
-    await pushState();
-  }
-
-  function renderColumns(form, gameLabel) {
-    document.getElementById("colsTitle").textContent = `פריסת 27 טורים — ${gameLabel} (מחזור ${form.round})`;
-    const { cols, tripleCount } = compute27Columns(form.matches);
-    const maxHits = getMaxHits(form.matches);
-    const infoEl = document.getElementById("colsInfo");
-    infoEl.textContent = `שלשות פעילות בטופס: ${tripleCount}/5` + (maxHits !== null ? ` • ניחוש שיא נוכחי: ${maxHits}/${form.matches.length}` : "");
-
-    let html = `<table class="cols-table"><thead><tr><th>משחק</th><th>אמת</th>`;
-    for (let c = 1; c <= 27; c++) html += `<th>טור ${c}</th>`;
-    html += `</tr></thead><tbody>`;
-
-    form.matches.forEach((m, rIdx) => {
-      html += `<tr><td class="m-name">${m.num}. ${escapeHtml(m.teams)}</td><td><strong>${m.result || "-"}</strong></td>`;
-      for (let c = 0; c < 27; c++) {
-        const pick = cols[c][rIdx];
-        let cls = "";
-        if (m.result && pick !== "-") {
-          cls = pick === m.result ? "hit-ok" : "hit-no";
-        }
-        html += `<td class="${cls}">${pick}</td>`;
-      }
-      html += `</tr>`;
-    });
-
-    // Summary row
-    html += `<tr style="background:#f1f5f9; font-weight:800;"><td class="m-name">סה"כ פגיעות</td><td>-</td>`;
-    for (let c = 0; c < 27; c++) {
-      let hits = 0;
-      form.matches.forEach((m, rIdx) => {
-        if (m.result && cols[c][rIdx] === m.result) hits++;
       });
-      html += `<td>${hits}</td>`;
     }
-    html += `</tr></tbody></table>`;
-    document.getElementById("colsContainer").innerHTML = html;
+  });
+  if (!Array.isArray(st.history)) {
+    st.history = [];
   }
+  return changed;
+}
 
-  function renderHistory() {
-    const listEl = document.getElementById("historyList");
-    if (!appState.history || appState.history.length === 0) {
-      listEl.innerHTML = `<div style="color:#64748b; font-size:13px;">עדיין אין מחזורים שמורים בהיסטוריה. בסיום מחזור (או כעבור 24 שעות) הטופס יישמר כאן אוטומטית.</div>`;
-      return;
+function getMajority(m) {
+  if (m.majOverride) return m.majOverride;
+  const votes = [m.yaron, m.sahar, m.shabi].filter(Boolean);
+  if (votes.includes("3")) return "3";
+  const counts = { "1": 0, "X": 0, "2": 0 };
+  votes.forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+  if (counts["1"] >= 2) return "1";
+  if (counts["X"] >= 2) return "X";
+  if (counts["2"] >= 2) return "2";
+  if (votes.length === 3) return "3";
+  return "";
+}
+
+function formatAiBadge(ai) {
+  if (!ai) return "(1) 34%";
+  const arr = [
+    { k: "1", v: Number(ai.p1) || 34 },
+    { k: "X", v: Number(ai.px) || 33 },
+    { k: "2", v: Number(ai.p2) || 33 }
+  ].sort((a, b) => b.v - a.v);
+  return `(${arr[0].k}) ${arr[0].v}%`;
+}
+
+function generate27Columns(matches) {
+  const tripleIndices = [];
+  matches.forEach((m, idx) => {
+    if (getMajority(m) === "3" && tripleIndices.length < 5) {
+      tripleIndices.push(idx);
     }
-    listEl.innerHTML = appState.history.map((item, idx) => {
-      const scoreTxt = item.maxHits !== null && item.maxHits !== undefined
-        ? `שיא מ-27 טורים: ${item.maxHits}/${item.totalGames}`
-        : `ללא תוצאות אמת`;
-      return `
-        <div class="hist-item">
-          <div>
-            <div style="font-weight:700; font-size:14px;">${escapeHtml(item.title)} • מחזור ${escapeHtml(item.round)}</div>
-            <div style="font-size:11px; color:#64748b; margin-top:2px;">נשמר בתאריך: ${escapeHtml(item.date)}</div>
-            <a href="javascript:void(0)" onclick="openHistoryDetail(${idx})" style="font-size:12px; color:#2563eb; font-weight:700; display:inline-block; margin-top:4px;">🔗 צפה בטבלת המשחקים והטורים</a>
-          </div>
-          <div class="badge-high">${scoreTxt}</div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function openHistoryDetail(idx) {
-    const item = appState.history[idx];
-    if (!item) return;
-    const card = document.getElementById("histDetailCard");
-    card.style.display = "block";
-    document.getElementById("histDetailTitle").textContent = `${item.title} - מחזור ${item.round}`;
-
-    let html = `<table class="main-table"><thead><tr><th>משחק</th><th>ירון</th><th>סהר</th><th>שבי</th><th>הרוב</th><th>אמת</th></tr></thead><tbody>`;
-    item.matches.forEach(m => {
-      const maj = calcMajority(m);
-      const resCls = m.result && maj === m.result ? "hit-ok" : (m.result ? "hit-no" : "");
-      html += `<tr>
-        <td class="match-cell"><div class="match-teams">${m.num}. ${escapeHtml(m.teams)}</div></td>
-        <td>${m.yaron || "-"}</td>
-        <td>${m.sahar || "-"}</td>
-        <td>${m.shabi || "-"}</td>
-        <td class="${resCls}"><strong>${maj || "-"}</strong></td>
-        <td><strong>${m.result || "-"}</strong></td>
-      </tr>`;
+  });
+  return TOTO_REDUCTION_27.map((pattern, colIdx) => {
+    const picks = matches.map((m, mIdx) => {
+      const tPos = tripleIndices.indexOf(mIdx);
+      if (tPos !== -1) return pattern[tPos];
+      const maj = getMajority(m);
+      return maj && maj !== "3" ? maj : "-";
     });
-    html += `</tbody></table>`;
-    document.getElementById("histDetailBody").innerHTML = html;
-    card.scrollIntoView({ behavior: "smooth" });
-  }
+    let hits = 0;
+    let played = 0;
+    picks.forEach((p, idx) => {
+      const res = matches[idx].result;
+      if (res) {
+        played++;
+        if (p === res) hits++;
+      }
+    });
+    return { colNum: colIdx + 1, picks, hits, played };
+  });
+}
 
-  // Admin Functions
-  function openAdminAuth() {
-    document.getElementById("adminModal").style.display = "flex";
-    document.getElementById("adminLoginBox").style.display = "block";
-    document.getElementById("adminPanelBox").style.display = "none";
-    document.getElementById("adminPinInput").value = "";
-  }
-
-  function closeAdmin() {
-    document.getElementById("adminModal").style.display = "none";
-  }
-
-  function verifyAdminPin() {
-    if (document.getElementById("adminPinInput").value === ADMIN_PIN) {
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminPanelBox").style.display = "block";
-      document.getElementById("adminGameType").value = currentMode;
-      loadAdminForm();
-    } else {
-      alert("קוד שגוי");
+function check24hAutoArchive() {
+  const now = Date.now();
+  let archived = false;
+  ["w16", "w14"].forEach(mode => {
+    const mState = state[mode];
+    if (!mState || !mState.endTime) return;
+    const endMs = new Date(mState.endTime).getTime();
+    if (endMs > 0 && now - endMs >= 24 * 60 * 60 * 1000) {
+      const cols = generate27Columns(mState.matches);
+      const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+      state.history.unshift({
+        id: `${now}-${mode}`,
+        mode,
+        title: mode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)",
+        round: mState.round,
+        date: new Date().toLocaleDateString("he-IL"),
+        totalGames: mState.matches.length,
+        maxHits,
+        matches: JSON.parse(JSON.stringify(mState.matches))
+      });
+      const nextRound = String((parseInt(mState.round, 10) || 270101) + 1);
+      state[mode] = createModeState(mState.matches.length, nextRound);
+      state[mode].endTime = new Date(now + 5 * 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
+      state.locked = false;
+      archived = true;
     }
-  }
+  });
+  if (archived) saveRemoteState();
+}
 
-  function loadAdminForm() {
-    const mode = document.getElementById("adminGameType").value;
-    const form = appState[mode];
-    document.getElementById("adminRoundInput").value = form.round || "";
-    document.getElementById("adminEndTimeInput").value = form.endTime || "";
-    document.getElementById("adminMatchesText").value = form.matches.map(m => `${m.teams} | ${m.meta} | ${m.net}`).join("\n");
+async function loadRemoteState() {
+  try {
+    const res = await fetch(`${DB_URL}/totoState.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("Network");
+    const data = await res.json();
+    isOnline = true;
+    document.getElementById("connDot").classList.add("online");
+    if (data && (data.w16 || data.w14)) {
+      const upgraded = normalizeAndUpgradeAi(data);
+      const h = JSON.stringify(data);
+      if (h !== lastSyncHash) {
+        state = data;
+        lastSyncHash = h;
+        render();
+      }
+      if (upgraded) {
+        await saveRemoteState();
+      }
+    } else {
+      normalizeAndUpgradeAi(state);
+      await saveRemoteState();
+      render();
+    }
+    check24hAutoArchive();
+  } catch (e) {
+    isOnline = false;
+    document.getElementById("connDot").classList.remove("online");
   }
+}
 
-  async function saveManualRound() {
-    const mode = document.getElementById("adminGameType").value;
-    const newRound = document.getElementById("adminRoundInput").value.trim() || "270102";
-    const endTime = document.getElementById("adminEndTimeInput").value;
-    const lines = document.getElementById("adminMatchesText").value.split("\n").map(l => l.trim()).filter(Boolean);
+async function saveRemoteState() {
+  try {
+    lastSyncHash = JSON.stringify(state);
+    const res = await fetch(`${DB_URL}/totoState.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: lastSyncHash
+    });
+    if (res.ok) {
+      isOnline = true;
+      document.getElementById("connDot").classList.add("online");
+    }
+  } catch (e) {
+    isOnline = false;
+    document.getElementById("connDot").classList.remove("online");
+  }
+}
+
+function updateHeader() {
+  const mode = activeTab === "w14" ? "w14" : "w16";
+  const label = mode === "w14" ? "ווינר מחצית (14)" : "ווינר 16 (סיום)";
+  const rnd = state[mode]?.round || "270101";
+  document.getElementById("subTitle").textContent = `${label} - מחזור ${rnd}`;
+  const lockEl = document.getElementById("lockIndicator");
+  lockEl.innerHTML = state.locked ? `<span class="lock-badge">🔒 נעול</span>` : "";
+}
+
+function render() {
+  updateHeader();
+  const root = document.getElementById("mainView");
+  if (activeTab === "w16" || activeTab === "w14") {
+    renderMatchTable(root, activeTab);
+  } else if (activeTab === "cols") {
+    renderColumnsView(root);
+  } else {
+    renderHistoryView(root);
+  }
+}
+
+function renderMatchTable(root, mode) {
+  const matches = state[mode].matches;
+  const decided = matches.filter(m => getMajority(m) !== "").length;
+  const triples = matches.filter(m => getMajority(m) === "3").length;
+  let majHits = 0;
+  let played = 0;
+  matches.forEach(m => {
+    if (m.result) {
+      played++;
+      const maj = getMajority(m);
+      if (maj === "3" || maj === m.result) majHits++;
+    }
+  });
+
+  let html = `
+    <div class="stats-bar">
+      <span>הוכרעו: ${decided}/${matches.length} | שלשות: ${triples}/5</span>
+      <span>פגיעות הרוב: ${majHits}${played ? "/" + played : ""}</span>
+    </div>
+    <div class="table-header">
+      <div>משחק</div>
+      <div>ירון</div>
+      <div>סהר</div>
+      <div>שבי</div>
+      <div>הרוב</div>
+      <div>AI 🤖</div>
+      <div>אמת</div>
+    </div>
+  `;
+
+  const lockCls = state.locked ? " locked" : "";
+
+  matches.forEach((m, idx) => {
+    const maj = getMajority(m);
+    const res = m.result;
+    const clsFor = (val, isMaj = false) => {
+      if (!val) return "cell" + lockCls;
+      let c = `cell v-${val}${lockCls}`;
+      if (res) {
+        const isHit = (isMaj && val === "3") || val === res;
+        c += isHit ? " hit" : " miss";
+      }
+      return c;
+    };
+    html += `
+      <div class="row">
+        <div class="match-info">
+          <div class="match-teams">${m.num}. ${m.teams}</div>
+          <div class="match-meta">${m.meta}</div>
+        </div>
+        <div class="${clsFor(m.yaron)}" onclick="openPicker(event, '${mode}', ${idx}, 'yaron')">${m.yaron || "-"}</div>
+        <div class="${clsFor(m.sahar)}" onclick="openPicker(event, '${mode}', ${idx}, 'sahar')">${m.sahar || "-"}</div>
+        <div class="${clsFor(m.shabi)}" onclick="openPicker(event, '${mode}', ${idx}, 'shabi')">${m.shabi || "-"}</div>
+        <div class="${clsFor(maj, true)}" onclick="openPicker(event, '${mode}', ${idx}, 'majOverride')">${maj || "-"}</div>
+        <div class="ai-cell" onclick="openAiInfo(event, '${mode}', ${idx})">${formatAiBadge(m.ai)}</div>
+        <div class="${res ? 'cell v-' + res : 'cell'}" onclick="openResultPicker(event, '${mode}', ${idx})">${res || "-"}</div>
+      </div>
+    `;
+  });
+
+  root.innerHTML = html;
+}
+
+function renderColumnsView(root) {
+  const matches = state.w16.matches;
+  const cols = generate27Columns(matches);
+  const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+  let html = `
+    <div class="stats-bar">
+      <span>פריסת 27 טורים (צמצום 1:9 רשמי)</span>
+      <span>שיא פגיעות: ${maxHits}/16</span>
+    </div>
+    <div class="cols-grid">
+  `;
+  cols.forEach(c => {
+    html += `<div class="col-card">
+      <div class="col-card-hdr"><span>טור ${c.colNum}</span><span>${c.hits}${c.played ? "/" + c.played : ""}</span></div>`;
+    c.picks.forEach((p, idx) => {
+      const res = matches[idx].result;
+      let lineCls = "col-line";
+      if (res && p !== "-") lineCls += p === res ? " hit" : " miss";
+      html += `<div class="${lineCls}"><span>${idx + 1}.</span><b>${p}</b></div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  root.innerHTML = html;
+}
+
+function renderHistoryView(root) {
+  if (!state.history || state.history.length === 0) {
+    root.innerHTML = `<div style="padding:24px;text-align:center;color:#94a3b8;">אין עדיין מחזורים שמורים בהיסטוריה.<br/>מחזורים עוברים לכאן אוטומטית 24 שעות אחרי הסיום או דרך תפריט הניהול.</div>`;
+    return;
+  }
+  let html = "";
+  state.history.forEach((item, hIdx) => {
+    html += `
+      <div class="hist-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b style="color:#fff;">${item.title} - מחזור ${item.round}</b>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">תאריך: ${item.date} • שיא מ-27 טורים: <b style="color:#4ade80;">${item.maxHits ?? 0}/${item.totalGames}</b></div>
+          </div>
+          <button class="admin-btn" onclick="viewHistoryTable(${hIdx})">טבלה 📋</button>
+        </div>
+      </div>
+    `;
+  });
+  root.innerHTML = html;
+}
+
+function viewHistoryTable(hIdx) {
+  const item = state.history[hIdx];
+  if (!item) return;
+  const rows = item.matches.map(m => {
+    const maj = m.majOverride || m.yaron || "-";
+    return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #334155;font-size:11px;">
+      <span>${m.num}. ${m.teams}</span>
+      <span>רוב: <b>${maj}</b> | אמת: <b>${m.result || "-"}</b></span>
+    </div>`;
+  }).join("");
+  document.getElementById("overlayRoot").innerHTML = `
+    <div class="modal-backdrop" onclick="closeOverlay()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <h3>${item.title} - מחזור ${item.round}</h3>
+        ${rows}
+        <button class="btn btn-gray" style="margin-top:10px;" onclick="closeOverlay()">סגור</button>
+      </div>
+    </div>
+  `;
+}
+
+function closeOverlay() {
+  document.getElementById("overlayRoot").innerHTML = "";
+}
+
+function openPicker(ev, mode, idx, field) {
+  ev.stopPropagation();
+  if (state.locked) {
+    alert("🔒 הטופס נעול לשינויים על ידי מנהל המערכת.\nניתן לפתוח נעילה דרך תפריט ניהול (1809).");
+    return;
+  }
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.max(10, rect.top - 48);
+  const left = Math.min(window.innerWidth - 210, Math.max(8, rect.left - 70));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="popover" style="top:${top}px;left:${left}px;">
+      <button class="pop-btn pop-1" onclick="setPick('${mode}',${idx},'${field}','1')">1</button>
+      <button class="pop-btn pop-X" onclick="setPick('${mode}',${idx},'${field}','X')">X</button>
+      <button class="pop-btn pop-2" onclick="setPick('${mode}',${idx},'${field}','2')">2</button>
+      <button class="pop-btn pop-3" onclick="setPick('${mode}',${idx},'${field}','3')">3</button>
+      <button class="pop-btn pop-clr" onclick="setPick('${mode}',${idx},'${field}','')">נקה</button>
+    </div>
+  `;
+}
+
+function openResultPicker(ev, mode, idx) {
+  ev.stopPropagation();
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.max(10, rect.top - 48);
+  const left = Math.min(window.innerWidth - 170, Math.max(8, rect.left - 10));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="popover" style="top:${top}px;left:${left}px;">
+      <button class="pop-btn pop-1" onclick="setResult('${mode}',${idx},'1')">1</button>
+      <button class="pop-btn pop-X" onclick="setResult('${mode}',${idx},'X')">X</button>
+      <button class="pop-btn pop-2" onclick="setResult('${mode}',${idx},'2')">2</button>
+      <button class="pop-btn pop-clr" onclick="setResult('${mode}',${idx},'')">נקה</button>
+    </div>
+  `;
+}
+
+async function setPick(mode, idx, field, val) {
+  if (state.locked) {
+    closeOverlay();
+    return;
+  }
+  closeOverlay();
+  state[mode].matches[idx][field] = val;
+  render();
+  await saveRemoteState();
+}
+
+async function setResult(mode, idx, val) {
+  closeOverlay();
+  state[mode].matches[idx].result = val;
+  const other = mode === "w16" ? "w14" : "w16";
+  if (state[other]?.matches[idx]) {
+    state[other].matches[idx].result = val;
+  }
+  render();
+  await saveRemoteState();
+}
+
+function openAiInfo(ev, mode, idx) {
+  ev.stopPropagation();
+  const m = state[mode].matches[idx];
+  const ai = m.ai || { p1: 34, px: 33, p2: 33, note: "ניתוח AI משוקלל" };
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const top = Math.min(window.innerHeight - 190, Math.max(12, rect.bottom + 6));
+  const left = Math.min(window.innerWidth - 270, Math.max(10, rect.left - 90));
+  document.getElementById("overlayRoot").innerHTML = `
+    <div style="position:fixed;inset:0;z-index:95;" onclick="closeOverlay()"></div>
+    <div class="ai-modal" style="top:${top}px;left:${left}px;">
+      <div style="font-weight:700;font-size:12px;color:#38bdf8;">🤖 ניתוח AI: ${m.teams}</div>
+      <div class="ai-bars">
+        <div class="ai-bar-row"><span style="width:24px;">1</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.p1}%;background:#3b82f6;"></div></div><span>${ai.p1}%</span></div>
+        <div class="ai-bar-row"><span style="width:24px;">X</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.px}%;background:#f97316;"></div></div><span>${ai.px}%</span></div>
+        <div class="ai-bar-row"><span style="width:24px;">2</span><div class="ai-bar-bg"><div class="ai-bar-fill" style="width:${ai.p2}%;background:#22c55e;"></div></div><span>${ai.p2}%</span></div>
+      </div>
+      <div class="ai-note">${ai.note || ""}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    render();
+  });
+});
+
+document.getElementById("adminBtn").addEventListener("click", () => {
+  const pin = prompt("הזן קוד ניהול:");
+  if (pin !== ADMIN_PIN) {
+    if (pin !== null) alert("קוד שגוי");
+    return;
+  }
+  openAdminModal();
+});
+
+function openAdminModal() {
+  const curRound = state.w16.round || "270101";
+  const curEnd = state.w16.endTime || "2026-01-04T22:30";
+  const lockBtnClass = state.locked ? "btn-green" : "btn-red";
+  const lockBtnText = state.locked
+    ? "🔓 פתח נעילת ניחושים (אפשר עריכה)"
+    : "🔒 נעל ניחושים למניעת שינוי בשוגג";
+
+  document.getElementById("overlayRoot").innerHTML = `
+    <div class="modal-backdrop" onclick="closeOverlay()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <h3>ניהול מחזור ועדכוני AI ⚙️</h3>
+        <button class="btn ${lockBtnClass}" onclick="toggleLock()">${lockBtnText}</button>
+        <div class="input-group" style="margin-top:8px;">
+          <label>מספר מחזור:</label>
+          <input type="text" id="admRound" value="${curRound}" />
+        </div>
+        <div class="input-group">
+          <label>מועד סיום משחק אחרון (לסגירה אוטומטית אחרי 24 שעות):</label>
+          <input type="datetime-local" id="admEnd" value="${curEnd}" />
+        </div>
+        <div class="input-group">
+          <label>הדבק רשימת משחקים / אחוזי AI (קבוצה א - קבוצה ב | מועד | 1:50 X:25 2:25 | נימוק):</label>
+          <textarea id="admLines" rows="6" placeholder="הדבק כאן 16 שורות..."></textarea>
+        </div>
+        <button class="btn btn-green" onclick="updateAiOnly()">🤖 עדכן אחוזי AI בלבד (שומר ניחושים קיימים!)</button>
+        <button class="btn btn-primary" onclick="saveNewRound()">🔄 שמור מחזור חדש (מאפס ניחושים)</button>
+        <button class="btn btn-amber" onclick="archiveNow()">📦 סגור מחזור והעבר להיסטוריה עכשיו</button>
+        <button class="btn btn-gray" onclick="closeOverlay()">ביטול</button>
+      </div>
+    </div>
+  `;
+}
+
+async function toggleLock() {
+  state.locked = !state.locked;
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert(state.locked
+    ? "🔒 הניחושים ננעלו! לא ניתן לשנות סימונים של החברים או הרוב (עמודת אמת נשארת פתוחה לעדכון תוצאות)."
+    : "🔓 הנעילה הוסרה! כעת ניתן לערוך ניחושים כרגיל.");
+}
+
+function parseAdminLines(raw) {
+  const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+  return lines.map((line, idx) => {
+    const parts = line.split("|").map(p => p.trim());
+    const teams = (parts[0] || "").replace(/^\d+\.\s*/, "");
+    const meta = parts[1] || "תוכניית ווינר";
+    const probStr = parts[2] || "";
+    const note = parts[3] || "ניתוח AI משוקלל";
+    const m1 = probStr.match(/1\s*:\s*(\d+)/);
+    const mx = probStr.match(/X\s*:\s*(\d+)/i);
+    const m2 = probStr.match(/2\s*:\s*(\d+)/);
+    return {
+      teams,
+      meta,
+      ai: {
+        p1: m1 ? parseInt(m1[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.p1 || 34),
+        px: mx ? parseInt(mx[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.px || 33),
+        p2: m2 ? parseInt(m2[1], 10) : (DEFAULT_AI_ANALYSIS[idx]?.p2 || 33),
+        note
+      }
+    };
+  });
+}
+
+async function updateAiOnly() {
+  const raw = document.getElementById("admLines").value.trim();
+  const parsed = raw ? parseAdminLines(raw) : DEFAULT_MATCHES;
+  ["w16", "w14"].forEach(mode => {
+    state[mode].matches.forEach((m, i) => {
+      if (parsed[i] && parsed[i].ai) {
+        m.ai = { ...parsed[i].ai };
+      }
+    });
+  });
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert("אחוזי ה-AI עודכנו בהצלחה בשני הטפסים מבלי למחוק אף סימון!");
+}
+
+async function saveNewRound() {
+  const rnd = document.getElementById("admRound").value.trim() || "270101";
+  const endT = document.getElementById("admEnd").value || "2026-01-04T22:30";
+  const raw = document.getElementById("admLines").value.trim();
+  const parsed = raw ? parseAdminLines(raw) : DEFAULT_MATCHES;
+  state.locked = false;
+  ["w16", "w14"].forEach(mode => {
     const count = mode === "w16" ? 16 : 14;
-
-    archiveForm(mode, false);
-
-    const newMatches = [];
-    for (let i = 0; i < count; i++) {
-      const parts = (lines[i] || "").split("|").map(p => p.trim());
-      newMatches.push({
-        num: i + 1,
-        teams: parts[0] || `משחק ${i + 1}`,
-        meta: parts[1] || "",
-        net: parts[2] || "-",
+    state[mode] = {
+      round: rnd,
+      endTime: endT,
+      matches: parsed.slice(0, count).map((p, idx) => ({
+        num: idx + 1,
+        teams: p.teams || DEFAULT_MATCHES[idx]?.teams || `משחק ${idx + 1}`,
+        meta: p.meta,
+        ai: { ...p.ai },
         yaron: "",
         sahar: "",
         shabi: "",
         majOverride: "",
         result: ""
-      });
-    }
+      }))
+    };
+  });
+  closeOverlay();
+  render();
+  await saveRemoteState();
+}
 
-    appState[mode] = { round: newRound, endTime, matches: newMatches };
-    await pushState();
-    renderAll();
-    closeAdmin();
-    alert("המחזור הקודם נשמר בהיסטוריה והמחזור החדש עודכן אצל כולם!");
-  }
+async function archiveNow() {
+  const now = Date.now();
+  ["w16", "w14"].forEach(mode => {
+    const mState = state[mode];
+    const cols = generate27Columns(mState.matches);
+    const maxHits = cols.reduce((mx, c) => Math.max(mx, c.hits), 0);
+    state.history.unshift({
+      id: `${now}-${mode}`,
+      mode,
+      title: mode === "w16" ? "ווינר 16 (סיום)" : "ווינר מחצית (14)",
+      round: mState.round,
+      date: new Date().toLocaleDateString("he-IL"),
+      totalGames: mState.matches.length,
+      maxHits,
+      matches: JSON.parse(JSON.stringify(mState.matches))
+    });
+  });
+  closeOverlay();
+  render();
+  await saveRemoteState();
+  alert("המחזור נשמר בהיסטוריה!");
+}
 
-  async function archiveCurrentNow() {
-    const mode = document.getElementById("adminGameType").value;
-    archiveForm(mode, true);
-    await pushState();
-    renderAll();
-    closeAdmin();
-    alert("המחזור הועבר להיסטוריה ונפתח טופס חדש.");
-  }
-
-  async function triggerAutoSyncNow() {
-    const btn = document.getElementById("btnAutoSyncNow");
-    btn.textContent = "⏳ מושך נתונים מהרשת...";
-    try {
-      const res = await fetch("/.netlify/functions/auto-sync");
-      if (res.ok) {
-        await fetchState();
-        closeAdmin();
-        alert("הסנכרון הושלם בהצלחה!");
-      } else {
-        alert("פונקציית הסנכרון תפעל מיד לאחר החיבור ל-GitHub/Netlify.");
-      }
-    } catch (e) {
-      alert("לא ניתן להגיע לפונקציית השרת כרגע.");
-    }
-    btn.textContent = "🔄 משוך מחזור חדש אוטומטית מהרשת עכשיו";
-  }
-
-  function escapeHtml(str) {
-    return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-  }
-
-  // Poll Firebase every 5 seconds for live sync
-  fetchState();
-  setInterval(fetchState, 5000);
+render();
+loadRemoteState();
+setInterval(loadRemoteState, 4000);
 </script>
 </body>
 </html>
